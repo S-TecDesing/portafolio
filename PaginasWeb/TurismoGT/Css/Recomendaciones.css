@@ -1,0 +1,137 @@
+/* SECCIÓN: RECOMENDACIÓN */
+.recomendacion {
+  padding: 70px 20px 60px;
+  background: var(--color-bg);
+  text-align: left;
+  overflow: hidden;
+}
+
+.recomendacion h2 {
+  font-size: 32px;
+  color: var(--color-primary);
+  margin-bottom: 6px;
+}
+
+.recomendacion-sub {
+  color: var(--color-text-soft);
+  margin: 0 0 30px;
+  max-width: 40ch;
+}
+
+/* Marquesina automática, movimiento de izquierda a derecha */
+.reco-marquee-wrap {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  mask-image: linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%);
+}
+
+.reco-marquee-track {
+  display: flex;
+  gap: 20px;
+  width: max-content;
+  animation: recoScroll 32s linear infinite;
+}
+
+.reco-marquee-wrap:hover .reco-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes recoScroll {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.reco-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: var(--shadow-soft);
+  flex: 0 0 auto;
+  width: 260px;
+  height: 300px;
+}
+
+.reco-principal {
+  width: 420px;
+}
+
+.reco-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.reco-item:hover img {
+  transform: scale(1.06);
+}
+
+.reco-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  padding: 20px;
+  color: #fff;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent 70%);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.reco-overlay h3 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.reco-overlay a {
+  color: #fff;
+  font-size: 15px;
+  text-decoration: underline;
+}
+
+.reco-boton {
+  margin-top: 34px;
+}
+
+/* RESPONSIVE AJUSTES */
+@media (max-width: 768px) {
+  .reco-item {
+    width: 200px;
+    height: 230px;
+  }
+
+  .reco-principal {
+    width: 300px;
+  }
+
+  .reco-overlay h3 {
+    font-size: 19px;
+  }
+
+  .reco-overlay {
+    padding: 14px;
+  }
+
+  .reco-marquee-track {
+    animation-duration: 22s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reco-marquee-track {
+    animation: none;
+  }
+  .reco-marquee-wrap {
+    overflow-x: auto;
+  }
+}

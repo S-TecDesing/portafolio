@@ -1,0 +1,2283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEO Report Live — Wonder Yachting</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+:root{
+  --navy:#0B1F3A;--gold:#C9A84C;--gold-light:#E8D5A3;
+  --cream:#F9F6F0;--white:#FFFFFF;
+  --danger:#C0392B;--warn:#D4802A;--ok:#1D6B4F;
+  --muted:#6B7280;--border:#E5E0D8;
+  --font-display:'Playfair Display',Georgia,serif;
+  --font-body:'DM Sans',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-body);background:var(--cream);color:var(--navy);font-size:14px;line-height:1.6;}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes shimmer{0%{background-position:-400px 0}100%{background-position:400px 0}}
+@keyframes pulseGold{0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,.4)}50%{box-shadow:0 0 0 8px rgba(201,168,76,0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes livePulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(46,204,113,.4)}50%{opacity:.7;box-shadow:0 0 0 5px rgba(46,204,113,0)}}
+@keyframes popIn{0%{transform:scale(0)}70%{transform:scale(1.1)}100%{transform:scale(1)}}
+@keyframes countUp{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+
+/* LIVE TOPBAR */
+.live-bar{background:var(--navy);border-bottom:2px solid var(--gold);padding:10px 28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:500;}
+.lb-brand{display:flex;align-items:center;gap:10px;}
+.lb-logo{width:30px;height:30px;background:var(--gold);border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:12px;color:var(--navy);}
+.lb-title{font-size:13px;font-weight:500;color:rgba(255,255,255,.85);}
+.lb-title em{color:var(--gold);font-style:normal;}
+.lb-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--gold);animation:pulseGold 2.5s ease infinite;}
+.live-badge{display:flex;align-items:center;gap:5px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);background:rgba(201,168,76,.08);border:1px solid rgba(201,168,76,.2);border-radius:100px;padding:4px 10px;}
+.api-status-chip{font-size:11px;padding:4px 10px;border-radius:100px;font-weight:500;transition:all .3s;}
+.chip-live{background:rgba(201,168,76,.1);color:var(--gold);border:1px solid rgba(201,168,76,.25);}
+.chip-demo{background:rgba(201,168,76,.1);color:var(--gold);border:1px solid rgba(201,168,76,.18);}
+.chip-err{background:rgba(192,57,43,.12);color:#E74C3C;border:1px solid rgba(192,57,43,.2);}
+.chip-loading{background:rgba(255,255,255,.06);color:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.1);}
+.ts-text{font-size:10px;color:rgba(255,255,255,.3);}
+.btn-topbar{border-radius:7px;padding:6px 12px;font-size:11px;cursor:pointer;font-family:var(--font-body);transition:all .2s;letter-spacing:.3px;}
+.btn-refresh{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.6);}
+.btn-refresh:hover{background:rgba(255,255,255,.14);color:#fff;}
+.btn-refresh:disabled{opacity:.4;cursor:not-allowed;}
+.btn-apikey{background:transparent;border:1px solid rgba(201,168,76,.4);color:var(--gold);}
+.btn-apikey:hover{background:rgba(201,168,76,.1);}
+.spinning{display:inline-block;animation:spin .7s linear infinite;}
+
+/* COVER */
+.cover{background:var(--navy);color:var(--white);padding:64px 56px;position:relative;overflow:hidden;}
+.cover::before{content:'';position:absolute;top:-80px;right:-80px;width:360px;height:360px;border:1px solid rgba(201,168,76,.15);border-radius:50%;}
+.cover::after{content:'';position:absolute;bottom:-40px;left:-40px;width:200px;height:200px;border:1px solid rgba(201,168,76,.1);border-radius:50%;}
+.cover-live-tag{display:inline-flex;align-items:center;gap:5px;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;}
+.cover-live-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);}
+.cover-title{font-family:var(--font-display);font-size:48px;line-height:1.15;margin-bottom:12px;animation:fadeUp .7s .15s ease both;}
+.cover-title em{background:linear-gradient(90deg,#C9A84C 0%,#F0D080 40%,#C9A84C 80%);background-size:400px 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s linear infinite;}
+.cover-sub{font-size:15px;color:rgba(255,255,255,.6);margin-bottom:40px;font-weight:300;animation:fadeUp .7s .28s ease both;}
+.cover-meta{display:flex;gap:36px;flex-wrap:wrap;animation:fadeUp .7s .38s ease both;margin-bottom:36px;}
+.cmi{border-left:2px solid var(--gold);padding-left:12px;}
+.cmi .cml{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:3px;}
+.cmi .cmv{font-size:13px;font-weight:500;}
+.cover-scores{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .7s .5s ease both;}
+.score-pill{background:rgba(255,255,255,.07);border:1px solid rgba(201,168,76,.25);border-radius:100px;padding:10px 18px;display:flex;align-items:center;gap:10px;transition:transform .2s,background .2s;}
+.score-pill:hover{transform:scale(1.04);background:rgba(255,255,255,.11);}
+.sp-num{font-family:var(--font-display);font-size:22px;font-weight:700;}
+.sp-desc{font-size:10px;color:rgba(255,255,255,.5);line-height:1.3;}
+/* Automation status badges on cover */
+.cover-api-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;animation:fadeUp .7s .6s ease both;}
+.api-badge{display:flex;align-items:center;gap:6px;font-size:11px;padding:6px 12px;border-radius:8px;}
+.ab-live{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.18);color:rgba(201,168,76,.9);}
+.ab-looker{background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.2);color:#60A5FA;}
+.ab-manual{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.4);}
+
+/* MAIN CONTAINER */
+.container{max-width:840px;margin:0 auto;padding:44px 40px;}
+
+/* SECTION LABELS — KEY FEATURE */
+.section-label-bar{display:flex;align-items:center;gap:10px;margin-bottom:20px;padding:10px 14px;border-radius:8px;}
+.slb-icon{font-size:16px;}
+.slb-content{flex:1;}
+.slb-title{font-size:12px;font-weight:500;letter-spacing:1px;text-transform:uppercase;}
+.slb-sub{font-size:11px;opacity:.65;margin-top:1px;}
+.slb-auto{font-size:10px;padding:3px 8px;border-radius:100px;font-weight:500;letter-spacing:.5px;margin-left:auto;white-space:nowrap;}
+/* Colors per source */
+.slb-pagespeed{background:#EEF6FF;border:1px solid #BFDBFE;}.slb-pagespeed .slb-title{color:#1E40AF;}.slb-pagespeed .slb-sub{color:#3B82F6;}.slb-pagespeed .slb-auto{background:#DBEAFE;color:#1E40AF;}
+.slb-searchconsole{background:#F0FDF4;border:1px solid #BBF7D0;}.slb-searchconsole .slb-title{color:#166534;}.slb-searchconsole .slb-sub{color:#16A34A;}.slb-searchconsole .slb-auto{background:#DCFCE7;color:#166534;}
+.slb-ga4{background:#FFF7ED;border:1px solid #FED7AA;}.slb-ga4 .slb-title{color:#C2410C;}.slb-ga4 .slb-sub{color:#EA580C;}.slb-ga4 .slb-auto{background:#FFEDD5;color:#C2410C;}
+.slb-gbp{background:#F0FDF4;border:1px solid #BBF7D0;}.slb-gbp .slb-title{color:#166534;}.slb-gbp .slb-sub{color:#16A34A;}.slb-gbp .slb-auto{background:#DCFCE7;color:#166534;}
+.slb-gads{background:#FEF9EE;border:1px solid #FDE68A;}.slb-gads .slb-title{color:#92400E;}.slb-gads .slb-sub{color:#D97706;}.slb-gads .slb-auto{background:#FEF3C7;color:#92400E;}
+.slb-looker{background:#F5F3FF;border:1px solid #DDD6FE;}.slb-looker .slb-title{color:#5B21B6;}.slb-looker .slb-sub{color:#7C3AED;}.slb-looker .slb-auto{background:#EDE9FE;color:#5B21B6;}
+.slb-meta{background:#F9FAFB;border:1px solid #E5E7EB;}.slb-meta .slb-title{color:#374151;}.slb-meta .slb-sub{color:#6B7280;}.slb-meta .slb-auto{background:#F3F4F6;color:#374151;}
+.slb-offpage{background:#FDF4FF;border:1px solid #E9D5FF;}.slb-offpage .slb-title{color:#6B21A8;}.slb-offpage .slb-sub{color:#9333EA;}.slb-offpage .slb-auto{background:#F3E8FF;color:#6B21A8;}
+
+.section{margin-bottom:44px;}
+.section-header{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+.section-num{width:32px;height:32px;background:var(--navy);color:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-size:13px;font-weight:700;flex-shrink:0;}
+.section-title{font-family:var(--font-display);font-size:20px;font-weight:700;}
+.section-sub{font-size:11px;color:var(--muted);margin-left:auto;letter-spacing:1px;text-transform:uppercase;}
+
+/* CARDS */
+.metric-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-bottom:20px;}
+.metric-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:16px;transition:transform .2s,box-shadow .2s;animation:countUp .5s ease both;}
+.metric-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(11,31,58,.09);}
+.m-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
+.m-val{font-family:var(--font-display);font-size:26px;font-weight:700;line-height:1;margin-bottom:3px;}
+.m-note{font-size:11px;color:var(--muted);}
+.m-delta{font-size:11px;font-weight:500;margin-top:2px;}
+.delta-up{color:var(--ok);}.delta-down{color:var(--danger);}.delta-flat{color:var(--muted);}
+
+/* TABLES */
+.data-table{width:100%;border-collapse:collapse;background:var(--white);border-radius:10px;overflow:hidden;border:1px solid var(--border);margin-bottom:16px;}
+.data-table th{background:var(--navy);color:var(--gold-light);font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:11px 14px;text-align:left;font-weight:500;}
+.data-table td{padding:10px 14px;border-bottom:1px solid var(--border);font-size:13px;}
+.data-table tr:last-child td{border-bottom:none;}
+.data-table tr:hover td{background:#FAFAF7;transition:background .12s;}
+
+/* BADGES */
+.badge{display:inline-block;font-size:11px;font-weight:500;padding:3px 9px;border-radius:100px;}
+.badge-red{background:#FDECEA;color:var(--danger);}
+.badge-amber{background:#FEF3E2;color:var(--warn);}
+.badge-green{background:#E8F5EE;color:var(--ok);}
+.badge-navy{background:#EEF2F7;color:var(--navy);}
+.badge-blue{background:#EEF6FF;color:#1E40AF;}
+
+/* ISSUES */
+.issue-list{display:flex;flex-direction:column;gap:10px;}
+.issue-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;transition:transform .2s,box-shadow .2s;}
+.issue-card:hover{transform:translateX(4px);box-shadow:0 4px 14px rgba(11,31,58,.07);}
+.issue-card.critical{border-left:4px solid var(--danger);}
+.issue-card.warning{border-left:4px solid var(--warn);}
+.issue-card.info{border-left:4px solid #3B82F6;}
+.issue-card.good{border-left:4px solid var(--ok);}
+.issue-icon{font-size:17px;margin-top:1px;min-width:20px;}
+.issue-title{font-weight:500;font-size:13px;margin-bottom:3px;}
+.issue-desc{font-size:12px;color:var(--muted);line-height:1.5;}
+
+/* GBP SECTION */
+.gbp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;}
+.gbp-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:16px;}
+.gbp-card-title{font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:10px;}
+.stars-row{display:flex;gap:2px;margin-bottom:6px;}
+.star{color:#FBBF24;font-size:16px;}
+.star.empty{color:#E5E7EB;}
+.rating-num{font-family:var(--font-display);font-size:28px;font-weight:700;color:var(--navy);}
+.rating-count{font-size:12px;color:var(--muted);margin-top:2px;}
+.review-item{padding:8px 0;border-bottom:1px solid var(--border);font-size:12px;}
+.review-item:last-child{border-bottom:none;}
+.review-author{font-weight:500;font-size:12px;color:var(--navy);margin-bottom:2px;}
+.review-text{color:var(--muted);line-height:1.4;font-size:11px;}
+.review-stars{color:#FBBF24;font-size:11px;margin-bottom:2px;}
+.gbp-info-row{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px;}
+.gbp-info-row:last-child{border-bottom:none;}
+.gbp-info-icon{font-size:13px;min-width:18px;margin-top:1px;}
+.gbp-placeholder{background:var(--cream);border:1px dashed var(--border);border-radius:10px;padding:28px;text-align:center;}
+.gbp-placeholder h4{font-family:var(--font-display);font-size:16px;color:var(--navy);margin-bottom:6px;}
+.gbp-placeholder p{font-size:12px;color:var(--muted);line-height:1.5;max-width:360px;margin:0 auto 14px;}
+.btn-find-place{background:var(--navy);color:var(--gold);border:1px solid var(--gold);border-radius:8px;padding:9px 18px;font-size:12px;font-weight:500;cursor:pointer;font-family:var(--font-body);transition:all .2s;}
+.btn-find-place:hover{background:rgba(11,31,58,.85);}
+
+/* CHART */
+.chart-wrap{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:18px;margin-bottom:16px;}
+.chart-title{font-size:12px;font-weight:500;color:var(--navy);margin-bottom:12px;}
+.chart-container{position:relative;height:200px;}
+
+/* ROADMAP */
+.roadmap{display:flex;flex-direction:column;}
+.roadmap-item{display:grid;grid-template-columns:110px 1fr;position:relative;}
+.roadmap-item::before{content:'';position:absolute;left:109px;top:30px;bottom:-1px;width:1px;background:var(--border);}
+.roadmap-item:last-child::before{display:none;}
+.rm-time{padding:18px 18px 18px 0;text-align:right;}
+.rm-label{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);}
+.rm-period{font-weight:500;font-size:12px;color:var(--navy);margin-top:2px;}
+.rm-dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--navy);background:var(--gold);position:absolute;left:104px;top:22px;z-index:1;animation:pulseGold 2.5s ease infinite;}
+.rm-content{padding:14px 0 22px 30px;}
+.rm-phase{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:5px;font-weight:500;}
+.rm-tasks{display:flex;flex-direction:column;gap:7px;}
+.rm-task{display:flex;gap:7px;align-items:flex-start;font-size:13px;}
+.rm-task-dot{width:5px;height:5px;border-radius:50%;background:var(--navy);margin-top:5px;flex-shrink:0;}
+
+/* INSIGHT BOX */
+.insight-box{background:var(--navy);color:var(--white);border-radius:10px;padding:18px 22px;margin:16px 0;}
+.ib-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+.insight-box p{font-size:13px;color:rgba(255,255,255,.78);line-height:1.6;}
+.divider{border:none;border-top:1px solid var(--border);margin:32px 0;}
+
+/* ANIM SECTIONS */
+.anim-section{opacity:0;transform:translateY(20px);transition:opacity .55s ease,transform .55s ease;}
+.anim-section.visible{opacity:1;transform:translateY(0);}
+
+/* LOOKER FULL */
+.looker-full{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--white);margin-bottom:16px;}
+.looker-head{background:var(--navy);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.looker-head h4{font-family:var(--font-display);font-size:16px;color:var(--gold-light);}
+.looker-head p{font-size:11px;color:rgba(255,255,255,.4);margin-top:2px;}
+.looker-chips{display:flex;gap:7px;flex-wrap:wrap;padding:10px 18px;background:rgba(11,31,58,.03);border-bottom:1px solid var(--border);}
+.lchip{font-size:11px;padding:3px 9px;border-radius:100px;background:#EEF2F7;color:var(--navy);font-weight:500;}
+.looker-iframe{width:100%;height:520px;border:none;display:block;}
+.looker-status-badge{display:flex;align-items:center;gap:5px;font-size:10px;padding:4px 10px;border-radius:100px;}
+.lsb-active{background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.25);color:var(--gold);}
+.lsb-pending{background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.18);color:var(--gold);}
+.btn-looker-r{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:7px;color:rgba(255,255,255,.6);padding:5px 11px;font-size:11px;cursor:pointer;font-family:var(--font-body);transition:all .2s;}
+.btn-looker-r:hover{background:rgba(255,255,255,.15);color:#fff;}
+.looker-empty-state{padding:44px;text-align:center;}
+.les-icon{font-size:28px;margin-bottom:12px;}
+.les-title{font-family:var(--font-display);font-size:17px;color:var(--navy);margin-bottom:6px;}
+.les-text{font-size:12px;color:var(--muted);line-height:1.55;max-width:420px;margin:0 auto 18px;}
+.les-steps{text-align:left;background:var(--cream);border-radius:8px;padding:14px 18px;max-width:440px;margin:0 auto 16px;}
+.les-step{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;font-size:12px;color:var(--navy);}
+.les-num{width:18px;height:18px;border-radius:50%;background:var(--navy);color:var(--gold);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.btn-open-ls{background:var(--navy);color:var(--gold);border:1px solid var(--gold);border-radius:8px;padding:9px 18px;font-size:12px;font-weight:500;cursor:pointer;font-family:var(--font-body);transition:all .2s;}
+.btn-open-ls:hover{background:rgba(11,31,58,.85);}
+
+/* META ADS NOTICE */
+.meta-notice{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:20px 22px;display:flex;gap:14px;align-items:flex-start;}
+.mn-icon{font-size:22px;flex-shrink:0;}
+.mn-title{font-weight:500;font-size:14px;margin-bottom:4px;}
+.mn-text{font-size:12px;color:var(--muted);line-height:1.55;}
+.mn-steps{margin-top:10px;display:flex;flex-direction:column;gap:5px;}
+.mn-step{font-size:12px;color:var(--navy);display:flex;gap:6px;}
+.mn-step-num{color:var(--gold);font-weight:600;}
+
+/* GBP STEPS */
+.setup-box{background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-top:12px;}
+.setup-box h4{font-size:13px;font-weight:500;color:var(--navy);margin-bottom:10px;}
+.setup-step{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;font-size:13px;color:var(--navy);}
+.ss-num{width:20px;height:20px;border-radius:50%;background:var(--navy);color:var(--gold);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+code{background:#EEF2F7;padding:2px 6px;border-radius:4px;font-size:11px;font-family:monospace;color:var(--navy);}
+
+/* CONFIG MODAL */
+.cfg-overlay{display:none;position:fixed;inset:0;background:rgba(5,14,30,.85);backdrop-filter:blur(7px);z-index:900;align-items:center;justify-content:center;padding:16px;}
+.cfg-overlay.open{display:flex;animation:fadeIn .22s ease both;}
+.cfg-card{background:var(--navy);border:1px solid rgba(201,168,76,.3);border-radius:16px;padding:36px 40px;width:100%;max-width:480px;position:relative;animation:fadeUp .3s ease both;}
+.cfg-card h3{font-family:var(--font-display);color:#F0EAD8;font-size:20px;margin-bottom:6px;}
+.cfg-card .cfg-sub{font-size:12px;color:rgba(255,255,255,.4);margin-bottom:22px;line-height:1.5;}
+.cfg-field{margin-bottom:12px;}
+.cfg-field label{display:block;font-size:10px;color:rgba(255,255,255,.4);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;}
+.cfg-input{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:10px 12px;color:#E8E4DC;font-size:13px;font-family:var(--font-body);outline:none;transition:border-color .2s;}
+.cfg-input:focus{border-color:rgba(201,168,76,.45);}
+.cfg-input::placeholder{color:rgba(255,255,255,.18);font-size:12px;}
+.cfg-hint{font-size:11px;color:rgba(255,255,255,.22);margin-top:6px;line-height:1.4;}
+.cfg-actions{display:flex;gap:8px;margin-top:16px;}
+.cfg-btn-primary{background:var(--gold);color:var(--navy);border:none;border-radius:8px;padding:11px;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-body);transition:all .2s;flex:1;}
+.cfg-btn-primary:hover{background:#DDB95A;}
+.cfg-btn-demo{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:11px;font-size:13px;color:rgba(255,255,255,.55);cursor:pointer;font-family:var(--font-body);transition:all .2s;}
+.cfg-btn-demo:hover{background:rgba(255,255,255,.1);color:#fff;}
+.cfg-close{position:absolute;top:14px;right:16px;background:none;border:none;cursor:pointer;color:rgba(255,255,255,.3);font-size:20px;line-height:1;}
+.cfg-close:hover{color:#fff;}
+
+/* SUCCESS MODAL */
+.success-overlay{display:none;position:fixed;inset:0;background:rgba(5,14,30,.85);backdrop-filter:blur(8px);z-index:9997;align-items:center;justify-content:center;padding:20px;}
+.success-overlay.open{display:flex;animation:fadeIn .22s ease both;}
+.success-modal{background:var(--navy);border:1px solid rgba(201,168,76,.35);border-radius:18px;padding:44px 48px;max-width:440px;width:100%;text-align:center;position:relative;animation:fadeUp .32s ease both;}
+.sm-ring{width:68px;height:68px;border-radius:50%;background:rgba(46,204,113,.1);border:2px solid rgba(46,204,113,.35);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:26px;animation:popIn .5s .2s ease both;}
+.success-modal h3{font-family:var(--font-display);font-size:22px;color:#fff;margin-bottom:6px;}
+.success-modal .sm-sub{font-size:12px;color:rgba(255,255,255,.45);margin-bottom:20px;line-height:1.5;}
+.sm-details{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:12px 16px;margin-bottom:20px;text-align:left;}
+.sm-row{display:flex;align-items:center;justify-content:space-between;padding:5px 0;font-size:12px;}
+.sm-row:not(:last-child){border-bottom:1px solid rgba(255,255,255,.06);}
+.sm-row-label{color:rgba(255,255,255,.4);}
+.sm-row-val{font-weight:500;}
+.sm-row-val.ok{color:#2ECC71;}.sm-row-val.warn{color:var(--gold);}.sm-row-val.na{color:rgba(255,255,255,.3);}
+.btn-sm-close{background:var(--gold);color:var(--navy);border:none;border-radius:8px;padding:12px 28px;font-size:13px;font-weight:500;cursor:pointer;font-family:var(--font-body);transition:all .2s;width:100%;}
+.btn-sm-close:hover{background:#DDB95A;}
+
+/* LOGIN MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(5,14,30,.85);backdrop-filter:blur(7px);z-index:9998;align-items:center;justify-content:center;padding:16px;}
+.modal-overlay.open{display:flex;animation:fadeIn .22s ease both;}
+.login-card{background:var(--navy);border:1px solid rgba(201,168,76,.3);border-radius:18px;padding:44px 48px;width:100%;max-width:400px;position:relative;animation:fadeUp .3s ease both;}
+.lc-icon{width:52px;height:52px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:20px;}
+.login-card h3{font-family:var(--font-display);color:#fff;font-size:22px;text-align:center;margin-bottom:5px;}
+.lc-sub{font-size:12px;color:rgba(255,255,255,.38);text-align:center;margin-bottom:26px;line-height:1.5;}
+.pw-wrap{position:relative;margin-bottom:10px;}
+.pw-input{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:12px 42px 12px 14px;color:#E8E4DC;font-size:14px;font-family:var(--font-body);outline:none;transition:border-color .2s;letter-spacing:2px;}
+.pw-input::placeholder{letter-spacing:0;color:rgba(255,255,255,.22);font-size:12px;}
+.pw-input:focus{border-color:rgba(201,168,76,.45);}
+.pw-toggle{position:absolute;right:12px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:rgba(255,255,255,.3);font-size:15px;}
+.login-submit{width:100%;background:var(--gold);color:var(--navy);border:none;border-radius:8px;padding:13px;font-family:var(--font-body);font-size:13px;font-weight:500;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .2s;margin-top:4px;}
+.login-submit:hover{background:#DDB95A;transform:translateY(-1px);}
+.login-error{font-size:12px;color:#E74C3C;text-align:center;margin-top:8px;min-height:16px;}
+.modal-close-x{position:absolute;top:12px;right:14px;background:none;border:none;cursor:pointer;color:rgba(255,255,255,.3);font-size:19px;}
+.modal-close-x:hover{color:#fff;}
+.login-attempts{font-size:11px;color:rgba(255,255,255,.2);text-align:center;margin-top:7px;}
+/* ADMIN PANEL */
+.admin-panel{display:none;background:var(--cream);border-radius:18px;width:100%;max-width:880px;max-height:90vh;overflow-y:auto;position:relative;animation:fadeUp .3s ease both;}
+.admin-panel.open{display:block;}
+.ap-header{background:var(--navy);padding:22px 28px;border-radius:18px 18px 0 0;position:sticky;top:0;z-index:10;display:flex;align-items:flex-start;justify-content:space-between;}
+.ap-header h2{font-family:var(--font-display);color:#fff;font-size:20px;margin-bottom:3px;}
+.ap-header p{font-size:12px;color:rgba(255,255,255,.38);}
+.ap-close-btn{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:7px;color:rgba(255,255,255,.55);padding:7px 13px;font-size:12px;cursor:pointer;font-family:var(--font-body);}
+.ap-body{padding:24px 28px 32px;}
+.ap-section-title{font-family:var(--font-display);font-size:15px;color:var(--navy);margin:22px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--border);}
+.task-item{border:1px solid var(--border);border-radius:10px;margin-bottom:9px;overflow:hidden;background:var(--white);transition:box-shadow .2s;}
+.task-item:hover{box-shadow:0 4px 14px rgba(11,31,58,.07);}
+.task-header{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;}
+.task-header:hover{background:#FAFAF7;}
+.td{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.td-red{background:var(--danger);}.td-amber{background:var(--warn);}.td-green{background:var(--ok);}.td-blue{background:#3B82F6;}
+.task-title{font-weight:500;font-size:13px;flex:1;}
+.task-badge{font-size:10px;padding:2px 8px;border-radius:100px;font-weight:500;white-space:nowrap;}
+.ta-arr{font-size:11px;color:var(--muted);margin-left:6px;transition:transform .25s;}
+.task-item.open .ta-arr{transform:rotate(180deg);}
+.task-body{display:none;padding:0 14px 14px 36px;background:#FAFAF8;border-top:1px solid var(--border);}
+.task-item.open .task-body{display:block;}
+.task-body h4{font-size:12px;font-weight:600;margin:12px 0 7px;color:var(--navy);}
+.task-body p{font-size:12px;color:#374151;line-height:1.6;margin-bottom:6px;}
+.task-body ol,.task-body ul{padding-left:18px;margin:5px 0 9px;}
+.task-body li{font-size:12px;color:#374151;line-height:1.6;margin-bottom:4px;}
+.tip-box{background:#EEF6FF;border-left:3px solid #3B82F6;border-radius:0 7px 7px 0;padding:8px 12px;margin:8px 0;font-size:11px;color:#1E40AF;line-height:1.5;}
+.warn-box{background:#FEF3E2;border-left:3px solid var(--warn);border-radius:0 7px 7px 0;padding:8px 12px;margin:8px 0;font-size:11px;color:#92400E;line-height:1.5;}
+.ok-box{background:#E8F5EE;border-left:3px solid var(--ok);border-radius:0 7px 7px 0;padding:8px 12px;margin:8px 0;font-size:11px;color:var(--ok);line-height:1.5;}
+.step-r{display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;}
+.step-n{width:19px;height:19px;border-radius:50%;background:var(--navy);color:var(--gold);font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+
+/* ADMIN BUTTON */
+.admin-btn-wrap{text-align:center;margin:32px 0 8px;}
+.admin-btn{display:inline-flex;align-items:center;gap:8px;background:var(--navy);color:var(--gold);border:1.5px solid var(--gold);border-radius:100px;padding:14px 30px;font-family:var(--font-body);font-size:12px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:box-shadow .25s,transform .2s;animation:pulseGold 3s ease infinite;}
+.admin-btn:hover{box-shadow:0 0 28px rgba(201,168,76,.25);transform:translateY(-2px);}
+.admin-btn svg{width:14px;height:14px;stroke:var(--gold);}
+
+/* FOOTER */
+.footer{background:var(--navy);color:rgba(255,255,255,.45);text-align:center;padding:20px;font-size:11px;}
+.footer span{color:var(--gold);}
+
+/* TOAST */
+.live-toast{position:fixed;bottom:24px;right:24px;background:var(--navy);border:1px solid rgba(201,168,76,.3);border-radius:9px;padding:11px 16px;font-size:12px;color:#E8E4DC;z-index:9999;animation:fadeUp .25s ease;display:none;max-width:280px;box-shadow:0 8px 28px rgba(0,0,0,.25);}
+.live-toast.show{display:block;}
+
+@media(max-width:640px){.cover{padding:40px 24px;}.cover-title{font-size:32px;}.container{padding:28px 20px;}.gbp-grid{grid-template-columns:1fr;}}
+
+/* ═══════════════════════════════════════
+   API SIDE PANEL — Completamente rediseñado
+   ═══════════════════════════════════════ */
+#apiPanel{
+  position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:800;
+  display:flex;align-items:stretch;gap:0;
+}
+#apiPanelToggle{
+  background:var(--navy);border:1px solid rgba(201,168,76,.4);border-right:none;
+  border-radius:12px 0 0 12px;padding:16px 9px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:9px;
+  box-shadow:-4px 0 20px rgba(0,0,0,.25);transition:background .2s;
+  position:relative;
+}
+#apiPanelToggle:hover{background:#162e54;}
+.apt-label{writing-mode:vertical-rl;text-orientation:mixed;transform:rotate(180deg);
+  font-size:9px;letter-spacing:2px;color:rgba(255,255,255,.5);text-transform:uppercase;}
+.apt-dot-wrap{display:flex;flex-direction:column;gap:5px;align-items:center;}
+.apt-dot{width:8px;height:8px;border-radius:50%;transition:background .4s;}
+.apt-arrow{font-size:11px;color:rgba(255,255,255,.35);transition:transform .3s;}
+#apiPanelToggle.open .apt-arrow{transform:rotate(180deg);}
+.apt-badge{
+  background:#E74C3C;color:#fff;font-size:8px;font-weight:700;
+  width:16px;height:16px;border-radius:50%;display:none;align-items:center;justify-content:center;
+  position:absolute;top:6px;right:-5px;border:2px solid var(--cream);
+}
+
+/* Panel body with scroll */
+#apiPanelBody{
+  background:var(--navy);border:1px solid rgba(201,168,76,.2);
+  border-radius:14px 0 0 14px;width:0;overflow:hidden;
+  transition:width .32s cubic-bezier(.4,0,.2,1);
+  box-shadow:-8px 0 32px rgba(0,0,0,.35);
+  max-height:88vh;display:flex;flex-direction:column;
+}
+#apiPanel.expanded #apiPanelBody{width:310px;}
+.apb-scroll{width:310px;overflow-y:auto;flex:1;scrollbar-width:thin;scrollbar-color:rgba(201,168,76,.2) transparent;}
+.apb-scroll::-webkit-scrollbar{width:4px;}
+.apb-scroll::-webkit-scrollbar-thumb{background:rgba(201,168,76,.2);border-radius:4px;}
+.apb-inner{padding:18px 16px 14px;}
+.apb-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;}
+.apb-title{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--gold);display:flex;align-items:center;gap:7px;}
+.apb-close{background:none;border:none;color:rgba(255,255,255,.3);font-size:16px;cursor:pointer;
+  padding:2px 6px;border-radius:4px;transition:all .15s;}
+.apb-close:hover{color:#fff;background:rgba(255,255,255,.08);}
+
+/* API Entry card */
+.api-entry{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);
+  border-radius:10px;margin-bottom:8px;overflow:hidden;
+  transition:border-color .2s;
+}
+.api-entry.connected{border-color:rgba(201,168,76,.3);}
+.api-entry.has-error{border-color:rgba(231,76,60,.2);}
+.ae-main{padding:11px 12px;cursor:pointer;}
+.ae-main:hover{background:rgba(255,255,255,.03);}
+.ae-top{display:flex;align-items:center;gap:8px;margin-bottom:4px;}
+.ae-icon{font-size:15px;flex-shrink:0;}
+.ae-name{font-size:12px;font-weight:600;color:#E8E4DC;flex:1;line-height:1.2;}
+.ae-status{font-size:9px;padding:2px 8px;border-radius:100px;font-weight:700;
+  letter-spacing:.6px;text-transform:uppercase;white-space:nowrap;}
+.aes-live{background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3);color:var(--gold);}
+.aes-cfg{background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.25);color:var(--gold);}
+.aes-off{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.3);}
+.aes-err{background:rgba(231,76,60,.12);border:1px solid rgba(231,76,60,.25);color:#E74C3C;}
+.ae-desc{font-size:10px;color:rgba(255,255,255,.38);line-height:1.45;margin-bottom:7px;}
+.ae-actions{display:flex;align-items:center;justify-content:space-between;gap:6px;}
+.ae-detail{font-size:10px;color:rgba(255,255,255,.22);}
+.ae-btn-row{display:flex;gap:5px;}
+.ae-btn{font-size:10px;background:rgba(201,168,76,.1);border:1px solid rgba(201,168,76,.18);
+  color:var(--gold);border-radius:5px;padding:3px 9px;cursor:pointer;
+  font-family:var(--font-body);transition:all .15s;white-space:nowrap;}
+.ae-btn:hover{background:rgba(201,168,76,.22);}
+.ae-btn-connect{font-size:10px;background:var(--gold);border:none;
+  color:var(--navy);border-radius:5px;padding:3px 9px;cursor:pointer;
+  font-family:var(--font-body);font-weight:600;transition:all .15s;white-space:nowrap;}
+.ae-btn-connect:hover{background:#DDB95A;}
+
+/* Expandable steps drawer */
+.ae-steps{display:none;border-top:1px solid rgba(255,255,255,.07);padding:12px 12px 12px;
+  background:rgba(0,0,0,.15);}
+.ae-steps.open{display:block;}
+.ae-steps-title{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;
+  color:rgba(255,255,255,.4);margin-bottom:10px;}
+.ae-step{display:flex;gap:8px;align-items:flex-start;margin-bottom:8px;font-size:11px;
+  color:rgba(255,255,255,.6);line-height:1.45;}
+.ae-step:last-child{margin-bottom:0;}
+.ae-step-n{width:17px;height:17px;border-radius:50%;background:rgba(201,168,76,.2);
+  border:1px solid rgba(201,168,76,.3);color:var(--gold);font-size:9px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.ae-step code{background:rgba(255,255,255,.08);padding:1px 5px;border-radius:3px;font-size:10px;color:var(--gold-light);}
+.ae-step a{color:var(--gold);text-decoration:none;opacity:.8;}
+.ae-step a:hover{opacity:1;text-decoration:underline;}
+.ae-hint-box{background:rgba(201,168,76,.06);border:1px solid rgba(201,168,76,.15);
+  border-radius:6px;padding:7px 10px;margin-top:8px;font-size:10px;color:rgba(255,255,255,.5);line-height:1.4;}
+.ae-warn-box{background:rgba(231,76,60,.06);border:1px solid rgba(231,76,60,.15);
+  border-radius:6px;padding:7px 10px;margin-top:8px;font-size:10px;color:rgba(255,100,100,.7);line-height:1.4;}
+
+/* Key input inside panel */
+.ae-key-input{width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:6px;padding:7px 10px;color:#E8E4DC;font-size:11px;
+  font-family:var(--font-body);outline:none;transition:border-color .2s;margin-bottom:6px;}
+.ae-key-input:focus{border-color:rgba(201,168,76,.4);}
+.ae-key-input::placeholder{color:rgba(255,255,255,.2);font-size:10px;}
+.ae-save-btn{width:100%;background:var(--gold);color:var(--navy);border:none;border-radius:6px;
+  padding:7px;font-size:11px;font-weight:600;cursor:pointer;font-family:var(--font-body);
+  transition:all .2s;}
+.ae-save-btn:hover{background:#DDB95A;}
+
+/* Live dot */
+.ae-live-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);
+  animation:pulseGold 2s ease infinite;display:inline-block;margin-right:3px;}
+
+/* Panel footer */
+.apb-footer-wrap{padding:10px 16px 14px;border-top:1px solid rgba(255,255,255,.06);}
+.apb-summary{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.apb-summary-text{font-size:10px;color:rgba(255,255,255,.3);}
+.apb-summary-count{font-size:11px;font-weight:600;color:var(--gold);}
+
+/* WP section in report */
+.wp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;}
+.wp-card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:16px;}
+.wp-card-title{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+.wp-status-row{display:flex;align-items:center;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--border);font-size:12px;}
+.wp-status-row:last-child{border-bottom:none;}
+.wp-plugin-name{color:var(--navy);font-weight:500;}
+.wp-open-link{font-size:11px;color:var(--gold);text-decoration:none;background:rgba(201,168,76,.08);
+  border:1px solid rgba(201,168,76,.2);padding:2px 8px;border-radius:5px;transition:all .15s;}
+.wp-open-link:hover{background:rgba(201,168,76,.18);}
+.slb-wordpress{background:#FFF5F5;border:1px solid #FCA5A5;}
+.slb-wordpress .slb-title{color:#991B1B;}
+.slb-wordpress .slb-sub{color:#DC2626;}
+.slb-wordpress .slb-auto{background:#FEE2E2;color:#991B1B;}
+
+</style>
+</head>
+<body>
+
+<!-- ═══ LIVE TOPBAR ═══ -->
+<div class="live-bar">
+  <div class="lb-brand">
+    <div class="lb-logo">WY</div>
+    <div class="lb-title">Wonder <em>Yachting</em> — SEO Report Live</div>
+  </div>
+  <div class="lb-right">
+    <div class="live-badge"><div class="live-dot"></div>LIVE</div>
+    <span class="ts-text" id="liveTimestamp">Cargando...</span>
+    <span class="api-status-chip chip-loading" id="apiStatus">⏳ Iniciando</span>
+    <button class="btn-topbar btn-refresh" id="refreshBtn" onclick="runAll()" disabled>↻ Actualizar</button>
+    <button class="btn-topbar btn-apikey" onclick="openCfg()">⚙ Configurar APIs</button>
+  </div>
+</div>
+
+
+<!-- ═══ CONFIG MODAL — Claves separadas por API ═══ -->
+<div class="cfg-overlay" id="cfgOverlay" onclick="if(event.target===this)closeCfg()">
+  <div class="cfg-card" style="max-width:540px;max-height:90vh;overflow-y:auto;">
+    <button class="cfg-close" onclick="closeCfg()">✕</button>
+    <h3>⚙ Configurar APIs</h3>
+    <p class="cfg-sub">Cada API tiene su propia clave independiente. Completa las que tengas disponibles — las demás quedan en modo demo.</p>
+
+    <div style="background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.15);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:11px;color:rgba(255,255,255,.5);line-height:1.5;">
+      💡 Tus claves se guardan en este navegador (localStorage). No se envían a ningún servidor externo.
+    </div>
+
+    <div class="cfg-field">
+      <label>🌐 URL del sitio</label>
+      <input class="cfg-input" type="text" id="cfgUrl" value="https://wonderyachting.com">
+      <div class="cfg-hint">URL principal del sitio web a auditar</div>
+    </div>
+
+    <div style="font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);margin:14px 0 10px;">── APIs de Google ──</div>
+
+    <div class="cfg-field">
+      <label>⚡ PageSpeed Insights API Key</label>
+      <input class="cfg-input" type="password" id="cfgKeyPS" placeholder="AIzaSy... (PageSpeed solamente)">
+      <div class="cfg-hint">En Google Cloud → Biblioteca → habilita <strong>PageSpeed Insights API</strong> → Credenciales → crea clave específica</div>
+    </div>
+
+    <div class="cfg-field">
+      <label>📍 Google Business Profile — API Key + Place ID</label>
+      <input class="cfg-input" type="password" id="cfgKeyGBP" placeholder="AIzaSy... (Places API)" style="margin-bottom:6px;">
+      <input class="cfg-input" type="text" id="cfgPlaceId" placeholder="ChIJ... (Place ID de Wonder Yachting)">
+      <div class="cfg-hint">Habilita <strong>Places API</strong> en Google Cloud. Place ID: busca en <a href="https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder" target="_blank" style="color:var(--gold);">Place ID Finder ↗</a></div>
+    </div>
+
+    <div class="cfg-field">
+      <label>🔍 Search Console API Key</label>
+      <input class="cfg-input" type="password" id="cfgKeySC" placeholder="AIzaSy... (Search Console API)">
+      <div class="cfg-hint">Habilita <strong>Google Search Console API</strong>. Requiere también OAuth para datos completos — actualmente datos via Looker Studio</div>
+    </div>
+
+    <div class="cfg-field">
+      <label>📈 Google Analytics 4 — Measurement ID</label>
+      <input class="cfg-input" type="text" id="cfgGA4" placeholder="G-XXXXXXXXXX o GTM-XXXXXXX">
+      <div class="cfg-hint">Measurement ID de GA4 o el GTM container ID. El sitio ya usa GTM-TCHMRBPB</div>
+    </div>
+
+    <div style="font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);margin:14px 0 10px;">── Dashboards y Ads ──</div>
+
+    <div class="cfg-field">
+      <label>📊 Looker Studio URL (SEO + Google Ads + GA4)</label>
+      <input class="cfg-input" type="text" id="cfgLooker" placeholder="https://datastudio.google.com/reporting/...">
+      <div class="cfg-hint">Pega la URL de tu reporte de Looker Studio. Debe estar en modo "público" o embebible</div>
+    </div>
+
+    <div class="cfg-field">
+      <label>📘 Facebook / Meta Ads — Access Token</label>
+      <input class="cfg-input" type="password" id="cfgMetaToken" placeholder="EAAxxxxxxx... (Meta Business Access Token)">
+      <div class="cfg-hint">Obtén en <a href="https://developers.facebook.com/tools/explorer/" target="_blank" style="color:var(--gold);">Meta Graph Explorer ↗</a> con permisos ads_read, read_insights</div>
+    </div>
+
+    <div class="cfg-field">
+      <label>📘 Meta Ads Account ID</label>
+      <input class="cfg-input" type="text" id="cfgMetaAdAccount" placeholder="act_XXXXXXXXXX">
+      <div class="cfg-hint">Encuentra el ID en Meta Business Suite → Configuración → Cuentas publicitarias</div>
+    </div>
+
+    <div class="cfg-actions">
+      <button class="cfg-btn-primary" onclick="saveCfg()">💾 Guardar y activar en vivo</button>
+      <button class="cfg-btn-demo" onclick="runDemo()">▶ Ver demo</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SUCCESS MODAL ═══ -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-modal">
+    <div class="sm-ring">✅</div>
+    <h3 id="smTitle">APIs Conectadas</h3>
+    <p class="sm-sub" id="smSub">Los datos se están actualizando en tiempo real para wonderyachting.com</p>
+    <div class="sm-details">
+      <div class="sm-row"><span class="sm-row-label">PageSpeed API</span><span class="sm-row-val ok" id="sm-ps">✅ Activa</span></div>
+      <div class="sm-row"><span class="sm-row-label">Score Móvil</span><span class="sm-row-val" id="sm-mobile">—</span></div>
+      <div class="sm-row"><span class="sm-row-label">Score Escritorio</span><span class="sm-row-val" id="sm-desktop">—</span></div>
+      <div class="sm-row"><span class="sm-row-label">Google Business Profile</span><span class="sm-row-val" id="sm-gbp">—</span></div>
+      <div class="sm-row"><span class="sm-row-label">Looker Studio</span><span class="sm-row-val" id="sm-looker">—</span></div>
+      <div class="sm-row"><span class="sm-row-label">Facebook Ads</span><span class="sm-row-val warn">⚠️ Conectar en Looker Studio</span></div>
+      <div class="sm-row"><span class="sm-row-label">Auto-actualización</span><span class="sm-row-val ok">✅ Cada 24 horas</span></div>
+    </div>
+    <button class="btn-sm-close" onclick="document.getElementById('successOverlay').classList.remove('open')">Ver reporte en vivo →</button>
+  </div>
+</div>
+
+<!-- ═══ COVER ═══ -->
+<div class="cover">
+  <div class="cover-live-tag"><div class="cover-live-dot"></div>SEO Report · Tiempo Real · Wonder Yachting</div>
+  <h1 class="cover-title">Wonder <em>Yachting</em><br>SEO Report</h1>
+  <p class="cover-sub">Analítica · SEO Técnico · On-Page · Off-Page · Business Profile · Looker Studio</p>
+  <div class="cover-meta">
+    <div class="cmi"><div class="cml">Dominio</div><div class="cmv">wonderyachting.com</div></div>
+    <div class="cmi"><div class="cml">Período base</div><div class="cmv">Feb – May 2026</div></div>
+    <div class="cmi"><div class="cml">Actualización</div><div class="cmv" id="coverDate">Cargando...</div></div>
+    <div class="cmi"><div class="cml">Plataforma</div><div class="cmv">WordPress + Elementor</div></div>
+  </div>
+  <div class="cover-scores">
+    <div class="score-pill"><div class="sp-num" id="cv-mobile" style="color:#E74C3C;">38</div><div class="sp-desc">Rendimiento<br>Móvil</div></div>
+    <div class="score-pill"><div class="sp-num" id="cv-desktop" style="color:var(--warn);">83</div><div class="sp-desc">Rendimiento<br>Escritorio</div></div>
+    <div class="score-pill"><div class="sp-num" id="cv-seo" style="color:#2ECC71;">92</div><div class="sp-desc">SEO<br>Score</div></div>
+    <div class="score-pill"><div class="sp-num" id="cv-acc" style="color:#2ECC71;">91</div><div class="sp-desc">Accesibilidad</div></div>
+    <div class="score-pill"><div class="sp-num" id="cv-pos" style="color:var(--warn);">30</div><div class="sp-desc">Posición<br>Promedio</div></div>
+    <div class="score-pill"><div class="sp-num" id="cv-rating" style="color:#FBBF24;">—</div><div class="sp-desc">Rating<br>Google</div></div>
+  </div>
+  <!-- api badges removed -->
+</div>
+<div class="container">
+
+<!-- ════ 1. ANALÍTICA ════ -->
+<div class="section anim-section">
+  <div class="section-label-bar slb-searchconsole">
+    <div class="slb-icon">🔍</div>
+    <div class="slb-content">
+      <div class="slb-title">Google Search Console</div>
+      <div class="slb-sub">Tráfico orgánico · Clics · Impresiones · CTR · Posición</div>
+    </div>
+    <div class="slb-auto">📊 Vía Looker Studio</div>
+  </div>
+  <div class="section-header">
+    <div class="section-num">1</div>
+    <h2 class="section-title">Analítica y Estado Actual</h2>
+    <span class="section-sub">Feb–May 2026 · 89 días</span>
+  </div>
+  <div class="metric-row">
+    <div class="metric-card"><div class="m-label">Clics totales</div><div class="m-val" style="color:var(--navy);">77</div><div class="m-note">0.87 clics/día</div><div class="m-delta delta-up">↑ +24% vs período anterior</div></div>
+    <div class="metric-card"><div class="m-label">Impresiones</div><div class="m-val" style="color:var(--navy);">2,314</div><div class="m-note">26 impr./día</div><div class="m-delta delta-up">↑ +17% creciendo</div></div>
+    <div class="metric-card"><div class="m-label">CTR Promedio</div><div class="m-val" style="color:var(--warn);">3.3%</div><div class="m-note">Meta: &gt;5%</div><div class="m-delta delta-flat">→ Mejorable</div></div>
+    <div class="metric-card"><div class="m-label">Posición Prom.</div><div class="m-val" style="color:var(--danger);">30.0</div><div class="m-note">Meta: &lt;15</div><div class="m-delta delta-down">↓ Página 3 de Google</div></div>
+  </div>
+  <div class="chart-wrap">
+    <div class="chart-title">Tendencia últimos 30 días — Clics vs Impresiones</div>
+    <div class="chart-container"><canvas id="trendChart"></canvas></div>
+  </div>
+  <div class="issue-list">
+    <div class="issue-card good"><div class="issue-icon">✅</div><div><div class="issue-title">Search Console verificado + GA4 activo</div><div class="issue-desc">GTM-TCHMRBPB activo. Sin penalizaciones detectadas. Tendencia de impresiones creciente (pico 70 impr. el 25 mayo).</div></div></div>
+    <div class="issue-card warning"><div class="issue-icon">⚠️</div><div><div class="issue-title">77 clics en 89 días — Tráfico muy bajo para el nicho</div><div class="issue-desc">El mercado de yates de lujo en Miami requiere mayor visibilidad orgánica. La posición promedio 30 indica que la mayoría de páginas están en página 3+ de Google.</div></div></div>
+  </div>
+  <div class="insight-box"><div class="ib-label">Insight</div><p>El blog de tendencias está funcionando — el post de FIFA World Cup ya tiene 106 impresiones en posición 7.5. La estrategia es correcta, solo necesita consistencia y optimización de meta descriptions.</p></div>
+</div>
+
+<hr class="divider">
+
+<!-- ════ 2. SEO TÉCNICO ════ -->
+<div class="section anim-section">
+  <div class="section-label-bar slb-pagespeed">
+    <div class="slb-icon">⚡</div>
+    <div class="slb-content">
+      <div class="slb-title">Google PageSpeed Insights API</div>
+      <div class="slb-sub">Core Web Vitals · LCP · FCP · TBT · CLS · Rendimiento móvil y escritorio</div>
+    </div>
+    <div class="slb-auto">⚡ API en tiempo real</div>
+  </div>
+  <div class="section-header">
+    <div class="section-num">2</div>
+    <h2 class="section-title">Auditoría de SEO Técnico</h2>
+    <span class="section-sub" id="psUpdated">PageSpeed · En vivo</span>
+  </div>
+  <h3 style="font-size:14px;font-weight:500;margin-bottom:12px;">Core Web Vitals — Móvil vs Escritorio</h3>
+  <table class="data-table">
+    <thead><tr><th>Métrica</th><th>Móvil (Live)</th><th>Escritorio (Live)</th><th>Umbral ideal</th><th>Estado</th></tr></thead>
+    <tbody>
+      <tr><td><strong>LCP</strong> (Largest Contentful Paint)</td><td style="color:var(--danger);font-weight:500;" id="td-lcp-m">7.9 s</td><td style="color:var(--ok);" id="td-lcp-d">0.7 s</td><td>&lt;2.5s</td><td><span class="badge badge-red">Crítico móvil</span></td></tr>
+      <tr><td><strong>FCP</strong> (First Contentful Paint)</td><td style="color:var(--danger);font-weight:500;" id="td-fcp-m">4.1 s</td><td style="color:var(--ok);" id="td-fcp-d">0.5 s</td><td>&lt;1.8s</td><td><span class="badge badge-red">Crítico móvil</span></td></tr>
+      <tr><td><strong>TBT</strong> (Total Blocking Time)</td><td style="color:var(--danger);font-weight:500;" id="td-tbt-m">1,070 ms</td><td style="color:var(--warn);" id="td-tbt-d">360 ms</td><td>&lt;200ms</td><td><span class="badge badge-red">Falla ambos</span></td></tr>
+      <tr><td><strong>CLS</strong> (Cumulative Layout Shift)</td><td style="color:var(--ok);">0</td><td style="color:var(--ok);">0</td><td>&lt;0.1</td><td><span class="badge badge-green">Excelente ✓</span></td></tr>
+      <tr><td><strong>Speed Index</strong></td><td style="color:var(--danger);font-weight:500;" id="td-si-m">7.2 s</td><td style="color:var(--ok);" id="td-si-d">1.3 s</td><td>&lt;3.4s</td><td><span class="badge badge-red">Crítico móvil</span></td></tr>
+    </tbody>
+  </table>
+  <div class="issue-list" style="margin-top:14px;">
+    <div class="issue-card critical"><div class="issue-icon">🔴</div><div><div class="issue-title">Bloqueo de renderización — ahorro 4,050 ms (móvil)</div><div class="issue-desc">CSS y JavaScript bloquean el renderizado inicial. WP Rocket → activar Defer JS + Critical CSS.</div></div></div>
+    <div class="issue-card critical"><div class="issue-icon">🔴</div><div><div class="issue-title">JavaScript sin usar — 310 KiB</div><div class="issue-desc">Elementor y plugins cargan JS que no se ejecuta. WP Rocket → activar eliminación de JS no usado.</div></div></div>
+    <div class="issue-card warning"><div class="issue-icon">⚠️</div><div><div class="issue-title">Imágenes sin WebP — ahorro 41-65 KiB</div><div class="issue-desc">Convertir a WebP en WP Rocket o ShortPixel. Impacto directo en LCP móvil.</div></div></div>
+    <div class="issue-card warning"><div class="issue-icon">⚠️</div><div><div class="issue-title">og:locale = es_ES — debe ser en_US</div><div class="issue-desc">Confunde a Google sobre el mercado objetivo. Corrección: 5 minutos en Yoast/RankMath.</div></div></div>
+    <div class="issue-card good"><div class="issue-icon">✅</div><div><div class="issue-title">SSL activo + CLS = 0 — Sin problemas críticos de seguridad ni layout</div><div class="issue-desc">Certificado HTTPS válido. Sin saltos de diseño al cargar. No requiere acción.</div></div></div>
+  </div>
+
+  <h3 style="font-size:14px;font-weight:500;margin:20px 0 12px;">Rastreabilidad e Indexación</h3>
+  <table class="data-table">
+    <thead><tr><th>Elemento</th><th>Estado</th><th>Acción</th></tr></thead>
+    <tbody>
+      <tr><td>HTTPS/SSL</td><td><span class="badge badge-green">✅ Activo</span></td><td>Sin acción requerida</td></tr>
+      <tr><td>Meta robots</td><td><span class="badge badge-green">✅ follow, index</span></td><td>Sin acción requerida</td></tr>
+      <tr><td>og:locale</td><td><span class="badge badge-red">❌ es_ES</span></td><td>Cambiar a en_US — 5 min</td></tr>
+      <tr><td>og:site_name</td><td><span class="badge badge-red">❌ Error</span></td><td>Cambiar a "Wonder Yachting"</td></tr>
+      <tr><td>Vínculos rastreables</td><td><span class="badge badge-red">❌ Error detectado</span></td><td>Reemplazar botones JS por &lt;a href&gt;</td></tr>
+      <tr><td>Sitemap.xml</td><td><span class="badge badge-amber">⚠️ Verificar</span></td><td>Confirmar envío en Search Console</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<hr class="divider">
+
+<!-- ════ 3. SEO ON-PAGE ════ -->
+<div class="section anim-section">
+  <div class="section-label-bar slb-ga4">
+    <div class="slb-icon">📝</div>
+    <div class="slb-content">
+      <div class="slb-title">SEO On-Page — Contenido y Keywords</div>
+      <div class="slb-sub">Meta etiquetas · Keyword research · Estructura de contenido · Imágenes</div>
+    </div>
+    <div class="slb-auto">📋 Análisis manual + datos SC</div>
+  </div>
+  <div class="section-header">
+    <div class="section-num">3</div>
+    <h2 class="section-title">Auditoría de SEO On-Page</h2>
+    <span class="section-sub">Contenido · Keywords · Meta</span>
+  </div>
+  <h3 style="font-size:14px;font-weight:500;margin-bottom:12px;">Keyword Research — Top oportunidades</h3>
+  <table class="data-table">
+    <thead><tr><th>Keyword</th><th>Impr.</th><th>Clics</th><th>Posición</th><th>Oportunidad</th></tr></thead>
+    <tbody>
+      <tr><td>aqua luxury yacht miami</td><td>114</td><td style="color:var(--danger);">0</td><td><span class="badge badge-amber">15.9</span></td><td><span class="badge badge-red">🔴 Urgente</span></td></tr>
+      <tr><td>bachelorette party boat miami</td><td>48</td><td style="color:var(--danger);">0</td><td><span class="badge badge-red">84.8</span></td><td><span class="badge badge-red">🔴 Urgente</span></td></tr>
+      <tr><td>party yacht charter miami</td><td>35</td><td style="color:var(--danger);">0</td><td><span class="badge badge-red">81.4</span></td><td><span class="badge badge-red">🔴 Urgente</span></td></tr>
+      <tr><td>marina wonder yacht charter</td><td>41</td><td>0</td><td><span class="badge badge-amber">21.3</span></td><td><span class="badge badge-amber">🟡 Alta</span></td></tr>
+      <tr><td>leopard 60 catamaran</td><td>30</td><td>0</td><td><span class="badge badge-green">6.4</span></td><td><span class="badge badge-green">✅ Optimizar</span></td></tr>
+      <tr><td>wonder yachting</td><td>12</td><td style="color:var(--ok);">4</td><td><span class="badge badge-green">1.6</span></td><td><span class="badge badge-green">✅ Marca — Pos.1</span></td></tr>
+    </tbody>
+  </table>
+  <div class="issue-list" style="margin-top:14px;">
+    <div class="issue-card critical"><div class="issue-icon">🔴</div><div><div class="issue-title">/yachts/aqua/ — 213 impresiones · posición 19.9 · Máxima prioridad</div><div class="issue-desc">Está al borde de página 1. Con optimización de H1, contenido, ALT de imágenes y meta description puede multiplicar clics x5.</div></div></div>
+    <div class="issue-card warning"><div class="issue-icon">⚠️</div><div><div class="issue-title">Meta descriptions del blog muy cortas — impacto en CTR</div><div class="issue-desc">El post de F1 tiene solo "Miami · Formula 1" (18 chars). Todas deben tener 140–160 caracteres con CTA claro.</div></div></div>
+    <div class="issue-card good"><div class="issue-icon">✅</div><div><div class="issue-title">Blog 2x/semana activo — estrategia correcta</div><div class="issue-desc">9+ posts con temáticas de tendencia. FIFA World Cup ya en posición 7.5 con 106 impresiones. Continuar.</div></div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;">
+    <div class="chart-wrap"><div class="chart-title">Clics por dispositivo</div><div class="chart-container" style="height:170px"><canvas id="deviceChart"></canvas></div></div>
+    <div class="chart-wrap"><div class="chart-title">Clics por país (top 5)</div><div class="chart-container" style="height:170px"><canvas id="countryChart"></canvas></div></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ════ 4. SEO OFF-PAGE ════ -->
+<div class="section anim-section">
+  <div class="section-label-bar slb-offpage">
+    <div class="slb-icon">🔗</div>
+    <div class="slb-content">
+      <div class="slb-title">SEO Off-Page — Autoridad y Backlinks</div>
+      <div class="slb-sub">Domain Rating · Perfil de enlaces · Benchmarking de competencia</div>
+    </div>
+    <div class="slb-auto">📋 Análisis manual + Ahrefs/Semrush</div>
+  </div>
+  <div class="section-header">
+    <div class="section-num">4</div>
+    <h2 class="section-title">SEO Off-Page y Benchmarking</h2>
+    <span class="section-sub">Autoridad · Backlinks · Competencia</span>
+  </div>
+  <div class="metric-row">
+    <div class="metric-card"><div class="m-label">Domain Age</div><div class="m-val" style="color:var(--warn);">~2 años</div><div class="m-note">Joven para nicho competitivo</div></div>
+    <div class="metric-card"><div class="m-label">DR Estimado</div><div class="m-val" style="color:var(--danger);">&lt;15</div><div class="m-note">Requiere link building activo</div></div>
+    <div class="metric-card"><div class="m-label">Backlinks</div><div class="m-val" style="color:var(--danger);">Bajo</div><div class="m-note">Perfil en construcción</div></div>
+    <div class="metric-card"><div class="m-label">Mercado</div><div class="m-val" style="color:var(--navy);">Miami</div><div class="m-note">EE.UU. — objetivo principal</div></div>
+  </div>
+  <table class="data-table">
+    <thead><tr><th>Competidor</th><th>Fortaleza</th><th>Ventaja</th><th>Amenaza</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Miami Yacht Charters</strong></td><td><span class="badge badge-red">Alta</span></td><td>Dominio antiguo, +40 yates</td><td>Posición 1 en keywords principales</td></tr>
+      <tr><td><strong>Miami VIP Yacht Rentals</strong></td><td><span class="badge badge-red">Alta</span></td><td>57 yates, amplia cobertura</td><td>Cubre todos los eventos</td></tr>
+      <tr><td><strong>Yacht Charters of Miami</strong></td><td><span class="badge badge-amber">Media</span></td><td>Concierge, multi-destino</td><td>Term charters y Bahamas</td></tr>
+      <tr style="background:#FEF9EE;"><td><strong>Wonder Yachting ★</strong></td><td><span class="badge badge-amber">En desarrollo</span></td><td>Blog moderno, diseño premium</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <div class="insight-box"><div class="ib-label">Oportunidad competitiva</div><p>Los competidores tienen diseños anticuados y estrategias de contenido débiles. Wonder Yachting tiene ventaja real en diseño y blog de tendencias. El FIFA World Cup 2026 en Miami es una oportunidad única para ganar autoridad temática rápidamente.</p></div>
+</div>
+
+<hr class="divider">
+
+<!-- ════ 5. GOOGLE BUSINESS PROFILE ════ -->
+<div class="section anim-section">
+  <div class="section-label-bar slb-gbp">
+    <div class="slb-icon">📍</div>
+    <div class="slb-content">
+      <div class="slb-title">Google Business Profile — Mi Negocio en Google Maps</div>
+      <div class="slb-sub">Rating · Reseñas · Información · Horarios · Visibilidad local en Maps</div>
+    </div>
+    <div class="slb-auto">📍 Places API</div>
+  </div>
+  <div class="section-header">
+    <div class="section-num">5</div>
+    <h2 class="section-title">Google Business Profile</h2>
+    <span class="section-sub" id="gbpUpdated">Places API · En vivo</span>
+  </div>
+
+  <!-- GBP LIVE DATA -->
+  <div id="gbpData" style="display:none;">
+    <div class="gbp-grid">
+      <div class="gbp-card">
+        <div class="gbp-card-title">Rating y Reseñas</div>
+        <div class="rating-num" id="gbp-rating">—</div>
+        <div class="stars-row" id="gbp-stars"></div>
+        <div class="rating-count" id="gbp-count">— reseñas</div>
+      </div>
+      <div class="gbp-card">
+        <div class="gbp-card-title">Información del negocio</div>
+        <div class="gbp-info-row"><div class="gbp-info-icon">📍</div><div id="gbp-address">Cargando...</div></div>
+        <div class="gbp-info-row"><div class="gbp-info-icon">📞</div><div id="gbp-phone">Cargando...</div></div>
+        <div class="gbp-info-row"><div class="gbp-info-icon">🌐</div><div id="gbp-website">Cargando...</div></div>
+        <div class="gbp-info-row"><div class="gbp-info-icon">🕐</div><div id="gbp-hours">Cargando...</div></div>
+      </div>
+    </div>
+    <div class="gbp-card" style="margin-bottom:14px;">
+      <div class="gbp-card-title">Reseñas recientes</div>
+      <div id="gbp-reviews"></div>
+    </div>
+  </div>
+
+  <!-- GBP PLACEHOLDER (shown when no Place ID) -->
+  <div class="gbp-placeholder" id="gbpPlaceholder">
+    <h4>📍 Conectar Google Business Profile</h4>
+    <p>Para mostrar tu rating, reseñas e información en tiempo real, necesitas configurar tu Place ID. Es un dato de un solo clic.</p>
+    <div class="setup-box" style="max-width:480px;margin:0 auto 16px;">
+      <h4>Cómo obtener tu Place ID (2 minutos):</h4>
+      <div class="setup-step"><div class="ss-num">1</div><span>Ve a <code>developers.google.com/maps/documentation/javascript/examples/places-placeid-finder</code></span></div>
+      <div class="setup-step"><div class="ss-num">2</div><span>Busca "Wonder Yachting Miami" en el mapa</span></div>
+      <div class="setup-step"><div class="ss-num">3</div><span>Copia el Place ID (empieza con <code>ChIJ...</code>)</span></div>
+      <div class="setup-step"><div class="ss-num">4</div><span>Pégalo en <strong>⚙ Configurar APIs → Google Place ID</strong></span></div>
+    </div>
+    <button class="btn-find-place" onclick="window.open('https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder','_blank')">Encontrar mi Place ID ↗</button>
+  </div>
+
+  <div class="issue-list" style="margin-top:14px;">
+    <div class="issue-card info"><div class="issue-icon">ℹ️</div><div><div class="issue-title">Google Business Profile es crítico para búsquedas locales</div><div class="issue-desc">Las búsquedas "yacht rental near me" o "yacht charter miami" muestran primero el mapa de Google. Sin un perfil optimizado con fotos, reseñas y horarios, Wonder Yachting no aparece en esas búsquedas locales de alto intento de compra.</div></div></div>
+    <div class="issue-card warning"><div class="issue-icon">⚠️</div><div><div class="issue-title">Acción recomendada: solicitar reseñas activamente</div><div class="issue-desc">Cada cliente que completa un charter es una oportunidad de reseña 5 estrellas. Un mensaje automático de BB360 post-servicio pidiendo reseña puede multiplicar el rating visible en Google Maps.</div></div></div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ════ 6a. LOOKER STUDIO ════ -->
+<div class="section anim-section">
+  <div class="section-label-bar slb-looker">
+    <div class="slb-icon">📊</div>
+    <div class="slb-content">
+      <div class="slb-title">Looker Studio — Dashboard Unificado</div>
+      <div class="slb-sub">Search Console + GA4 + Ads · Reporte consolidado con acceso centralizado</div>
+    </div>
+    <div class="slb-auto">URL configurable</div>
+  </div>
+  <div class="section-header">
+    <div class="section-num">6</div>
+    <h2 class="section-title">Looker Studio</h2>
+    <span class="section-sub">Dashboard unificado</span>
+  </div>
+
+  <div class="looker-full">
+    <div class="looker-head">
+      <div>
+        <h4>Looker Studio — Wonder Yachting</h4>
+        <p>Dashboard central · Conecta tus fuentes de datos desde Looker Studio</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <div class="looker-status-badge lsb-pending" id="lookerBadge">⏳ Configurar URL</div>
+        <button class="btn-looker-r" onclick="reloadLooker()">↻</button>
+      </div>
+    </div>
+    <div class="looker-chips">
+      <div class="lchip">Search Console</div>
+      <div class="lchip">GA4</div>
+      <div class="lchip">Google Ads</div>
+      <div class="lchip">Meta Ads</div>
+      <div class="lchip">Países</div>
+      <div class="lchip">Dispositivos</div>
+    </div>
+    <div id="lookerBody">
+      <div class="looker-empty-state" id="lookerEmpty">
+        <div class="les-icon">📊</div>
+        <div class="les-title">Reporte Looker Studio</div>
+        <p class="les-text">Conecta tu URL de Looker Studio en el panel de APIs para ver el dashboard completo aquí.</p>
+        <div class="les-steps">
+          <div class="les-step"><div class="les-num">1</div><span>Abre el panel de APIs (▶ derecha) → sección Looker Studio</span></div>
+          <div class="les-step"><div class="les-num">2</div><span>Pega la URL: <code>datastudio.google.com/reporting/994ab1cb...</code></span></div>
+          <div class="les-step"><div class="les-num">3</div><span>Guarda — el reporte aparece aquí automáticamente</span></div>
+        </div>
+        <button class="btn-open-ls" onclick="window.open('https://datastudio.google.com/reporting/994ab1cb-50ca-4f28-a56d-90b46c383c9f','_blank')">Abrir en Looker Studio ↗</button>
+      </div>
+      <iframe class="looker-iframe" id="lookerIframe" src="" style="display:none;" allowfullscreen sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ════ 6b. GOOGLE ADS ════ -->
+<div class="section anim-section">
+  <div class="section-label-bar slb-gads">
+    <div class="slb-icon">💰</div>
+    <div class="slb-content">
+      <div class="slb-title">Google Ads</div>
+      <div class="slb-sub">Campañas · Impresiones pagadas · Clics · CPC · Conversiones · ROAS · Quality Score</div>
+    </div>
+    <div class="slb-auto">API independiente</div>
+  </div>
+  <div class="section-header">
+    <div class="section-num">6b</div>
+    <h2 class="section-title">Google Ads</h2>
+    <span class="section-sub">Campaña de pago · SEM</span>
+  </div>
+
+  <div class="looker-full" style="margin-bottom:16px;">
+    <div class="looker-head">
+      <div>
+        <h4>Google Ads — Wonder Yachting</h4>
+        <p>Métricas de campañas pagadas · Conecta vía Google Ads API o Looker Studio</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <div class="looker-status-badge lsb-pending" id="gadsBadge">⏳ Conectar API</div>
+      </div>
+    </div>
+    <div class="looker-chips">
+      <div class="lchip">Clics pagados</div>
+      <div class="lchip">Impresiones</div>
+      <div class="lchip">CPC</div>
+      <div class="lchip">Conversiones</div>
+      <div class="lchip">ROAS</div>
+      <div class="lchip">Quality Score</div>
+    </div>
+    <div class="looker-empty-state" id="gadsEmpty">
+      <div class="les-icon">💰</div>
+      <div class="les-title">Google Ads — API Independiente</div>
+      <p class="les-text">Conecta tu cuenta de Google Ads directamente con su propia clave de API. Los datos aparecerán aquí en tiempo real.</p>
+      <div class="les-steps">
+        <div class="les-step"><div class="les-num">1</div><span>En Google Cloud → habilita <strong>Google Ads API</strong></span></div>
+        <div class="les-step"><div class="les-num">2</div><span>Crea credenciales OAuth 2.0 específicas para Google Ads</span></div>
+        <div class="les-step"><div class="les-num">3</div><span>O conecta tu cuenta en <strong>Looker Studio → Añadir fuente → Google Ads</strong></span></div>
+        <div class="les-step"><div class="les-num">4</div><span>Pega la clave en el panel de APIs (▶ derecha) → sección Google Ads</span></div>
+      </div>
+      <button class="btn-open-ls" onclick="window.open('https://ads.google.com','_blank')">Abrir Google Ads ↗</button>
+    </div>
+  </div>
+
+  <div class="insight-box">
+    <div class="ib-label">Estrategia recomendada — Google Ads</div>
+    <p>Para el mercado de yates de lujo en Miami, las campañas de mayor retorno son: keywords de alta intención ("luxury yacht charter miami", "private boat rental miami beach"), remarketing a visitantes del sitio que no convirtieron, y campañas de display en sitios de lifestyle y viajes de lujo en Florida.</p>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ════ 6c. META ADS ════ -->
+<div class="section anim-section">
+  <div class="section-label-bar slb-meta">
+    <div class="slb-icon">📘</div>
+    <div class="slb-content">
+      <div class="slb-title">Facebook / Meta Ads</div>
+      <div class="slb-sub">Campañas · Alcance · Clics · CPC · ROAS · Audiencias · Meta Pixel · Conversiones</div>
+    </div>
+    <div class="slb-auto">API independiente</div>
+  </div>
+  <div class="section-header">
+    <div class="section-num">6c</div>
+    <h2 class="section-title">Facebook / Meta Ads</h2>
+    <span class="section-sub">Social Ads · Meta Business</span>
+  </div>
+
+  <div class="looker-full" style="margin-bottom:16px;">
+    <div class="looker-head">
+      <div>
+        <h4>Meta Ads — Wonder Yachting</h4>
+        <p>Facebook + Instagram Ads · Conecta con tu Access Token o vía Looker Studio</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <div class="looker-status-badge lsb-pending" id="metaBadge">⏳ Conectar API</div>
+      </div>
+    </div>
+    <div class="looker-chips">
+      <div class="lchip">Alcance</div>
+      <div class="lchip">Impresiones</div>
+      <div class="lchip">CPC</div>
+      <div class="lchip">ROAS</div>
+      <div class="lchip">Meta Pixel</div>
+      <div class="lchip">Audiencias</div>
+    </div>
+    <div class="looker-empty-state" id="metaEmpty">
+      <div class="les-icon">📘</div>
+      <div class="les-title">Meta Ads — API Independiente</div>
+      <p class="les-text">Conecta tu cuenta de Meta Ads con su propio Access Token. Los datos de campaña aparecerán aquí separados del resto.</p>
+      <div class="les-steps">
+        <div class="les-step"><div class="les-num">1</div><span>Ve a <a href="https://developers.facebook.com/tools/explorer/" target="_blank" style="color:var(--gold);">Meta Graph Explorer ↗</a></span></div>
+        <div class="les-step"><div class="les-num">2</div><span>Genera un Access Token con permisos: <code>ads_read</code>, <code>read_insights</code></span></div>
+        <div class="les-step"><div class="les-num">3</div><span>Obtén tu Ad Account ID en Meta Business (formato: <code>act_XXXXXXXXXX</code>)</span></div>
+        <div class="les-step"><div class="les-num">4</div><span>Pega el token y el ID en el panel de APIs (▶ derecha) → sección Meta Ads</span></div>
+      </div>
+      <button class="btn-open-ls" onclick="window.open('https://business.facebook.com/adsmanager','_blank')">Abrir Meta Ads ↗</button>
+    </div>
+  </div>
+
+  <div class="meta-notice">
+    <div class="mn-icon">📘</div>
+    <div>
+      <div class="mn-title">Meta Ads — Conexión en Semana 3</div>
+      <div class="mn-text">Según el plan de acción, la integración de Meta Ads está programada para la semana 3. Una vez configurado el Access Token, los datos de campañas de Facebook e Instagram aparecerán aquí en tiempo real, separados de Google Ads.</div>
+      <div class="mn-steps">
+        <div class="mn-step"><span class="mn-step-num">Alternativa rápida:</span> Conecta Facebook Ads como fuente de datos en Looker Studio — es la opción más estable y sin expiración de tokens.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ════ 7. WORDPRESS — SALUD DEL SITIO ════ -->
+<div class="section anim-section" id="sectionWordPress">
+  <div class="section-label-bar slb-wordpress">
+    <div class="slb-icon">🔵</div>
+    <div class="slb-content">
+      <div class="slb-title">WordPress — Salud del sitio y plugins clave</div>
+      <div class="slb-sub">Estado del CMS · WP Rocket · Yoast/RankMath · Elementor · Seguridad · Actualizaciones</div>
+    </div>
+    <div class="slb-auto">📋 Revisión manual recomendada</div>
+  </div>
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <h2 class="section-title">WordPress — Estado del CMS</h2>
+    <span class="section-sub">Salud del sitio · Plugins · Optimización</span>
+  </div>
+
+  <div class="insight-box" style="margin-bottom:16px;">
+    <div class="ib-label">¿Por qué importa WordPress en SEO?</div>
+    <p>WordPress gestiona el 43% de la web. La salud del CMS impacta directamente en velocidad de carga, rastreabilidad, seguridad y capacidad de implementar cambios SEO. WP mal configurado puede anular todo el trabajo de optimización.</p>
+  </div>
+
+  <div class="wp-grid">
+    <div class="wp-card">
+      <div class="wp-card-title">🔵 Estado del núcleo WordPress</div>
+      <div class="wp-status-row">
+        <span class="wp-plugin-name">Versión WordPress</span>
+        <span class="badge badge-amber">⚠️ Verificar actualización</span>
+      </div>
+      <div class="wp-status-row">
+        <span class="wp-plugin-name">PHP Version</span>
+        <span class="badge badge-green">✅ Verificar en hosting</span>
+      </div>
+      <div class="wp-status-row">
+        <span class="wp-plugin-name">SSL / HTTPS</span>
+        <span class="badge badge-green">✅ Activo</span>
+      </div>
+      <div class="wp-status-row">
+        <span class="wp-plugin-name">Indexación activa</span>
+        <span class="badge badge-green">✅ Confirmado</span>
+      </div>
+      <div class="wp-status-row">
+        <span class="wp-plugin-name">Herramienta de salud</span>
+        <a href="https://wonderyachting.com/wp-admin/site-health.php" target="_blank" class="wp-open-link">Abrir ↗</a>
+      </div>
+    </div>
+
+    <div class="wp-card">
+      <div class="wp-card-title">⚡ WP Rocket — Caché y velocidad</div>
+      <div class="wp-status-row">
+        <span class="wp-plugin-name">Defer JS</span>
+        <span class="badge badge-red">❌ Activar urgente</span>
+      </div>
+      <div class="wp-status-row">
+        <span class="wp-plugin-name">Critical CSS</span>
+        <span class="badge badge-red">❌ Activar urgente</span>
+      </div>
+      <div class="wp-status-row">
+        <span class="wp-plugin-name">Convertir a WebP</span>
+        <span class="badge badge-red">❌ Activar urgente</span>
+      </div>
+      <div class="wp-status-row">
+        <span class="wp-plugin-name">Lazy Load imágenes</span>
+        <span class="badge badge-amber">⚠️ Verificar</span>
+      </div>
+      <div class="wp-status-row">
+        <span class="wp-plugin-name">Caché móvil separado</span>
+        <span class="badge badge-amber">⚠️ Activar</span>
+      </div>
+      <div class="wp-status-row">
+        <span class="wp-plugin-name">Configurar WP Rocket</span>
+        <a href="https://wonderyachting.com/wp-admin/options-general.php?page=wprocket" target="_blank" class="wp-open-link">Abrir ↗</a>
+      </div>
+    </div>
+
+    <div class="wp-card">
+      <div class="wp-card-title">🔎 SEO Plugin (Yoast / RankMath)</div>
+      <div class="wp-status-row">
+        <span class="wp-plugin-name">og:locale</span>
+        <span class="badge badge-red">❌ es_ES → en_US</span>
+      </div>
+      <div class="wp-status-row">
+        <span class="wp-plugin-name">og:site_name</span>
+        <span class="badge badge-red">❌ Corregir</span>
+      </div>
+      <div class="wp-status-row">
+        <span class="wp-plugin-name">Sitemap.xml</span>
+        <span class="badge badge-amber">⚠️ Verificar envío</span>
+      </div>
+      <div class="wp-status-row">
+        <span class="wp-plugin-name">Meta descriptions blog</span>
+        <span class="badge badge-red">❌ Muy cortas</span>
+      </div>
+      <div class="wp-status-row">
+        <span class="wp-plugin-name">Breadcrumbs SEO</span>
+        <span class="badge badge-amber">⚠️ Habilitar</span>
+      </div>
+      <div class="wp-status-row">
+        <span class="wp-plugin-name">Configurar SEO plugin</span>
+        <a href="https://wonderyachting.com/wp-admin/admin.php?page=wpseo_dashboard" target="_blank" class="wp-open-link">Abrir ↗</a>
+      </div>
+    </div>
+
+    <div class="wp-card">
+      <div class="wp-card-title">🎨 Elementor + Seguridad</div>
+      <div class="wp-status-row">
+        <span class="wp-plugin-name">Elementor</span>
+        <span class="badge badge-amber">⚠️ JS sin usar detectado</span>
+      </div>
+      <div class="wp-status-row">
+        <span class="wp-plugin-name">Botones JS (no rastreables)</span>
+        <span class="badge badge-red">❌ Reemplazar con &lt;a&gt;</span>
+      </div>
+      <div class="wp-status-row">
+        <span class="wp-plugin-name">GTM instalado</span>
+        <span class="badge badge-green">✅ GTM-TCHMRBPB</span>
+      </div>
+      <div class="wp-status-row">
+        <span class="wp-plugin-name">Actualizaciones plugins</span>
+        <span class="badge badge-amber">⚠️ Revisar mensual</span>
+      </div>
+      <div class="wp-status-row">
+        <span class="wp-plugin-name">Revisar Elementor</span>
+        <a href="https://wonderyachting.com/wp-admin/edit.php?post_type=elementor_library" target="_blank" class="wp-open-link">Abrir ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="issue-list">
+    <div class="issue-card critical"><div class="issue-icon">🔴</div><div><div class="issue-title">WP Rocket sin configurar — causa directa del LCP 7.9s en móvil</div><div class="issue-desc">Activar Defer JS + Critical CSS + WebP en WP Rocket es la acción #1 de impacto inmediato en el score PageSpeed móvil. Estimación: subir de 38 a 60-70/100 en 30 minutos.</div></div></div>
+    <div class="issue-card critical"><div class="issue-icon">🔴</div><div><div class="issue-title">og:locale = es_ES en un sitio para mercado de EE.UU.</div><div class="issue-desc">Confunde a Google sobre el mercado objetivo. Los rich snippets en redes sociales muestran información incorrecta. Corrección: 5 minutos en Yoast → Social → og:locale.</div></div></div>
+    <div class="issue-card warning"><div class="issue-icon">⚠️</div><div><div class="issue-title">Botones Elementor no rastreables — bloquea el crawl de Google</div><div class="issue-desc">Elementor por defecto genera botones con JavaScript en lugar de etiquetas &lt;a href&gt;. Google no puede rastrear esos CTA, lo que afecta la distribución de PageRank interno. Reemplazar en el constructor visual.</div></div></div>
+    <div class="issue-card info"><div class="issue-icon">ℹ️</div><div><div class="issue-title">WordPress Health Check — revisión mensual recomendada</div><div class="issue-desc">WordPress incluye una herramienta de salud del sitio en WP Admin → Herramientas → Salud del sitio. Revisarla mensualmente garantiza que no haya problemas de PHP, permisos o plugins desactualizados.</div></div></div>
+  </div>
+
+  <div style="background:var(--cream);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-top:14px;">
+    <div style="font-size:12px;font-weight:600;color:var(--navy);margin-bottom:10px;">🔗 Accesos rápidos WordPress Admin</div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <a href="https://wonderyachting.com/wp-admin/" target="_blank" class="wp-open-link" style="font-size:11px;padding:5px 12px;">🏠 Dashboard</a>
+      <a href="https://wonderyachting.com/wp-admin/site-health.php" target="_blank" class="wp-open-link" style="font-size:11px;padding:5px 12px;">❤️ Salud del sitio</a>
+      <a href="https://wonderyachting.com/wp-admin/plugins.php" target="_blank" class="wp-open-link" style="font-size:11px;padding:5px 12px;">🔌 Plugins</a>
+      <a href="https://wonderyachting.com/wp-admin/options-general.php?page=wprocket" target="_blank" class="wp-open-link" style="font-size:11px;padding:5px 12px;">⚡ WP Rocket</a>
+      <a href="https://wonderyachting.com/wp-admin/admin.php?page=wpseo_dashboard" target="_blank" class="wp-open-link" style="font-size:11px;padding:5px 12px;">🔎 Yoast SEO</a>
+      <a href="https://wonderyachting.com/wp-admin/update-core.php" target="_blank" class="wp-open-link" style="font-size:11px;padding:5px 12px;">🔄 Actualizaciones</a>
+      <a href="https://wonderyachting.com/sitemap.xml" target="_blank" class="wp-open-link" style="font-size:11px;padding:5px 12px;">🗺️ Sitemap.xml</a>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ════ 7. PLAN DE ACCIÓN ════ -->
+<div class="section anim-section">
+  <div class="section-header">
+    <div class="section-num">7</div>
+    <h2 class="section-title">Plan de Acción — Hoja de Ruta</h2>
+    <span class="section-sub">Por impacto y esfuerzo</span>
+  </div>
+  <div class="roadmap">
+    <div class="roadmap-item">
+      <div class="rm-time"><div class="rm-label">Inmediato</div><div class="rm-period">Semana 1</div></div>
+      <div class="rm-dot"></div>
+      <div class="rm-content">
+        <div class="rm-phase">🔴 Urgente — Técnico</div>
+        <div class="rm-tasks">
+          <div class="rm-task"><div class="rm-task-dot"></div>Corregir og:locale → en_US y og:site_name → "Wonder Yachting" (5 min)</div>
+          <div class="rm-task"><div class="rm-task-dot"></div>WP Rocket: activar WebP + Critical CSS + Defer JS (30 min)</div>
+          <div class="rm-task"><div class="rm-task-dot"></div>Verificar sitemap.xml en Google Search Console</div>
+          <div class="rm-task"><div class="rm-task-dot"></div>Configurar Place ID en este dashboard para ver GBP en vivo</div>
+        </div>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="rm-time"><div class="rm-label">Corto plazo</div><div class="rm-period">Semana 2</div></div>
+      <div class="rm-dot"></div>
+      <div class="rm-content">
+        <div class="rm-phase">🟡 Alta — On-Page</div>
+        <div class="rm-tasks">
+          <div class="rm-task"><div class="rm-task-dot"></div>Optimizar /yachts/aqua/ — 213 impr. posición 19.9 (mayor potencial)</div>
+          <div class="rm-task"><div class="rm-task-dot"></div>Reescribir meta descriptions de todos los blogs (140–160 chars)</div>
+          <div class="rm-task"><div class="rm-task-dot"></div>Conectar Google Ads a Looker Studio</div>
+        </div>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="rm-time"><div class="rm-label">Medio plazo</div><div class="rm-period">Semana 3–4</div></div>
+      <div class="rm-dot"></div>
+      <div class="rm-content">
+        <div class="rm-phase">🔵 Autoridad + Ads</div>
+        <div class="rm-tasks">
+          <div class="rm-task"><div class="rm-task-dot"></div>Registrar en GetMyBoat, Viator, Boatsetter (backlinks)</div>
+          <div class="rm-task"><div class="rm-task-dot"></div>Conectar Facebook Ads a Looker Studio vía conector nativo</div>
+          <div class="rm-task"><div class="rm-task-dot"></div>Solicitar reseñas a clientes post-charter (automatizar en BB360)</div>
+        </div>
+      </div>
+    </div>
+    <div class="roadmap-item">
+      <div class="rm-time"><div class="rm-label">Largo plazo</div><div class="rm-period">Mes 2–3</div></div>
+      <div class="rm-dot"></div>
+      <div class="rm-content">
+        <div class="rm-phase">🟢 Escala</div>
+        <div class="rm-tasks">
+          <div class="rm-task"><div class="rm-task-dot"></div>Schema Markup en páginas de yates (rich snippets en Google)</div>
+          <div class="rm-task"><div class="rm-task-dot"></div>Link building: outreach a blogs de lujo Miami y lifestyle</div>
+          <div class="rm-task"><div class="rm-task-dot"></div>Landing pages específicas: corporate events, bachelorette, FIFA 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ════ RESUMEN EJECUTIVO ════ -->
+<div class="section anim-section">
+  <div class="section-header">
+    <div class="section-num">★</div>
+    <h2 class="section-title">Resumen Ejecutivo</h2>
+  </div>
+  <table class="data-table">
+    <thead><tr><th>Módulo</th><th>Fuente de datos</th><th>Automatización</th><th>Estado</th><th>Prioridad</th></tr></thead>
+    <tbody>
+      <tr><td><strong>SEO Técnico</strong></td><td><span class="badge badge-blue">PageSpeed API</span></td><td><span class="badge badge-green">✅ 100% auto</span></td><td><span class="badge badge-red">Crítico móvil</span></td><td>🔴 Semana 1</td></tr>
+      <tr><td><strong>Analítica orgánica</strong></td><td><span class="badge badge-blue">Search Console</span></td><td><span class="badge badge-green">Vía Looker</span></td><td><span class="badge badge-amber">Mejorable</span></td><td>🟡 Continuo</td></tr>
+      <tr><td><strong>SEO On-Page</strong></td><td><span class="badge badge-navy">Manual + SC</span></td><td><span class="badge badge-amber">⚠️ Semi-auto</span></td><td><span class="badge badge-amber">Mejorable</span></td><td>🟡 Semana 2</td></tr>
+      <tr><td><strong>SEO Off-Page</strong></td><td><span class="badge badge-navy">Ahrefs/Semrush</span></td><td><span class="badge badge-amber">⚠️ Manual</span></td><td><span class="badge badge-red">Débil</span></td><td>🔵 Mes 2</td></tr>
+      <tr><td><strong>Google Business</strong></td><td><span class="badge badge-blue">Places API</span></td><td><span class="badge badge-green">API propia</span></td><td><span class="badge badge-amber">Configurar</span></td><td>🟡 Semana 1</td></tr>
+      <tr><td><strong>Google Analytics 4</strong></td><td><span class="badge badge-blue">GA4 API</span></td><td><span class="badge badge-green">GTM activo</span></td><td><span class="badge badge-green">Activo</span></td><td>✅ Continuar</td></tr>
+      <tr><td><strong>Looker Studio</strong></td><td><span class="badge badge-blue">Looker URL</span></td><td><span class="badge badge-green">Dashboard live</span></td><td><span class="badge badge-amber">URL requerida</span></td><td>🟡 Hoy</td></tr>
+      <tr><td><strong>Google Ads</strong></td><td><span class="badge badge-blue">Google Ads API</span></td><td><span class="badge badge-amber">API propia</span></td><td><span class="badge badge-amber">Conectar</span></td><td>🟡 Semana 2</td></tr>
+      <tr><td><strong>Facebook/Meta Ads</strong></td><td><span class="badge badge-blue">Meta Graph API</span></td><td><span class="badge badge-amber">API propia</span></td><td><span class="badge badge-amber">Conectar</span></td><td>🔵 Semana 3</td></tr>
+      <tr><td><strong>Contenido blog</strong></td><td><span class="badge badge-navy">WordPress</span></td><td><span class="badge badge-green">Feed en vivo</span></td><td><span class="badge badge-green">Correcto</span></td><td>✅ Continuar</td></tr>
+    </tbody>
+  </table>
+
+  <div class="admin-btn-wrap">
+    <button class="admin-btn" onclick="openLogin()">
+      <svg fill="none" viewBox="0 0 24 24" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      Acceso Gestor — Panel Privado
+    </button>
+  </div>
+
+  <!-- LIVE FEED: blog entries + live improvements -->
+  <div id="liveFeedSection" style="margin-top:28px;">
+
+    <!-- Blog Feed -->
+    <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:16px;">
+      <div style="background:var(--navy);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <div>
+          <div style="font-family:var(--font-display);font-size:15px;color:var(--gold-light);">Blog — Entradas recientes</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.38);margin-top:2px;">wonderyachting.com · WordPress REST API</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span style="font-size:10px;color:rgba(255,255,255,.35);" id="blogFeedTs">Cargando...</span>
+          <button style="background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:6px;color:rgba(255,255,255,.55);padding:4px 10px;font-size:10px;cursor:pointer;font-family:var(--font-body);" onclick="fetchBlogFeed(true)">↻</button>
+        </div>
+      </div>
+      <div id="blogFeedList" style="padding:16px 20px;min-height:60px;">
+        <div style="text-align:center;padding:20px;font-size:12px;color:var(--muted);">Cargando entradas del blog...</div>
+      </div>
+    </div>
+
+    <!-- Live Improvements Feed -->
+    <div style="background:var(--white);border:1px solid var(--border);border-radius:12px;overflow:hidden;">
+      <div style="background:var(--navy);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+        <div>
+          <div style="font-family:var(--font-display);font-size:15px;color:var(--gold-light);">Actualizaciones del reporte</div>
+          <div style="font-size:11px;color:rgba(255,255,255,.38);margin-top:2px;">Cambios detectados en tiempo real</div>
+        </div>
+        <span style="font-size:10px;color:rgba(255,255,255,.35);" id="liveFeedTs">Esperando datos...</span>
+      </div>
+      <div id="liveFeedList" style="padding:0;">
+        <div style="padding:20px;text-align:center;font-size:12px;color:var(--muted);">Los cambios detectados aparecerán aquí cuando se actualicen los datos.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<!-- FOOTER -->
+<div class="footer">
+  Reporte preparado por <span>Blaze Boosters 360</span> · wonderyachting.com · <span id="footerDate">2026</span> · Confidencial · <span id="footerLive">📊 Datos de referencia</span>
+</div>
+
+<!-- MODAL LOGIN + ADMIN PANEL -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="login-card" id="loginCard">
+    <button class="modal-close-x" onclick="closeModal()">✕</button>
+    <div class="lc-icon">🔐</div>
+    <h3>Acceso Restringido</h3>
+    <p class="lc-sub">Panel técnico confidencial.<br>Ingresa la contraseña de gestor.</p>
+    <div class="pw-wrap">
+      <input class="pw-input" type="password" id="pwInput" placeholder="Contraseña de gestor" onkeydown="if(event.key==='Enter')checkPw()">
+      <button class="pw-toggle" onclick="togglePw()">👁</button>
+    </div>
+    <button class="login-submit" onclick="checkPw()">Acceder al Panel</button>
+    <div class="login-error" id="loginError"></div>
+    <div class="login-attempts" id="attemptsInfo"></div>
+  </div>
+  <div class="admin-panel" id="adminPanel">
+    <div class="ap-header">
+      <div><h2>🛠 Panel de Gestor — Guía Técnica</h2><p>Wonder Yachting · Tareas de alto impacto · Confidencial</p></div>
+      <button class="ap-close-btn" onclick="closeModal()">✕ Cerrar</button>
+    </div>
+    <div class="ap-body">
+
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px;padding:12px 14px;background:var(--white);border-radius:8px;border:1px solid var(--border);">
+        <div style="display:flex;align-items:center;gap:5px;font-size:11px;"><div class="td td-red"></div>Crítico — acción inmediata</div>
+        <div style="display:flex;align-items:center;gap:5px;font-size:11px;"><div class="td td-amber"></div>Alta prioridad</div>
+        <div style="display:flex;align-items:center;gap:5px;font-size:11px;"><div class="td td-blue"></div>Media prioridad</div>
+        <div style="display:flex;align-items:center;gap:5px;font-size:11px;"><div class="td td-green"></div>Correcto — no tocar</div>
+      </div>
+
+      <div class="ap-section-title">🔴 Correcciones Urgentes — Semana 1</div>
+
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-header"><div class="td td-red"></div><div class="task-title">T1 — Corregir og:locale y og:site_name <span style="font-size:10px;background:#FDECEA;color:var(--danger);padding:2px 7px;border-radius:100px;margin-left:6px;">Hoy · 5 min</span></div><span class="ta-arr">▼</span></div>
+        <div class="task-body">
+          <h4>¿Qué está mal?</h4>
+          <p><code>og:locale = es_ES</code> y <code>og:site_name = "Alquiler de yates en Cartagena"</code>. Confunde a Google sobre el mercado objetivo y muestra información incorrecta al compartir en redes.</p>
+          <h4>Pasos:</h4>
+          <div class="step-r"><div class="step-n">1</div><span>WordPress → <strong>SEO (Yoast/RankMath) → Social</strong></span></div>
+          <div class="step-r"><div class="step-n">2</div><span>Cambia og:locale de <code>es_ES</code> a <code>en_US</code></span></div>
+          <div class="step-r"><div class="step-n">3</div><span>Site Name → escribe exactamente: <code>Wonder Yachting</code></span></div>
+          <div class="step-r"><div class="step-n">4</div><span>Verifica en <code>developers.facebook.com/tools/debug/</code></span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-header"><div class="td td-red"></div><div class="task-title">T2 — WP Rocket: WebP + Critical CSS + Defer JS <span style="font-size:10px;background:#FDECEA;color:var(--danger);padding:2px 7px;border-radius:100px;margin-left:6px;">Semana 1 · 30 min</span></div><span class="ta-arr">▼</span></div>
+        <div class="task-body">
+          <h4>¿Por qué es crítico?</h4>
+          <p>Score móvil 38/100. LCP 7.9 segundos. El 42% del tráfico es móvil. Cada segundo de carga adicional reduce conversiones ~20%.</p>
+          <h4>En WP Rocket → Ajustes:</h4>
+          <div class="step-r"><div class="step-n">1</div><span><strong>Pestaña Media</strong> → activar "Convertir a WebP" + "Lazy load images"</span></div>
+          <div class="step-r"><div class="step-n">2</div><span><strong>Pestaña CSS</strong> → activar "Critical CSS" + "Minificar CSS"</span></div>
+          <div class="step-r"><div class="step-n">3</div><span><strong>Pestaña JS</strong> → activar "Defer JS execution" + "Minificar JS"</span></div>
+          <div class="step-r"><div class="step-n">4</div><span><strong>Pestaña Caché</strong> → activar "Caché separado móvil"</span></div>
+          <div class="step-r"><div class="step-n">5</div><span>Clic en "Borrar caché" → verifica en pagespeed.web.dev que subió a 60+</span></div>
+          <div class="warn-box">⚠️ Tras activar Defer JS, prueba todos los formularios del sitio. Si alguno falla, agrégalo en la lista de excepciones de WP Rocket.</div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-header"><div class="td td-red"></div><div class="task-title">T3 — Optimizar /yachts/aqua/ — Mayor potencial inmediato <span style="font-size:10px;background:#FDECEA;color:var(--danger);padding:2px 7px;border-radius:100px;margin-left:6px;">Semana 2 · 3h</span></div><span class="ta-arr">▼</span></div>
+        <div class="task-body">
+          <h4>¿Por qué esta página?</h4>
+          <p>213 impresiones con posición 19.9 — está en la última fila de página 2. Con optimización puede llegar a página 1 y multiplicar clics x5–10.</p>
+          <div class="step-r"><div class="step-n">1</div><span>H1 único: <code>Aqua Luxury Yacht Miami — Private Charter</code></span></div>
+          <div class="step-r"><div class="step-n">2</div><span>Agregar mínimo 300 palabras describiendo el yate: capacidad, servicios, ocasiones</span></div>
+          <div class="step-r"><div class="step-n">3</div><span>ALT de imágenes: <code>Aqua luxury yacht rental Miami</code></span></div>
+          <div class="step-r"><div class="step-n">4</div><span>Meta title: <code>Aqua Luxury Yacht Miami — Private Charter | Wonder Yachting</code></span></div>
+          <div class="step-r"><div class="step-n">5</div><span>Meta description: 155 chars con keyword principal + CTA de reserva</span></div>
+          <div class="tip-box">💡 Usa Claude para generar el contenido: "Escríbeme 300 palabras describiendo el yate Aqua en Miami optimizado para la keyword aqua luxury yacht miami"</div>
+        </div>
+      </div>
+
+      <div class="ap-section-title">🟡 Alta Prioridad — Semana 2</div>
+
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-header"><div class="td td-amber"></div><div class="task-title">T4 — Reescribir meta descriptions de todos los blogs</div><span class="ta-arr">▼</span></div>
+        <div class="task-body">
+          <h4>El problema:</h4>
+          <p>El post de F1 tiene meta description de solo "Miami · Formula 1" (18 caracteres). Google la genera automáticamente y reduce el CTR.</p>
+          <div class="step-r"><div class="step-n">1</div><span>Entra a cada post → bloque Yoast/RankMath → campo Meta Description</span></div>
+          <div class="step-r"><div class="step-n">2</div><span>Escribe 140–160 chars. Estructura: [Beneficio] + [keyword] + [CTA]</span></div>
+          <div class="step-r"><div class="step-n">3</div><span>Ejemplo F1: "Experience the Miami Grand Prix 2026 in style aboard a luxury yacht. Private race day parties in Biscayne Bay. Book your charter now."</span></div>
+        </div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-header"><div class="td td-amber"></div><div class="task-title">T5 — Conectar Google Ads + Meta Ads a Looker Studio</div><span class="ta-arr">▼</span></div>
+        <div class="task-body">
+          <div class="step-r"><div class="step-n">1</div><span>Abre tu reporte en Looker Studio → <strong>Recurso → Añadir fuente de datos</strong></span></div>
+          <div class="step-r"><div class="step-n">2</div><span><strong>Google Ads</strong>: busca conector → autoriza → selecciona cuenta → conecta</span></div>
+          <div class="step-r"><div class="step-n">3</div><span><strong>Meta Ads</strong>: busca conector "Facebook Ads" nativo → autoriza Business → conecta</span></div>
+          <div class="step-r"><div class="step-n">4</div><span>Arrastra métricas de cada fuente al dashboard: clics, impresiones, CPC, ROAS</span></div>
+          <div class="ok-box">✅ Una vez conectado, el iframe del reporte en este dashboard mostrará Google Ads + Meta Ads + SEO juntos en tiempo real automáticamente.</div>
+        </div>
+      </div>
+
+      <div class="ap-section-title">✅ Lo que está correcto — No tocar</div>
+
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-header"><div class="td td-green"></div><div class="task-title">GA4 + GTM configurados correctamente <span style="font-size:10px;background:#E8F5EE;color:var(--ok);padding:2px 7px;border-radius:100px;margin-left:6px;">Sin acción</span></div><span class="ta-arr">▼</span></div>
+        <div class="task-body"><div class="ok-box">✅ GA4 activo vía GTM-TCHMRBPB. Datos de comportamiento recopilándose correctamente. No se requiere ninguna acción.</div></div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-header"><div class="td td-green"></div><div class="task-title">HTTPS + SSL + CLS = 0 <span style="font-size:10px;background:#E8F5EE;color:var(--ok);padding:2px 7px;border-radius:100px;margin-left:6px;">Sin acción</span></div><span class="ta-arr">▼</span></div>
+        <div class="task-body"><div class="ok-box">✅ SSL válido, HTTPS activo, CLS = 0 en ambos dispositivos. Sin saltos de diseño. No requiere acción.</div></div>
+      </div>
+
+      <div class="task-item" onclick="toggleTask(this)">
+        <div class="task-header"><div class="td td-green"></div><div class="task-title">Blog 2x/semana — Estrategia correcta <span style="font-size:10px;background:#E8F5EE;color:var(--ok);padding:2px 7px;border-radius:100px;margin-left:6px;">Continuar</span></div><span class="ta-arr">▼</span></div>
+        <div class="task-body"><div class="ok-box">✅ Publicar miércoles y sábado sobre tendencias de Miami y EE.UU. FIFA World Cup ya en posición 7.5. Mantener la cadencia.</div><div class="tip-box">💡 Próximos temas: "4th of July Yacht Party Miami 2026" · "Miami Swim Week Charter" · "Labor Day Boat Party Miami"</div></div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+   API SIDE PANEL — Panel lateral de APIs
+   ═══════════════════════════════════════════ -->
+<div id="apiPanel">
+  <div id="apiPanelToggle" onclick="toggleApiPanel()" title="Panel de estado de APIs">
+    <div class="apt-badge" id="aptBadge">!</div>
+    <div class="apt-dot-wrap" id="aptDots">
+      <div class="apt-dot" id="dot-ps" style="background:#888"></div>
+      <div class="apt-dot" id="dot-gbp" style="background:#888"></div>
+      <div class="apt-dot" id="dot-sc" style="background:#888"></div>
+      <div class="apt-dot" id="dot-ga4" style="background:#888"></div>
+      <div class="apt-dot" id="dot-lk" style="background:#888"></div>
+      <div class="apt-dot" id="dot-gads" style="background:#888"></div>
+      <div class="apt-dot" id="dot-meta" style="background:#888"></div>
+    </div>
+    <div class="apt-label">APIs</div>
+    <div class="apt-arrow">◀</div>
+  </div>
+  <div id="apiPanelBody">
+    <div class="apb-scroll">
+      <div class="apb-inner">
+        <div class="apb-header">
+          <div class="apb-title"><span>🔌</span> Estado de APIs</div>
+          <button class="apb-close" onclick="toggleApiPanel()">✕</button>
+        </div>
+
+        <!-- ── 1. PageSpeed Insights ── -->
+        <div class="api-entry" id="ape-ps">
+          <div class="ae-main" onclick="toggleSteps('ps')">
+            <div class="ae-top">
+              <span class="ae-icon">⚡</span>
+              <span class="ae-name">PageSpeed Insights</span>
+              <span class="ae-status aes-off" id="apes-ps">SIN CLAVE</span>
+            </div>
+            <div class="ae-desc">Core Web Vitals · LCP · FCP · TBT · CLS · Score móvil y escritorio en tiempo real</div>
+            <div class="ae-actions">
+              <span class="ae-detail" id="apet-ps">API Key independiente requerida</span>
+              <div class="ae-btn-row">
+                <button class="ae-btn" onclick="event.stopPropagation();document.querySelector('#steps-ps .ae-key-input').focus();toggleSteps('ps',true)">🔑 Conectar</button>
+                <button class="ae-btn" onclick="event.stopPropagation();scrollToSection('sectionTecnico')">Ver sección ↓</button>
+              </div>
+            </div>
+          </div>
+          <div class="ae-steps" id="steps-ps">
+            <div class="ae-steps-title">Cómo conectar PageSpeed Insights API</div>
+            <div class="ae-step"><div class="ae-step-n">1</div><span>Ve a <a href="https://console.cloud.google.com/" target="_blank">console.cloud.google.com ↗</a> → selecciona proyecto "Wonder Yachting SEO"</span></div>
+            <div class="ae-step"><div class="ae-step-n">2</div><span>Menú → <strong>APIs y Servicios → Biblioteca</strong> → busca <code>PageSpeed Insights API</code> → Habilitar</span></div>
+            <div class="ae-step"><div class="ae-step-n">3</div><span>Ve a <strong>Credenciales → Crear credencial → Clave de API</strong></span></div>
+            <div class="ae-step"><div class="ae-step-n">4</div><span>En la clave creada → <strong>Restringir API</strong> → selecciona solo <code>PageSpeed Insights API</code></span></div>
+            <div class="ae-step"><div class="ae-step-n">5</div><span>Copia la clave y pégala aquí abajo:</span></div>
+            <input class="ae-key-input" type="password" id="inp-ps" placeholder="AIzaSy... (clave PageSpeed)" oninput="previewKey('ps',this.value)">
+            <button class="ae-save-btn" onclick="saveApiKey('ps')">💾 Guardar clave PageSpeed</button>
+            <div class="ae-hint-box">✅ Esta clave SOLO debe tener PageSpeed Insights API habilitada — no mezclar con Places ni otras APIs</div>
+          </div>
+        </div>
+
+        <!-- ── 2. Google Business Profile ── -->
+        <div class="api-entry" id="ape-gbp">
+          <div class="ae-main" onclick="toggleSteps('gbp')">
+            <div class="ae-top">
+              <span class="ae-icon">📍</span>
+              <span class="ae-name">Google Business Profile</span>
+              <span class="ae-status aes-off" id="apes-gbp">SIN CLAVE</span>
+            </div>
+            <div class="ae-desc">Rating · Reseñas · Dirección · Teléfono · Horarios · Estado en Google Maps</div>
+            <div class="ae-actions">
+              <span class="ae-detail" id="apet-gbp">Places API + Place ID requeridos</span>
+              <div class="ae-btn-row">
+                <button class="ae-btn" onclick="event.stopPropagation();toggleSteps('gbp',true)">🔑 Conectar</button>
+                <button class="ae-btn" onclick="event.stopPropagation();scrollToSection('sectionGBP')">Ver sección ↓</button>
+              </div>
+            </div>
+          </div>
+          <div class="ae-steps" id="steps-gbp">
+            <div class="ae-steps-title">Cómo conectar Google Business Profile (Places API)</div>
+            <div class="ae-step"><div class="ae-step-n">1</div><span>En Google Cloud → <strong>Biblioteca</strong> → busca <code>Places API</code> → Habilitar</span></div>
+            <div class="ae-step"><div class="ae-step-n">2</div><span>Ve a <strong>Credenciales → Crear clave</strong> → restringe a <code>Places API</code> únicamente</span></div>
+            <div class="ae-step"><div class="ae-step-n">3</div><span>Para el <strong>Place ID</strong>: ve a <a href="https://developers.google.com/maps/documentation/javascript/examples/places-placeid-finder" target="_blank">Place ID Finder ↗</a> → busca "Wonder Yachting Miami" → copia el ID <code>ChIJ...</code></span></div>
+            <div class="ae-step"><div class="ae-step-n">4</div><span>Para habilitar CORS (datos en texto): en Google Cloud → tu clave → <strong>Restricciones de aplicación → HTTP referrers</strong> → agrega tu dominio</span></div>
+            <input class="ae-key-input" type="password" id="inp-gbp" placeholder="AIzaSy... (clave Places API)" oninput="previewKey('gbp',this.value)">
+            <input class="ae-key-input" type="text" id="inp-placeid" placeholder="ChIJ... (Place ID)" style="margin-top:5px;">
+            <button class="ae-save-btn" onclick="saveGBPConfig()">💾 Guardar Places API + Place ID</button>
+            <div class="ae-hint-box">✅ Place ID de Wonder Yachting: <code>ChIJx2pygVnMaQ0Rx27sZlTUO1o</code> (ya guardado por defecto)</div>
+          </div>
+        </div>
+
+        <!-- ── 3. Search Console ── -->
+        <div class="api-entry connected" id="ape-sc">
+          <div class="ae-main" onclick="toggleSteps('sc')">
+            <div class="ae-top">
+              <span class="ae-icon">🔍</span>
+              <span class="ae-name">Search Console</span>
+              <span class="ae-status aes-cfg" id="apes-sc">VÍA LOOKER</span>
+            </div>
+            <div class="ae-desc">Clics · Impresiones · CTR · Posición promedio · Keywords · Páginas top</div>
+            <div class="ae-actions">
+              <span class="ae-detail">Datos Feb–May 2026 (base)</span>
+              <div class="ae-btn-row">
+                <button class="ae-btn" onclick="event.stopPropagation();window.open('https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain:wonderyachting.com','_blank')">Abrir SC ↗</button>
+                <button class="ae-btn" onclick="event.stopPropagation();toggleSteps('sc',true)">Ver pasos</button>
+              </div>
+            </div>
+          </div>
+          <div class="ae-steps" id="steps-sc">
+            <div class="ae-steps-title">Cómo conectar Search Console a Looker Studio (recomendado)</div>
+            <div class="ae-step"><div class="ae-step-n">1</div><span>Abre tu reporte en <a href="https://lookerstudio.google.com" target="_blank">Looker Studio ↗</a></span></div>
+            <div class="ae-step"><div class="ae-step-n">2</div><span><strong>Recurso → Añadir una fuente de datos</strong> → busca <code>Search Console</code></span></div>
+            <div class="ae-step"><div class="ae-step-n">3</div><span>Autoriza con la cuenta que tiene acceso a wonderyachting.com en Search Console</span></div>
+            <div class="ae-step"><div class="ae-step-n">4</div><span>Selecciona propiedad <code>sc-domain:wonderyachting.com</code> → tipo: <strong>Impresiones de sitio</strong></span></div>
+            <div class="ae-step"><div class="ae-step-n">5</div><span>Agrega métricas: Clics, Impresiones, CTR, Posición. Los datos se actualizan cada 2 días</span></div>
+            <div class="ae-steps-title" style="margin-top:10px;">Alternativamente: API directa (requiere OAuth)</div>
+            <div class="ae-step"><div class="ae-step-n">1</div><span>En Google Cloud → habilita <code>Google Search Console API</code></span></div>
+            <div class="ae-step"><div class="ae-step-n">2</div><span>Crea credenciales OAuth 2.0 (no clave API simple — requiere login)</span></div>
+            <div class="ae-step"><div class="ae-step-n">3</div><span>Esta integración requiere backend propio — se recomienda Looker Studio para simplicidad</span></div>
+            <div class="ae-hint-box">✅ Ya conectado vía Looker Studio. Datos actuales son del período Feb–May 2026.</div>
+          </div>
+        </div>
+
+        <!-- ── 4. Google Analytics 4 ── -->
+        <div class="api-entry connected" id="ape-ga4">
+          <div class="ae-main" onclick="toggleSteps('ga4')">
+            <div class="ae-top">
+              <span class="ae-icon">📈</span>
+              <span class="ae-name">Google Analytics 4</span>
+              <span class="ae-status aes-live" id="apes-ga4"><span class="ae-live-dot"></span>GTM ACTIVO</span>
+            </div>
+            <div class="ae-desc">Sesiones · Usuarios · Conversiones · Comportamiento · Fuentes de tráfico · E-commerce</div>
+            <div class="ae-actions">
+              <span class="ae-detail" id="apet-ga4">GTM-TCHMRBPB activo</span>
+              <div class="ae-btn-row">
+                <button class="ae-btn" onclick="event.stopPropagation();window.open('https://analytics.google.com','_blank')">Abrir GA4 ↗</button>
+                <button class="ae-btn" onclick="event.stopPropagation();toggleSteps('ga4',true)">Ver config</button>
+              </div>
+            </div>
+          </div>
+          <div class="ae-steps" id="steps-ga4">
+            <div class="ae-steps-title">Configuración actual y cómo ampliar</div>
+            <div class="ae-step"><div class="ae-step-n">✅</div><span><strong>GTM-TCHMRBPB</strong> está activo en el sitio — GA4 recibiendo datos de comportamiento correctamente</span></div>
+            <div class="ae-step"><div class="ae-step-n">1</div><span>Para ver datos en este dashboard: conecta GA4 a Looker Studio → <strong>Añadir fuente → Google Analytics</strong></span></div>
+            <div class="ae-step"><div class="ae-step-n">2</div><span>Selecciona propiedad: <code>Wonder Yachting GA4</code> → conecta → arrastra métricas al reporte</span></div>
+            <div class="ae-step"><div class="ae-step-n">3</div><span>Para conversiones: en GA4 → <strong>Configuración → Eventos → marcar como conversión</strong> los envíos de formulario / llamadas</span></div>
+            <div class="ae-step"><div class="ae-step-n">4</div><span>Measurement ID (si necesitas reemplazar GTM): <code>G-XXXXXXXXXX</code> en <a href="https://wonderyachting.com/wp-admin/admin.php?page=googlesitekit-settings" target="_blank">Site Kit ↗</a></span></div>
+            <input class="ae-key-input" type="text" id="inp-ga4" placeholder="G-XXXXXXXXXX o GTM-XXXXXXX (opcional)">
+            <button class="ae-save-btn" onclick="saveApiKey('ga4')">💾 Guardar ID de GA4</button>
+            <div class="ae-hint-box">✅ GA4 activo. GTM-TCHMRBPB instalado correctamente. Sin acción urgente necesaria.</div>
+          </div>
+        </div>
+
+        <!-- ── 5. Looker Studio ── -->
+        <div class="api-entry" id="ape-lk">
+          <div class="ae-main" onclick="toggleSteps('lk')">
+            <div class="ae-top">
+              <span class="ae-icon">📊</span>
+              <span class="ae-name">Looker Studio</span>
+              <span class="ae-status aes-off" id="apes-lk">SIN URL</span>
+            </div>
+            <div class="ae-desc">Dashboard central: Search Console + GA4 · Conecta cada fuente independientemente</div>
+            <div class="ae-actions">
+              <span class="ae-detail" id="apet-lk">Pega la URL de tu reporte</span>
+              <div class="ae-btn-row">
+                <button class="ae-btn" onclick="event.stopPropagation();toggleSteps('lk',true)">🔑 Conectar</button>
+                <button class="ae-btn" onclick="event.stopPropagation();scrollToSection('sectionLooker')">Ver sección ↓</button>
+              </div>
+            </div>
+          </div>
+          <div class="ae-steps" id="steps-lk">
+            <div class="ae-steps-title">Cómo conectar Looker Studio como dashboard unificado</div>
+            <div class="ae-step"><div class="ae-step-n">1</div><span>Ve a <a href="https://lookerstudio.google.com" target="_blank">lookerstudio.google.com ↗</a> → abre tu reporte de Wonder Yachting</span></div>
+            <div class="ae-step"><div class="ae-step-n">2</div><span>Clic en <strong>Compartir → Gestionar acceso → Cualquier usuario con el enlace puede ver</strong></span></div>
+            <div class="ae-step"><div class="ae-step-n">3</div><span>Luego: <strong>Archivo → Insertar → Obtener enlace de inserción</strong> — copia la URL completa</span></div>
+            <div class="ae-step"><div class="ae-step-n">4</div><span>Para conectar GA4: <strong>Recurso → Añadir fuente → Google Analytics</strong> → autoriza</span></div>
+            <div class="ae-step"><div class="ae-step-n">5</div><span>Para Google Ads: <strong>Recurso → Añadir fuente → Google Ads</strong> → selecciona cuenta → conecta</span></div>
+            <div class="ae-step"><div class="ae-step-n">6</div><span>Pega la URL del reporte aquí:</span></div>
+            <input class="ae-key-input" type="text" id="inp-lk" placeholder="https://datastudio.google.com/reporting/...">
+            <button class="ae-save-btn" onclick="saveApiKey('lk')">💾 Guardar URL Looker Studio</button>
+          </div>
+        </div>
+
+        <!-- ── 5b. Google Ads (API independiente) ── -->
+        <div class="api-entry" id="ape-gads">
+          <div class="ae-main" onclick="toggleSteps('gads')">
+            <div class="ae-top">
+              <span class="ae-icon">💰</span>
+              <span class="ae-name">Google Ads</span>
+              <span class="ae-status aes-off" id="apes-gads">PENDIENTE</span>
+            </div>
+            <div class="ae-desc">Campañas · Clics pagados · CPC · Conversiones · ROAS · Quality Score</div>
+            <div class="ae-actions">
+              <span class="ae-detail" id="apet-gads">API Key propia · Independiente de Looker</span>
+              <div class="ae-btn-row">
+                <button class="ae-btn" onclick="event.stopPropagation();toggleSteps('gads',true)">Ver pasos</button>
+                <button class="ae-btn" onclick="event.stopPropagation();window.open('https://ads.google.com','_blank')">Abrir ↗</button>
+              </div>
+            </div>
+          </div>
+          <div class="ae-steps" id="steps-gads">
+            <div class="ae-steps-title">Opción A — Vía Looker Studio (más simple)</div>
+            <div class="ae-step"><div class="ae-step-n">1</div><span>En tu reporte Looker Studio → <strong>Recurso → Añadir fuente de datos</strong></span></div>
+            <div class="ae-step"><div class="ae-step-n">2</div><span>Busca <strong>"Google Ads"</strong> → autoriza con tu cuenta Google</span></div>
+            <div class="ae-step"><div class="ae-step-n">3</div><span>Selecciona la cuenta de Wonder Yachting → conecta → arrastra métricas</span></div>
+            <div class="ae-steps-title" style="margin-top:10px;">Opción B — Google Ads API directa (más datos)</div>
+            <div class="ae-step"><div class="ae-step-n">1</div><span>En Google Cloud → habilita <code>Google Ads API</code></span></div>
+            <div class="ae-step"><div class="ae-step-n">2</div><span>Crea credenciales OAuth 2.0 → obtén developer token en Google Ads Manager</span></div>
+            <div class="ae-step"><div class="ae-step-n">3</div><span>Customer ID de Google Ads (sin guiones, ej: <code>123-456-7890</code>)</span></div>
+            <input class="ae-key-input" type="text" id="inp-gads-cid" placeholder="123-456-7890 (Customer ID de Google Ads)">
+            <input class="ae-key-input" type="password" id="inp-gads-token" placeholder="Developer Token (Google Ads API)" style="margin-top:5px;">
+            <button class="ae-save-btn" onclick="saveGadsConfig()">💾 Guardar Google Ads config</button>
+            <div class="ae-hint-box">✅ Cada API tiene sus propias credenciales — Google Ads es independiente de PageSpeed, GBP y Looker.</div>
+          </div>
+        </div>
+
+        <!-- ── 6. Facebook / Meta Ads ── -->
+        <div class="api-entry" id="ape-meta">
+          <div class="ae-main" onclick="toggleSteps('meta')">
+            <div class="ae-top">
+              <span class="ae-icon">📘</span>
+              <span class="ae-name">Facebook / Meta Ads</span>
+              <span class="ae-status aes-off" id="apes-meta">PENDIENTE</span>
+            </div>
+            <div class="ae-desc">Campañas · Alcance · Clics · CPC · ROAS · Audiencias · Conversiones Meta Pixel</div>
+            <div class="ae-actions">
+              <span class="ae-detail" id="apet-meta">Semana 3 del plan de acción</span>
+              <div class="ae-btn-row">
+                <button class="ae-btn" onclick="event.stopPropagation();toggleSteps('meta',true)">Ver pasos</button>
+                <button class="ae-btn" onclick="event.stopPropagation();window.open('https://business.facebook.com/adsmanager','_blank')">Meta Ads ↗</button>
+              </div>
+            </div>
+          </div>
+          <div class="ae-steps" id="steps-meta">
+            <div class="ae-steps-title">Opción A — Conectar vía Looker Studio (recomendado)</div>
+            <div class="ae-step"><div class="ae-step-n">1</div><span>En tu reporte Looker Studio → <strong>Recurso → Añadir fuente de datos</strong></span></div>
+            <div class="ae-step"><div class="ae-step-n">2</div><span>Busca <strong>"Facebook Ads"</strong> (conector nativo de Google) o instala <strong>Supermetrics</strong> (más completo)</span></div>
+            <div class="ae-step"><div class="ae-step-n">3</div><span>Autoriza con tu cuenta de Facebook Business Manager</span></div>
+            <div class="ae-step"><div class="ae-step-n">4</div><span>Selecciona la cuenta publicitaria → conecta → arrastra métricas al dashboard</span></div>
+            <div class="ae-steps-title" style="margin-top:10px;">Opción B — Meta Graph API (datos directos)</div>
+            <div class="ae-step"><div class="ae-step-n">1</div><span>Ve a <a href="https://developers.facebook.com/tools/explorer/" target="_blank">Meta Graph Explorer ↗</a></span></div>
+            <div class="ae-step"><div class="ae-step-n">2</div><span>Genera un Access Token con permisos: <code>ads_read</code>, <code>read_insights</code>, <code>ads_management</code></span></div>
+            <div class="ae-step"><div class="ae-step-n">3</div><span>Obtén tu Ad Account ID en <a href="https://business.facebook.com/settings/ad-accounts" target="_blank">Meta Business → Cuentas ↗</a> (formato: <code>act_XXXXXXXXXX</code>)</span></div>
+            <div class="ae-step"><div class="ae-step-n">4</div><span>Pega aquí el token y el ID:</span></div>
+            <input class="ae-key-input" type="password" id="inp-meta-token" placeholder="EAAxxxxxxx... (Access Token)">
+            <input class="ae-key-input" type="text" id="inp-meta-account" placeholder="act_XXXXXXXXXX (Ad Account ID)" style="margin-top:5px;">
+            <button class="ae-save-btn" onclick="saveMetaConfig()">💾 Guardar configuración Meta Ads</button>
+            <div class="ae-warn-box">⚠️ El Access Token de Meta expira cada 60 días. Deberás renovarlo periódicamente en Graph Explorer.</div>
+          </div>
+        </div>
+
+        <!-- Summary count -->
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 2px 4px;border-top:1px solid rgba(255,255,255,.06);margin-top:4px;">
+          <span style="font-size:10px;color:rgba(255,255,255,.25);" id="apiPanelSummary">Calculando estado...</span>
+          <button style="font-size:10px;background:none;border:none;color:rgba(255,255,255,.25);cursor:pointer;font-family:var(--font-body);" onclick="openCfg()">⚙ Config avanzada</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="live-toast" id="liveToast"></div>
+
+
+<script>
+// ═══════════════════════════════════════════════════
+// STORAGE — claves por API independientes
+// ═══════════════════════════════════════════════════
+const LS={
+  get:k=>{try{return localStorage.getItem('wy2_'+k)||'';}catch(e){return '';}},
+  set:(k,v)=>{try{localStorage.setItem('wy2_'+k,v);}catch(e){}}
+};
+
+// Defaults pre-cargados
+function initDefaults(){
+  // PageSpeed tiene su propia clave (la de la captura: PageSpeed Insights API)
+  // GBP tiene su propia clave (Places API) + Place ID
+  if(!LS.get('placeId'))LS.set('placeId','ChIJx2pygVnMaQ0Rx27sZlTUO1o');
+  if(!LS.get('url'))LS.set('url','https://wonderyachting.com');
+  if(!LS.get('ga4'))LS.set('ga4','GTM-TCHMRBPB');
+}
+initDefaults();
+
+// Config object — cada API su propia clave
+let cfg={
+  keyPS:  LS.get('keyPS'),   // PageSpeed API key
+  keyGBP: LS.get('keyGBP'),  // Places API key
+  placeId:LS.get('placeId'), // Place ID
+  keySC:  LS.get('keySC'),   // Search Console API key
+  ga4:    LS.get('ga4'),     // GA4 / GTM ID
+  looker: LS.get('looker'),  // Looker Studio URL
+  gadsCid:LS.get('gadsCid'), // Google Ads Customer ID
+  gadsToken:LS.get('gadsToken'), // Google Ads token
+  metaToken:  LS.get('metaToken'),
+  metaAccount:LS.get('metaAccount'),
+  url:    LS.get('url')||'https://wonderyachting.com',
+};
+
+// ═══════════════════════════════════════════════════
+// UI HELPERS
+// ═══════════════════════════════════════════════════
+let toastT;
+function toast(msg,dur=3500){
+  const e=document.getElementById('liveToast');
+  e.textContent=msg;e.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),dur);
+}
+function setStatus(type,label){
+  const e=document.getElementById('apiStatus');
+  e.className='api-status-chip '+({live:'chip-live',err:'chip-err',demo:'chip-demo',loading:'chip-loading'}[type]||'chip-loading');
+  e.textContent=label;
+}
+function ts(){
+  const n=new Date(),s=n.toLocaleString('es-CO',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  document.getElementById('liveTimestamp').textContent='Actualizado: '+s;
+  const cd=document.getElementById('coverDate');if(cd)cd.textContent=s;
+  const fd=document.getElementById('footerDate');if(fd)fd.textContent=n.toLocaleDateString('es-CO',{month:'long',year:'numeric'});
+}
+function sc(v){return v>=90?'#2ECC71':v>=50?'var(--warn)':'var(--danger)';}
+function set(id,val,col){const e=document.getElementById(id);if(!e)return;e.textContent=val;if(col)e.style.color=col;}
+function scrollToSection(id){
+  const el=document.getElementById(id);
+  if(el){el.scrollIntoView({behavior:'smooth',block:'start'});}
+}
+
+// ═══════════════════════════════════════════════════
+// API SIDE PANEL
+// ═══════════════════════════════════════════════════
+let panelOpen=false;
+function toggleApiPanel(){
+  panelOpen=!panelOpen;
+  const panel=document.getElementById('apiPanel');
+  const toggle=document.getElementById('apiPanelToggle');
+  if(panelOpen){panel.classList.add('expanded');toggle.classList.add('open');}
+  else{panel.classList.remove('expanded');toggle.classList.remove('open');}
+}
+
+function toggleSteps(id,forceOpen){
+  const el=document.getElementById('steps-'+id);
+  if(!el)return;
+  const isOpen=el.classList.contains('open');
+  // Close all first
+  document.querySelectorAll('.ae-steps.open').forEach(s=>s.classList.remove('open'));
+  if(!isOpen||forceOpen)el.classList.add('open');
+}
+
+// Save individual API keys from panel
+function saveApiKey(type){
+  const inp=document.getElementById('inp-'+type);
+  if(!inp||!inp.value.trim()){toast('⚠️ Escribe la clave primero');return;}
+  const val=inp.value.trim();
+  if(type==='ps'){cfg.keyPS=val;LS.set('keyPS',val);toast('Clave PageSpeed guardada');}
+  else if(type==='ga4'){cfg.ga4=val;LS.set('ga4',val);toast('ID GA4 guardado');}
+  else if(type==='lk'){
+    cfg.looker=val;LS.set('looker',val);
+    toast('URL Looker Studio guardada');
+    loadLooker();
+  }
+  runAll();
+}
+function saveGBPConfig(){
+  const keyEl=document.getElementById('inp-gbp');
+  const pidEl=document.getElementById('inp-placeid');
+  if(keyEl&&keyEl.value.trim()){cfg.keyGBP=keyEl.value.trim();LS.set('keyGBP',cfg.keyGBP);}
+  if(pidEl&&pidEl.value.trim()){cfg.placeId=pidEl.value.trim();LS.set('placeId',cfg.placeId);}
+  toast('Places API + Place ID guardados');
+  runAll();
+}
+function saveMetaConfig(){
+  const tEl=document.getElementById('inp-meta-token');
+  const aEl=document.getElementById('inp-meta-account');
+  if(tEl&&tEl.value.trim()){cfg.metaToken=tEl.value.trim();LS.set('metaToken',cfg.metaToken);}
+  if(aEl&&aEl.value.trim()){cfg.metaAccount=aEl.value.trim();LS.set('metaAccount',cfg.metaAccount);}
+  toast('Configuración Meta Ads guardada');
+  updatePanelUI();
+}
+function previewKey(type,val){
+  // Live preview of key being typed — shows partial key
+}
+
+// Update all panel entry statuses
+function updatePanelUI(states){
+  states=states||{};
+  const s=states;
+
+  // PageSpeed
+  const psOk=s.psOk;
+  updateEntry('ps', psOk?'live':cfg.keyPS?'cfg':'off',
+    psOk?`<span class="ae-live-dot"></span>LIVE`:'SIN CLAVE',
+    psOk?'API activa · '+new Date().toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'}):cfg.keyPS?'Clave guardada — actualizando':'Necesitas una API key de PageSpeed',
+    psOk,'ps');
+  document.getElementById('dot-ps').style.background=psOk?'#2ECC71':cfg.keyPS?'var(--gold)':'#555';
+
+  // GBP
+  const gbpOk=s.gbpOk;
+  const gbpHasCfg=cfg.keyGBP&&cfg.placeId;
+  updateEntry('gbp', gbpOk===true?'live':gbpOk==='cors'?'cfg':gbpHasCfg?'cfg':'off',
+    gbpOk===true?`<span class="ae-live-dot"></span>LIVE`:gbpOk==='cors'?'MAPA ACTIVO':gbpHasCfg?'CONFIGURADO':'SIN CLAVE',
+    gbpOk===true?'Places API · Datos en tiempo real':gbpOk==='cors'?'Mapa embebido activo · Habilita CORS para datos completos':gbpHasCfg?'Clave+PlaceID guardados':'Places API key + Place ID requeridos',
+    gbpOk===true||gbpOk==='cors','gbp');
+  document.getElementById('dot-gbp').style.background=gbpOk===true?'#2ECC71':gbpHasCfg||gbpOk==='cors'?'var(--gold)':'#555';
+
+  // Search Console
+  document.getElementById('dot-sc').style.background='var(--gold)';
+
+  // GA4
+  const ga4Active=cfg.ga4&&cfg.ga4.length>3;
+  document.getElementById('apes-ga4').innerHTML=ga4Active?'<span class="ae-live-dot"></span>GTM ACTIVO':'SIN ID';
+  document.getElementById('apet-ga4').textContent=cfg.ga4||'GTM-TCHMRBPB (activo por defecto)';
+  document.getElementById('dot-ga4').style.background=ga4Active?'#2ECC71':'#555';
+  if(ga4Active){
+    document.getElementById('ape-ga4').classList.add('connected');
+    document.getElementById('apes-ga4').className='ae-status aes-live';
+  }
+
+  // Looker
+  const lkOk=s.lookerOk;
+  updateEntry('lk', lkOk?'live':cfg.looker?'cfg':'off',
+    lkOk?`<span class="ae-live-dot"></span>ACTIVO`:cfg.looker?'URL GUARDADA':'SIN URL',
+    lkOk?'Dashboard embebido en tiempo real':cfg.looker?'URL configurada — cargando...':'Pega la URL de tu reporte de Looker Studio',
+    lkOk,'lk');
+  document.getElementById('dot-lk').style.background=lkOk?'#2ECC71':cfg.looker?'var(--gold)':'#555';
+
+  // Google Ads
+  const gadsOk=cfg.gadsCid&&cfg.gadsToken;
+  document.getElementById('dot-gads').style.background=gadsOk?'var(--gold)':'#555';
+  if(document.getElementById('apes-gads')){
+    document.getElementById('apes-gads').textContent=gadsOk?'CONFIGURADO':'PENDIENTE';
+    document.getElementById('apes-gads').className='ae-status '+(gadsOk?'aes-cfg':'aes-off');
+  }
+  if(document.getElementById('apet-gads')){
+    document.getElementById('apet-gads').textContent=gadsOk?`CID: ${cfg.gadsCid}`:'API Key propia · Independiente de Looker';
+  }
+
+  // Meta
+  const metaOk=cfg.metaToken&&cfg.metaAccount;
+  updateEntry('meta', metaOk?'cfg':'off',
+    metaOk?'CONFIGURADO':'PENDIENTE',
+    metaOk?'Token + Account ID guardados · Conectar via Looker Studio':'Semana 3 del plan · Conectar via Looker Studio o API directa',
+    false,'meta');
+  document.getElementById('dot-meta').style.background=metaOk?'var(--gold)':'#555';
+
+  // Summary
+  const connected=[psOk,gbpOk===true||gbpOk==='cors',true,ga4Active,lkOk,gadsOk,metaOk].filter(Boolean).length;
+  const sumEl=document.getElementById('apiPanelSummary');
+  if(sumEl)sumEl.textContent=`${connected}/7 APIs conectadas`;
+
+  // Badge
+  const badge=document.getElementById('aptBadge');
+  const pending=(!psOk&&!cfg.keyPS)||(!gbpHasCfg&&!gbpOk)||(!cfg.looker&&!lkOk);
+  if(badge){badge.style.display=pending?'flex':'none';}
+
+  // Sync config modal inputs
+  syncModalInputs();
+}
+
+function updateEntry(id, statusType, statusHTML, detailText, isConnected, dotId){
+  const statusEl=document.getElementById('apes-'+id);
+  const detailEl=document.getElementById('apet-'+id);
+  const entryEl=document.getElementById('ape-'+id);
+  if(statusEl){
+    statusEl.className='ae-status '+(statusType==='live'?'aes-live':statusType==='cfg'?'aes-cfg':'aes-off');
+    statusEl.innerHTML=statusHTML;
+  }
+  if(detailEl)detailEl.textContent=detailText;
+  if(entryEl){
+    entryEl.classList.toggle('connected',isConnected);
+  }
+}
+
+function syncModalInputs(){
+  // Sync the config modal fields with current cfg
+  const pairs=[
+    ['cfgKeyPS','keyPS'],['cfgKeyGBP','keyGBP'],['cfgPlaceId','placeId'],
+    ['cfgKeySC','keySC'],['cfgGA4','ga4'],['cfgLooker','looker'],
+    ['cfgMetaToken','metaToken'],['cfgMetaAdAccount','metaAccount'],
+    ['cfgUrl','url']
+  ];
+  pairs.forEach(([elId,key])=>{
+    const el=document.getElementById(elId);
+    if(el&&cfg[key]&&!el.value)el.value=cfg[key];
+  });
+  // Sync panel inputs too
+  if(document.getElementById('inp-ps')&&cfg.keyPS)document.getElementById('inp-ps').placeholder='••••••••••• (guardada)';
+  if(document.getElementById('inp-gbp')&&cfg.keyGBP)document.getElementById('inp-gbp').placeholder='••••••••••• (guardada)';
+  if(document.getElementById('inp-placeid')&&cfg.placeId)document.getElementById('inp-placeid').value=cfg.placeId;
+  if(document.getElementById('inp-ga4')&&cfg.ga4)document.getElementById('inp-ga4').value=cfg.ga4;
+  if(document.getElementById('inp-lk')&&cfg.looker)document.getElementById('inp-lk').value=cfg.looker;
+}
+
+// ═══════════════════════════════════════════════════
+// CONFIG MODAL (general)
+// ═══════════════════════════════════════════════════
+function openCfg(){
+  syncModalInputs();
+  document.getElementById('cfgOverlay').classList.add('open');
+}
+function closeCfg(){document.getElementById('cfgOverlay').classList.remove('open');}
+function saveCfg(){
+  const g=id=>document.getElementById(id)?.value?.trim()||'';
+  cfg.keyPS=g('cfgKeyPS');cfg.keyGBP=g('cfgKeyGBP');
+  cfg.placeId=g('cfgPlaceId');cfg.keySC=g('cfgKeySC');
+  cfg.ga4=g('cfgGA4');cfg.looker=g('cfgLooker');
+  cfg.metaToken=g('cfgMetaToken');cfg.metaAccount=g('cfgMetaAdAccount');
+  cfg.url=g('cfgUrl')||'https://wonderyachting.com';
+  const keys=['keyPS','keyGBP','placeId','keySC','ga4','looker','metaToken','metaAccount','url'];
+  keys.forEach(k=>LS.set(k,cfg[k]||''));
+  closeCfg();
+  toast('Configuración guardada — actualizando APIs...');
+  runAll();
+}
+function runDemo(){closeCfg();toast('▶ Modo demo activo');runAll();}
+
+// ═══════════════════════════════════════════════════
+// PAGESPEED API
+// ═══════════════════════════════════════════════════
+async function fetchPS(strategy){
+  const key=cfg.keyPS;
+  if(!key)throw new Error('SIN_CLAVE');
+  const r=await fetch(`https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=${encodeURIComponent(cfg.url)}&strategy=${strategy}&category=performance&category=seo&category=accessibility&category=best-practices&key=${key}`);
+  if(!r.ok){const e=await r.json();throw new Error(e.error?.message||'Error '+r.status);}
+  return r.json();
+}
+function parsePS(d){
+  const c=d.lighthouseResult?.categories,a=d.lighthouseResult?.audits;
+  return{
+    perf:Math.round((c?.performance?.score||0)*100),
+    seo:Math.round((c?.seo?.score||0)*100),
+    acc:Math.round((c?.accessibility?.score||0)*100),
+    lcp:a?.['largest-contentful-paint']?.displayValue||'—',
+    fcp:a?.['first-contentful-paint']?.displayValue||'—',
+    tbt:a?.['total-blocking-time']?.displayValue||'—',
+    cls:a?.['cumulative-layout-shift']?.displayValue||'—',
+    si:a?.['speed-index']?.displayValue||'—',
+  };
+}
+function applyPS(m,d){
+  set('cv-mobile',m.perf,sc(m.perf));set('cv-desktop',d.perf,sc(d.perf));set('cv-seo',m.seo,sc(m.seo));set('cv-acc',m.acc,sc(m.acc));
+  set('td-lcp-m',m.lcp,parseFloat(m.lcp)>2.5?'var(--danger)':'var(--ok)');
+  set('td-lcp-d',d.lcp,'var(--ok)');
+  set('td-fcp-m',m.fcp,parseFloat(m.fcp)>1.8?'var(--danger)':'var(--ok)');
+  set('td-fcp-d',d.fcp,'var(--ok)');
+  set('td-tbt-m',m.tbt,parseInt(m.tbt)>200?'var(--danger)':'var(--ok)');
+  set('td-tbt-d',d.tbt,parseInt(d.tbt)>200?'var(--warn)':'var(--ok)');
+  set('td-si-m',m.si,parseFloat(m.si)>3.4?'var(--danger)':'var(--ok)');
+  set('td-si-d',d.si,'var(--ok)');
+  const ps=document.getElementById('psUpdated');if(ps)ps.textContent='PageSpeed LIVE · '+new Date().toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'});
+  document.querySelectorAll('.metric-card').forEach(el=>{el.style.boxShadow='0 0 0 2px rgba(201,168,76,.3)';setTimeout(()=>el.style.boxShadow='',700);});
+  return{mobile:m,desktop:d};
+}
+
+// ═══════════════════════════════════════════════════
+// GOOGLE BUSINESS PROFILE (Places API independiente)
+// ═══════════════════════════════════════════════════
+async function fetchGBP(){
+  const key=cfg.keyGBP;
+  const pid=cfg.placeId;
+  if(!key||!pid)return null;
+  const fields='name,rating,user_ratings_total,reviews,formatted_address,formatted_phone_number,website,opening_hours,business_status';
+  try{
+    const r=await fetch(`https://maps.googleapis.com/maps/api/place/details/json?place_id=${encodeURIComponent(pid)}&fields=${fields}&language=es&key=${key}`,{mode:'cors'});
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const data=await r.json();
+    if(data.status==='OK')return data;
+    if(data.status==='REQUEST_DENIED')throw new Error('DENIED:'+data.error_message);
+    throw new Error(data.status);
+  }catch(e){
+    if(e.message.includes('Failed to fetch')||e.name==='TypeError')return{_corsBlocked:true};
+    throw e;
+  }
+}
+function applyGBP(data){
+  if(!data){
+    document.getElementById('gbpPlaceholder').style.display='block';
+    document.getElementById('gbpData').style.display='none';
+    return null;
+  }
+  if(data._corsBlocked){
+    document.getElementById('gbpPlaceholder').style.display='none';
+    document.getElementById('gbpData').style.display='block';
+    showGBPEmbed();
+    const gbpu=document.getElementById('gbpUpdated');
+    if(gbpu)gbpu.textContent='Places API · Mapa embebido · '+new Date().toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'});
+    return 'cors';
+  }
+  const r=data.result;
+  if(!r){document.getElementById('gbpPlaceholder').style.display='block';document.getElementById('gbpData').style.display='none';return null;}
+  document.getElementById('gbpPlaceholder').style.display='none';
+  document.getElementById('gbpData').style.display='block';
+  const rating=r.rating||0;
+  set('cv-rating',rating?rating.toFixed(1)+'★':'—','#FBBF24');
+  set('gbp-rating',rating?rating.toFixed(1):'Sin datos');
+  const starsEl=document.getElementById('gbp-stars');
+  if(starsEl){starsEl.innerHTML='';for(let i=1;i<=5;i++){const s=document.createElement('span');s.className=i<=Math.round(rating)?'star':'star empty';s.textContent='★';starsEl.appendChild(s);}}
+  set('gbp-count',(r.user_ratings_total||0).toLocaleString()+' reseñas en Google Maps');
+  set('gbp-address',r.formatted_address||'No disponible');
+  set('gbp-phone',r.formatted_phone_number||'No disponible');
+  set('gbp-website',r.website||'No disponible');
+  const hrs=r.opening_hours?.weekday_text;
+  set('gbp-hours',hrs?hrs[new Date().getDay()-1]||'Horario no disponible':'Horario no disponible');
+  const revEl=document.getElementById('gbp-reviews');
+  if(revEl&&r.reviews){
+    revEl.innerHTML='';
+    r.reviews.slice(0,3).forEach(rv=>{
+      const d=document.createElement('div');d.className='review-item';
+      d.innerHTML=`<div class="review-author">${rv.author_name}</div><div class="review-stars">${'★'.repeat(rv.rating)}${'☆'.repeat(5-rv.rating)}</div><div class="review-text">${(rv.text||'').slice(0,120)}${(rv.text?.length||0)>120?'...':''}</div>`;
+      revEl.appendChild(d);
+    });
+  }
+  const gbpu=document.getElementById('gbpUpdated');if(gbpu)gbpu.textContent='Places API LIVE · '+new Date().toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'});
+  return{rating,count:r.user_ratings_total};
+}
+function showGBPEmbed(){
+  if(document.getElementById('gbpMapEmbed'))return;
+  const key=cfg.keyGBP||cfg.keyPS;
+  const pid=cfg.placeId;
+  if(!key||!pid)return;
+  const div=document.createElement('div');div.id='gbpMapEmbed';div.style.marginBottom='14px';
+  const mapUrl=`https://www.google.com/maps/embed/v1/place?key=${key}&q=place_id:${pid}&language=es`;
+  div.innerHTML=`<div class="gbp-card" style="padding:0;overflow:hidden;margin-bottom:14px;"><div style="background:var(--navy);padding:10px 16px;display:flex;align-items:center;justify-content:space-between;"><div style="font-size:11px;color:var(--gold);font-weight:600;">📍 Wonder Yachting — Google Maps en Vivo</div><div style="font-size:10px;color:rgba(255,255,255,.4);">Place ID: ${pid.slice(0,16)}...</div></div><iframe src="${mapUrl}" width="100%" height="300" style="border:0;display:block;" allowfullscreen loading="lazy"></iframe></div><div class="insight-box" style="margin-bottom:14px;"><div class="ib-label">📡 Mapa en vivo · Para datos completos</div><p>El mapa está cargado en tiempo real. Para ver rating y reseñas en texto, en Google Cloud Console → tu clave Places API → <strong>Restricciones de aplicación → Ninguna</strong> temporalmente o agrega tu dominio en HTTP referrers.</p></div>`;
+  const gbpData=document.getElementById('gbpData');
+  if(gbpData)gbpData.insertBefore(div,gbpData.firstChild);
+}
+
+// ═══════════════════════════════════════════════════
+// LOOKER STUDIO
+// ═══════════════════════════════════════════════════
+function loadLooker(){
+  const url=cfg.looker;
+  const empty=document.getElementById('lookerEmpty');
+  const iframe=document.getElementById('lookerIframe');
+  const badge=document.getElementById('lookerBadge');
+  if(!url){
+    if(empty)empty.style.display='block';if(iframe)iframe.style.display='none';
+    if(badge){badge.className='looker-status-badge lsb-pending';badge.textContent='⏳ Configurar URL';}
+    return false;
+  }
+  if(empty)empty.style.display='none';
+  if(iframe){
+    const eu=url.replace('datastudio.google.com/reporting/','datastudio.google.com/embed/reporting/').replace('lookerstudio.google.com/reporting/','lookerstudio.google.com/embed/reporting/');
+    iframe.src=eu;iframe.style.display='block';
+    iframe.onload=()=>{if(badge){badge.className='looker-status-badge lsb-active';badge.innerHTML='<div class="live-dot" style="width:5px;height:5px;"></div>Activo · Tiempo real';}};
+  }
+  return true;
+}
+function reloadLooker(){const i=document.getElementById('lookerIframe');if(i&&i.src&&i.src!==window.location.href){i.src=i.src;toast('↻ Looker Studio recargado');}else{openCfg();}}
+
+// ═══════════════════════════════════════════════════
+// SUCCESS MODAL
+// ═══════════════════════════════════════════════════
+function showSuccess(ps,gbp,hasLooker){
+  const setV=(id,v,cls)=>{const e=document.getElementById(id);if(!e)return;e.textContent=v;e.className='sm-row-val '+cls;};
+  if(ps){
+    setV('sm-ps','✅ Activa y funcionando','ok');
+    set('sm-mobile',ps.mobile.perf+'/100',sc(ps.mobile.perf));
+    set('sm-desktop',ps.desktop.perf+'/100',sc(ps.desktop.perf));
+  }
+  setV('sm-gbp',gbp&&gbp!=='cors'?`✅ Rating ${gbp.rating?.toFixed(1)}★ · ${gbp.count} reseñas`:gbp==='cors'?'📍 Mapa embebido activo':'⚠️ Configura Places API + Place ID',gbp?'ok':'warn');
+  setV('sm-looker',hasLooker?'✅ Dashboard activo':'⚠️ URL no configurada',hasLooker?'ok':'warn');
+  document.getElementById('successOverlay').classList.add('open');
+}
+
+// ═══════════════════════════════════════════════════
+// MAIN RUN
+// ═══════════════════════════════════════════════════
+async function runAll(){
+  const btn=document.getElementById('refreshBtn');
+  if(btn){btn.disabled=true;btn.innerHTML='<span class="spinning">↻</span> Actualizando...';}
+  setStatus('loading','⏳ Actualizando...');
+  ts();
+  const hasLooker=loadLooker();
+  const fl=document.getElementById('footerLive');
+  let psResult=null,gbpResult=null;
+
+  // PageSpeed (requiere su propia clave)
+  if(cfg.keyPS){
+    try{
+      toast('⚡ Consultando PageSpeed Insights...');
+      const[mData,dData]=await Promise.all([fetchPS('mobile'),fetchPS('desktop')]);
+      psResult=applyPS(parsePS(mData),parsePS(dData));
+      checkPSChanges(psResult);
+      toast(`PageSpeed: Móvil ${psResult.mobile.perf} · Desktop ${psResult.desktop.perf}`);
+    }catch(e){
+      if(e.message!=='SIN_CLAVE')toast('❌ PageSpeed: '+e.message.slice(0,60));
+    }
+  }
+
+  // GBP (requiere su propia clave Places API)
+  if(cfg.keyGBP&&cfg.placeId){
+    try{
+      toast('📍 Consultando Google Business Profile...');
+      const gbpData=await fetchGBP();
+      gbpResult=applyGBP(gbpData);
+      if(gbpResult==='cors')toast('📍 GBP: Mapa embebido activo');
+      else if(gbpResult)toast(`📍 GBP: ${gbpResult.rating?.toFixed(1)}★ · ${gbpResult.count} reseñas`);
+    }catch(e){
+      document.getElementById('gbpPlaceholder').style.display='block';
+      document.getElementById('gbpData').style.display='none';
+      toast('ℹ️ GBP: '+e.message.slice(0,60));
+    }
+  } else {
+    document.getElementById('gbpPlaceholder').style.display='block';
+    document.getElementById('gbpData').style.display='none';
+  }
+
+  // Update status bar
+  const anyLive=psResult||gbpResult||hasLooker;
+  if(anyLive){
+    let label='LIVE';
+    if(psResult)label+=` · PageSpeed Móvil ${psResult.mobile.perf}`;
+    if(hasLooker)label+=' · Looker';
+    setStatus('live',label);
+    if(fl)fl.textContent='⚡ Datos en vivo · '+new Date().toLocaleTimeString('es-CO');
+    if(psResult)showSuccess(psResult,gbpResult,hasLooker);
+  } else {
+    setStatus('demo','📊 Demo — conecta tus APIs');
+    if(fl)fl.textContent='📊 Datos de referencia — conecta tus APIs en el panel lateral ▶';
+    toast('ℹ️ Modo demo — abre el panel de APIs (▶) para conectar tus claves');
+  }
+
+  // Update side panel UI
+  updatePanelUI({psOk:!!psResult,gbpOk:gbpResult,lookerOk:hasLooker});
+
+  if(btn){btn.disabled=false;btn.innerHTML='↻ Actualizar';}
+  ts();
+}
+
+// ═══════════════════════════════════════════════════
+// CHARTS
+// ═══════════════════════════════════════════════════
+function initCharts(){
+  const tl=['Abr26','Abr27','Abr28','Abr29','Abr30','May1','May2','May3','May4','May5','May6','May7','May8','May9','May10','May11','May12','May13','May14','May15','May16','May17','May18','May19','May20','May21','May22','May23','May24','May25'];
+  const cl=[1,0,0,1,1,0,0,0,1,1,2,2,1,1,0,3,2,0,0,3,2,0,0,1,2,0,3,1,1,0];
+  const il=[27,30,20,16,22,28,17,18,26,30,45,40,25,30,33,20,20,24,17,35,30,19,28,24,25,11,30,28,60,70];
+  new Chart(document.getElementById('trendChart'),{type:'line',data:{labels:tl,datasets:[{label:'Impresiones',data:il,borderColor:'rgba(11,31,58,.7)',backgroundColor:'rgba(11,31,58,.05)',fill:true,tension:0.4,pointRadius:1.5,borderWidth:1.5},{label:'Clics',data:cl,borderColor:'rgba(201,168,76,.85)',backgroundColor:'rgba(201,168,76,.06)',fill:true,tension:0.4,pointRadius:1.5,borderWidth:1.5,yAxisID:'y2'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:10},boxWidth:10}}},scales:{x:{ticks:{font:{size:9},maxRotation:45,autoSkip:true,maxTicksLimit:8},grid:{color:'rgba(0,0,0,.04)'}},y:{ticks:{font:{size:10}},grid:{color:'rgba(0,0,0,.04)'}},y2:{position:'right',ticks:{font:{size:10}},grid:{display:false},max:8}}}});
+  new Chart(document.getElementById('deviceChart'),{type:'doughnut',data:{labels:['Ordenador 57%','Móviles 42%','Tablet 1%'],datasets:[{data:[44,32,1],backgroundColor:['#0B1F3A','#C9A84C','#1D6B6B'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:10},boxWidth:10,padding:6}}}}});
+  new Chart(document.getElementById('countryChart'),{type:'bar',data:{labels:['EE.UU.','Colombia','Grecia','España','India'],datasets:[{data:[39,19,6,5,2],backgroundColor:['#0B1F3A','#C9A84C','#1D6B6B','rgba(201,168,76,.6)','rgba(150,150,150,.5)'],borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{font:{size:10}},grid:{display:false}},y:{ticks:{font:{size:10}},grid:{color:'rgba(0,0,0,.04)'}}}}});
+}
+
+// ═══════════════════════════════════════════════════
+// LOGIN / ADMIN PANEL
+// ═══════════════════════════════════════════════════
+let attempts=0;
+const PWD=btoa('Seo1!Boss_2513@BB360');
+function openLogin(){document.getElementById('loginCard').style.display='block';document.getElementById('adminPanel').style.display='none';document.getElementById('adminPanel').classList.remove('open');document.getElementById('pwInput').value='';document.getElementById('loginError').textContent='';document.getElementById('modalOverlay').classList.add('open');setTimeout(()=>document.getElementById('pwInput').focus(),200);}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');}
+function togglePw(){const i=document.getElementById('pwInput');i.type=i.type==='password'?'text':'password';}
+function checkPw(){
+  if(attempts>=5){document.getElementById('loginError').textContent='🔒 Bloqueado. Recarga la página.';return;}
+  if(btoa(document.getElementById('pwInput').value)===PWD){
+    document.getElementById('loginCard').style.display='none';document.getElementById('adminPanel').style.display='block';document.getElementById('adminPanel').classList.add('open');attempts=0;
+  }else{
+    attempts++;document.getElementById('loginError').textContent='❌ Contraseña incorrecta.';
+    document.getElementById('attemptsInfo').textContent=`Intentos restantes: ${5-attempts}`;
+    document.getElementById('pwInput').value='';
+    if(attempts>=5)document.getElementById('loginError').textContent='🔒 Acceso bloqueado.';
+  }
+}
+function toggleTask(el){const o=el.classList.contains('open');document.querySelectorAll('.task-item.open').forEach(t=>t.classList.remove('open'));if(!o)el.classList.add('open');}
+
+function saveGadsConfig(){
+  const cidEl=document.getElementById('inp-gads-cid');
+  const tokenEl=document.getElementById('inp-gads-token');
+  if(cidEl&&cidEl.value.trim()){cfg.gadsCid=cidEl.value.trim();LS.set('gadsCid',cfg.gadsCid);}
+  if(tokenEl&&tokenEl.value.trim()){cfg.gadsToken=tokenEl.value.trim();LS.set('gadsToken',cfg.gadsToken);}
+  toast('Google Ads config guardado');
+  const gadsBadge=document.getElementById('gadsBadge');
+  if(gadsBadge&&cfg.gadsCid){gadsBadge.className='looker-status-badge lsb-pending';gadsBadge.textContent='⏳ Conectando...';}
+  updatePanelUI({psOk:!!document.getElementById('cv-mobile')?.textContent!='38'});
+}
+
+// ═══════════════════════════════════════════════════
+// WORDPRESS BLOG FEED
+// ═══════════════════════════════════════════════════
+let _lastBlogIds=[];
+async function fetchBlogFeed(force){
+  const listEl=document.getElementById('blogFeedList');
+  const tsEl=document.getElementById('blogFeedTs');
+  if(!listEl)return;
+  try{
+    const r=await fetch('https://wonderyachting.com/wp-json/wp/v2/posts?per_page=8&_fields=id,title,date,link,excerpt,categories&orderby=date&order=desc');
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    const posts=await r.json();
+    if(!posts||!posts.length){listEl.innerHTML='<div style="padding:16px;font-size:12px;color:var(--muted);text-align:center;">No se encontraron entradas del blog.</div>';return;}
+
+    // Detect new posts since last check
+    const newIds=posts.map(p=>p.id);
+    const newEntries=force?[]:posts.filter(p=>_lastBlogIds.length>0&&!_lastBlogIds.includes(p.id));
+    if(newEntries.length>0){
+      newEntries.forEach(p=>{
+        addLiveFeedItem(`📝 Nueva entrada encontrada: "<strong>${p.title.rendered}</strong>" — publicada el ${new Date(p.date).toLocaleDateString('es-CO',{day:'2-digit',month:'short',year:'numeric'})}`, 'info');
+      });
+    }
+    _lastBlogIds=newIds;
+
+    listEl.innerHTML='';
+    posts.forEach(p=>{
+      const date=new Date(p.date);
+      const dateStr=date.toLocaleDateString('es-CO',{day:'2-digit',month:'short',year:'numeric'});
+      const excerpt=(p.excerpt?.rendered||'').replace(/<[^>]+>/g,'').slice(0,100).trim();
+      const row=document.createElement('div');
+      row.style.cssText='display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);';
+      row.innerHTML=`
+        <div style="flex-shrink:0;width:36px;height:36px;background:var(--navy);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;">📝</div>
+        <div style="flex:1;min-width:0;">
+          <a href="${p.link}" target="_blank" style="font-size:13px;font-weight:500;color:var(--navy);text-decoration:none;line-height:1.3;display:block;margin-bottom:3px;">${p.title.rendered}</a>
+          ${excerpt?`<div style="font-size:11px;color:var(--muted);line-height:1.4;margin-bottom:4px;">${excerpt}${excerpt.length>=100?'...':''}</div>`:''}
+          <div style="font-size:10px;color:var(--muted);letter-spacing:.5px;">${dateStr}</div>
+        </div>
+        <a href="${p.link}" target="_blank" style="flex-shrink:0;font-size:10px;color:var(--gold);border:1px solid rgba(201,168,76,.25);padding:3px 8px;border-radius:5px;text-decoration:none;background:rgba(201,168,76,.05);">Ver ↗</a>`;
+      const isLast=posts.indexOf(p)===posts.length-1;
+      if(isLast)row.style.borderBottom='none';
+      listEl.appendChild(row);
+    });
+    if(tsEl)tsEl.textContent='Actualizado '+new Date().toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'});
+  }catch(e){
+    listEl.innerHTML=`<div style="padding:16px;font-size:12px;color:var(--muted);text-align:center;">No se pudo conectar con el blog.<br><small style="opacity:.6;">${e.message}</small></div>`;
+    if(tsEl)tsEl.textContent='Sin conexión';
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// LIVE IMPROVEMENTS FEED
+// ═══════════════════════════════════════════════════
+let _liveFeedItems=[];
+function addLiveFeedItem(msg,type){
+  const listEl=document.getElementById('liveFeedList');
+  if(!listEl)return;
+  const time=new Date().toLocaleTimeString('es-CO',{hour:'2-digit',minute:'2-digit'});
+  const colors={info:{bg:'#EEF6FF',border:'#BFDBFE',text:'#1E40AF',icon:'ℹ️'},ok:{bg:'#F0FDF4',border:'#BBF7D0',text:'#166534',icon:'✓'},warn:{bg:'#FEF9EE',border:'#FDE68A',text:'#92400E',icon:'⚠'}};
+  const c=colors[type]||colors.info;
+  if(listEl.querySelector('div[data-placeholder]'))listEl.innerHTML='';
+  const item=document.createElement('div');
+  item.style.cssText=`display:flex;gap:10px;align-items:flex-start;padding:12px 20px;border-bottom:1px solid var(--border);background:${c.bg};border-left:3px solid ${c.border};animation:fadeUp .3s ease both;`;
+  item.innerHTML=`<span style="font-size:13px;flex-shrink:0;">${c.icon}</span><div style="flex:1;"><div style="font-size:12px;color:${c.text};line-height:1.5;">${msg}</div><div style="font-size:10px;color:var(--muted);margin-top:3px;">${time}</div></div>`;
+  listEl.insertBefore(item,listEl.firstChild);
+  _liveFeedItems.unshift({msg,type,time});
+  if(_liveFeedItems.length>12){listEl.removeChild(listEl.lastChild);_liveFeedItems.pop();}
+  const tsEl=document.getElementById('liveFeedTs');
+  if(tsEl)tsEl.textContent='Última actualización: '+time;
+}
+
+// Hook addLiveFeedItem into runAll for PS and GBP changes
+let _prevPS=null;
+function checkPSChanges(psResult){
+  if(!_prevPS){_prevPS=psResult;return;}
+  const mDiff=psResult.mobile.perf-_prevPS.mobile.perf;
+  const dDiff=psResult.desktop.perf-_prevPS.desktop.perf;
+  if(Math.abs(mDiff)>=2)addLiveFeedItem(`PageSpeed móvil cambió de <strong>${_prevPS.mobile.perf}</strong> → <strong>${psResult.mobile.perf}</strong> (${mDiff>0?'+':''}${mDiff} puntos)`,mDiff>0?'ok':'warn');
+  if(Math.abs(dDiff)>=2)addLiveFeedItem(`PageSpeed escritorio cambió de <strong>${_prevPS.desktop.perf}</strong> → <strong>${psResult.desktop.perf}</strong> (${dDiff>0?'+':''}${dDiff} puntos)`,dDiff>0?'ok':'warn');
+  _prevPS=psResult;
+}
+
+
+const obs=new IntersectionObserver((entries)=>entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*60);obs.unobserve(e.target);}}),{threshold:0.07});
+document.querySelectorAll('.anim-section').forEach(el=>obs.observe(el));
+
+// Add section IDs for navigation
+function addSectionIds(){
+  const sections=document.querySelectorAll('.section');
+  const ids=['sectionAnalitica','sectionTecnico','sectionOnPage','sectionOffPage','sectionGBP','sectionLooker','sectionWordPress'];
+  sections.forEach((s,i)=>{if(ids[i]&&!s.id)s.id=ids[i];});
+}
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+window.addEventListener('DOMContentLoaded',()=>{
+  addSectionIds();
+  document.getElementById('refreshBtn').disabled=false;
+  syncModalInputs();
+  initCharts();
+  // Initial panel state (no API calls yet — show status from saved keys)
+  updatePanelUI({psOk:false,gbpOk:false,lookerOk:false});
+  // Load WordPress blog feed (no API key needed — public REST API)
+  fetchBlogFeed(true);
+  setInterval(()=>fetchBlogFeed(false),5*60*1000); // Poll every 5 min for new posts
+  // Auto-run if any key is configured
+  const hasAnyKey=cfg.keyPS||cfg.keyGBP||cfg.looker;
+  if(hasAnyKey){
+    runAll();
+  } else {
+    ts();loadLooker();
+    setStatus('demo','📊 Demo — abre el panel ▶ para conectar');
+    toast('ℹ️ Abre el panel de APIs (▶ derecha) para conectar tus claves');
+    document.getElementById('footerLive').textContent='📊 Datos de referencia — conecta tus APIs';
+  }
+  setInterval(runAll,1000*60*60*24);
+});
+</script>
+</body>
+</html>

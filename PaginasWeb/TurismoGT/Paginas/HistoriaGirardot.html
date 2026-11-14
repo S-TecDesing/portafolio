@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia de Girardot</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("tgt-theme");
+          var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="../Css/Theme.css">
+    <link rel="stylesheet" href="../Css/HistoriaGirardot.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="../Css/PieDePagina.css">
+</head>
+<body>
+    <div class="institutional-bar" aria-hidden="true"></div>
+    <button class="theme-toggle" type="button" aria-label="Cambiar tema">🌙</button>
+
+    <header>
+        <div class="logo">
+          <img src="../Imagenes/Logo.png" alt="Logo Turismo Girardot" />
+        </div>
+        <nav>
+          <ul>
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="../Paginas/HistoriaGirardot.html" class="active">Historia</a></li>
+            <li><a href="../Paginas/VisitaGirardot.html">Turismo</a></li>
+            <li><a href="../Paginas/Localizate.html">Comenta</a></li>
+            <li><a href="../Paginas/Localizate.html">Localízate</a></li>
+          </ul>
+        </nav>
+      </header>
+
+    <main>
+        <section class="hero">
+            <p class="hero-kicker">Un recorrido por el tiempo</p>
+            <h1>Historia <span>de Girardot</span></h1>
+        </section>
+
+        <section class="content reveal">
+            <div class="section-title">
+                <h2>Ciudad de las <span>Acacias</span></h2>
+                <p class="section-lead">
+                  Así llaman a Girardot desde que sus calles se llenaron de acacias
+                  florecidas, un apodo tan cálido como su clima.
+                </p>
+            </div>
+            <div class="text-and-images">
+                <p>
+                    Fundada en 1852, habitada antiguamente por los indígenas Panche pertenecientes a la familia Caribe.
+                    Girardot tuvo un gran desarrollo gracias a su ubicación sobre el río Magdalena, logrando ser el puerto fluvial más importante del interior del país.
+                    Posteriormente se construyó allí el primer ferrocarril que comunicaba a Girardot con Bogotá, inaugurado en 1883, factor que influyó en su potencialización.
+                </p>
+                <div class="images-grid">
+                    <img src="../Imagenes/Finalizacion del puente.jpg" alt="Finalización del puente férreo" class="img-a" loading="lazy">
+                    <img src="../Imagenes/Festival Turistico en el rio.jpg" alt="Festival turístico en el río Magdalena" class="img-b" loading="lazy">
+                    <img src="../Imagenes/Punete Ferreo con chuchu.jpg" alt="Puente férreo con locomotora" class="img-c" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- LÍNEA DE TIEMPO: el contenido histórico es una secuencia real -->
+        <section class="timeline-section reveal">
+          <h2>Momentos que marcaron a <span>Girardot</span></h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card">
+                <span class="timeline-year">1852</span>
+                <p>Fundación de Girardot sobre las riberas del río Magdalena, en territorio antes habitado por los indígenas Panche.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card">
+                <span class="timeline-year">1881</span>
+                <p>Comienza la construcción del Ferrocarril de Girardot, una de las obras de ingeniería más importantes del país en su época.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card">
+                <span class="timeline-year">1883</span>
+                <p>Se inaugura el ferrocarril que conecta a Girardot con Bogotá, impulsando el comercio y el crecimiento de la ciudad.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card">
+                <span class="timeline-year">Siglo XX</span>
+                <p>Girardot se consolida como el puerto fluvial más importante del interior de Colombia y como destino turístico predilecto.</p>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot"></div>
+              <div class="timeline-card">
+                <span class="timeline-year">Hoy</span>
+                <p>La "Ciudad de las Acacias" recibe a miles de visitantes que buscan sol, río y su cálida gente todo el año.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="gallery reveal">
+            <h2>Conoce más de <span>Girardot</span></h2>
+            <div class="gallery-grid">
+                <img src="../Imagenes/Portada Antigua.jpg" alt="Portada antigua de Girardot" class="img1" loading="lazy">
+                <img src="../Imagenes/Anntiguo Magdalena.jpg" alt="Antiguo río Magdalena" class="img2" loading="lazy">
+                <div class="qr-code">
+                    <img src="../Imagenes/Qr.png" alt="Código QR con más información" loading="lazy">
+                    <p>¡Conoce más!</p>
+                </div>
+                <img src="../Imagenes/inauguracion de ferreo.jpg" alt="Inauguración del ferrocarril" class="img3" loading="lazy">
+                <img src="../Imagenes/Construccion del Puente Ferreo.jpg" alt="Construcción del puente férreo" class="img4" loading="lazy">
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <img src="../Imagenes/Logo.png" alt="Logo GT" loading="lazy" />
+        </div>
+        <div class="footer-column">
+          <h3>Información</h3>
+          <ul>
+            <li><a href="../index.html">Inicio</a></li>
+            <li><a href="../Paginas/HistoriaGirardot.html">Historia</a></li>
+            <li><a href="../Paginas/VisitaGirardot.html">Visita Girardot</a></li>
+            <li><a href="../index.html#recomendacion">Recomendación</a></li>
+            <li><a href="../index.html#contacto">Contactos</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Contáctanos</h3>
+          <ul>
+            <li><span class="icon">📍</span> Girardot, Cundinamarca</li>
+            <li><span class="icon">📞</span> Número de contacto</li>
+            <li><span class="icon">✉️</span> correopagina@mail.com</li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Redes Sociales</h3>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2025 Derechos de Autor Reservados
+      </div>
+    </footer>
+
+    <script src="../Script/site.js" defer></script>
+</body>
+</html>

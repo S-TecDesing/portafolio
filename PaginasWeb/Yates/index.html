@@ -1,0 +1,792 @@
+<!-- ═══════════════════════════════════════════════════════════════
+     WONDER YACHTING · Blog: Wellness & Mindfulness on the Water · 2026
+     Datos reales de wonderyachting.com
+     !important en todo para blindar contra WordPress
+═══════════════════════════════════════════════════════════════ -->
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+.wyb-wrap,.wyb-wrap *{box-sizing:border-box!important;}
+.wyb-wrap *{margin:0!important;padding:0!important;}
+.wyb-wrap{
+  font-family:'Montserrat',Arial,sans-serif!important;
+  color:#1a1a1a!important;width:100%!important;max-width:100%!important;
+  background:#faf8f4!important;overflow:visible!important;
+  line-height:1.7!important;scrollbar-width:none!important;-ms-overflow-style:none!important;
+}
+.wyb-wrap::-webkit-scrollbar{display:none!important;width:0!important;height:0!important;}
+.wyb-wrap>*{overflow-x:clip!important;}
+
+.wyb-inner{width:100%!important;max-width:1200px!important;margin:0 auto!important;padding:0 40px!important;}
+@media(max-width:768px){.wyb-inner{padding:0 18px!important;}}
+
+/* ══ HERO ══ */
+.wyb-hero{width:100%!important;display:grid!important;grid-template-columns:1fr 1fr!important;min-height:640px!important;position:relative!important;}
+@media(max-width:768px){.wyb-hero{grid-template-columns:1fr!important;min-height:auto!important;}}
+.wyb-hero__left{
+  background:#0e1225!important;padding:80px 56px 70px!important;
+  display:flex!important;flex-direction:column!important;justify-content:center!important;
+  position:relative!important;overflow:hidden!important;
+}
+@media(max-width:1024px){.wyb-hero__left{padding:60px 36px!important;}}
+@media(max-width:768px){.wyb-hero__left{padding:52px 24px 48px!important;}}
+.wyb-hero__left::before{
+  content:'25°46\2019N · 80°11\2019W'!important;position:absolute!important;
+  bottom:22px!important;left:56px!important;
+  font-family:'Montserrat',sans-serif!important;font-size:10px!important;
+  letter-spacing:4px!important;color:rgba(201,168,76,0.25)!important;font-weight:600!important;
+}
+@media(max-width:768px){.wyb-hero__left::before{left:24px!important;}}
+.wyb-hero__left::after{
+  content:''!important;position:absolute!important;top:0!important;right:0!important;
+  width:1px!important;height:100%!important;
+  background:linear-gradient(to bottom,transparent,rgba(201,168,76,0.4),transparent)!important;
+}
+.wyb-hero__eyebrow{
+  font-family:'Montserrat',sans-serif!important;font-size:10px!important;
+  letter-spacing:5px!important;text-transform:uppercase!important;color:#c9a84c!important;
+  margin-bottom:22px!important;display:flex!important;align-items:center!important;gap:12px!important;
+}
+.wyb-hero__eyebrow::before{content:''!important;width:28px!important;height:1px!important;background:#c9a84c!important;flex-shrink:0!important;}
+.wyb-hero__title{
+  font-family:'Cormorant Garamond',Georgia,serif!important;
+  font-size:clamp(46px,5.5vw,76px)!important;font-weight:700!important;color:#ffffff!important;
+  line-height:0.92!important;margin-bottom:28px!important;letter-spacing:-1px!important;
+}
+.wyb-hero__title em{color:#c9a84c!important;font-style:italic!important;display:block!important;}
+.wyb-hero__desc{font-size:16px!important;line-height:1.85!important;color:rgba(255,255,255,0.65)!important;margin-bottom:40px!important;max-width:380px!important;}
+.wyb-hero__btn{
+  display:inline-flex!important;align-items:center!important;gap:12px!important;
+  font-family:'Montserrat',sans-serif!important;font-size:11px!important;font-weight:700!important;
+  letter-spacing:3px!important;text-transform:uppercase!important;
+  color:#0e1225!important;background:#c9a84c!important;
+  padding:16px 32px!important;text-decoration:none!important;align-self:flex-start!important;
+  position:relative!important;overflow:hidden!important;transition:color 0.42s ease!important;z-index:0!important;border:none!important;
+}
+.wyb-hero__btn::before{
+  content:''!important;position:absolute!important;top:0!important;left:-102%!important;
+  width:100%!important;height:100%!important;background:#0e1225!important;
+  transition:left 0.42s cubic-bezier(0.4,0,0.2,1)!important;z-index:-1!important;
+}
+.wyb-hero__btn:hover::before{left:0!important;}
+.wyb-hero__btn:hover{color:#c9a84c!important;}
+.wyb-hero__right{position:relative!important;overflow:hidden!important;min-height:420px!important;}
+.wyb-hero__right img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;filter:brightness(0.65) saturate(1.1)!important;transition:transform 8s ease!important;}
+.wyb-hero__right:hover img{transform:scale(1.05)!important;}
+.wyb-hero__badge{
+  position:absolute!important;bottom:28px!important;left:24px!important;
+  background:rgba(10,14,37,0.92)!important;border:1px solid rgba(201,168,76,0.4)!important;
+  padding:14px 20px!important;backdrop-filter:blur(6px)!important;
+}
+.wyb-hero__badge span{font-family:'Montserrat',sans-serif!important;font-size:9px!important;letter-spacing:3px!important;text-transform:uppercase!important;color:#c9a84c!important;display:block!important;font-weight:600!important;margin-bottom:4px!important;}
+.wyb-hero__badge strong{font-family:'Cormorant Garamond',serif!important;font-size:22px!important;color:#ffffff!important;font-weight:400!important;display:block!important;line-height:1.2!important;}
+
+/* ══ MARQUEE ══ */
+.wyb-strip{width:100%!important;background:#c9a84c!important;overflow:hidden!important;height:42px!important;display:flex!important;align-items:center!important;}
+.wyb-strip__track{display:flex!important;white-space:nowrap!important;animation:wybStrip 30s linear infinite!important;}
+.wyb-strip__track span{font-family:'Montserrat',sans-serif!important;font-size:10px!important;font-weight:700!important;letter-spacing:4px!important;text-transform:uppercase!important;color:#0e1225!important;padding:0 36px!important;flex-shrink:0!important;}
+.wyb-strip__track em{color:rgba(14,18,37,0.35)!important;font-style:normal!important;padding:0 4px!important;flex-shrink:0!important;}
+@keyframes wybStrip{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ══ INTRO navy ══ */
+.wyb-intro-section{width:100%!important;background:#1a1f3a!important;padding:80px 0!important;}
+.wyb-intro-section .wyb-inner{display:grid!important;grid-template-columns:1fr 1fr!important;gap:64px!important;align-items:center!important;}
+@media(max-width:768px){.wyb-intro-section .wyb-inner{grid-template-columns:1fr!important;gap:32px!important;}}
+.wyb-intro__label{font-family:'Montserrat',sans-serif!important;font-size:10px!important;letter-spacing:5px!important;text-transform:uppercase!important;color:#c9a84c!important;margin-bottom:18px!important;display:flex!important;align-items:center!important;gap:14px!important;}
+.wyb-intro__label::after{content:''!important;flex:1!important;height:1px!important;background:linear-gradient(to right,rgba(201,168,76,0.5),transparent)!important;}
+.wyb-intro__title{font-family:'Cormorant Garamond',serif!important;font-size:clamp(30px,4vw,48px)!important;font-weight:600!important;line-height:1.12!important;color:#ffffff!important;margin-bottom:0!important;}
+.wyb-intro__title em{color:#c9a84c!important;font-style:italic!important;}
+.wyb-intro__text p{font-size:17px!important;line-height:1.9!important;color:rgba(255,255,255,0.72)!important;margin-bottom:20px!important;}
+.wyb-intro__text p:last-child{margin-bottom:0!important;}
+.wyb-intro__text p:first-child::first-letter{font-family:'Cormorant Garamond',serif!important;font-size:78px!important;font-weight:700!important;color:#c9a84c!important;float:left!important;line-height:0.75!important;margin-right:12px!important;margin-top:10px!important;}
+
+/* ══ SVG VISUAL ══ */
+.wyb-viz-section{width:100%!important;background:#0e1225!important;padding:60px 0 0!important;}
+.wyb-viz-section .wyb-inner{padding-bottom:0!important;}
+.wyb-viz__label{font-family:'Montserrat',sans-serif!important;font-size:10px!important;letter-spacing:5px!important;text-transform:uppercase!important;color:#c9a84c!important;margin-bottom:12px!important;display:block!important;}
+.wyb-viz__title{font-family:'Cormorant Garamond',serif!important;font-size:clamp(26px,3.5vw,42px)!important;font-weight:600!important;color:#ffffff!important;margin-bottom:36px!important;}
+.wyb-viz__svg-wrap{width:100%!important;display:block!important;}
+.wyb-viz__svg-wrap svg{width:100%!important;display:block!important;}
+
+/* ══ STATS ══ */
+.wyb-stats{width:100%!important;background:#1a1f3a!important;display:grid!important;grid-template-columns:repeat(4,1fr)!important;position:relative!important;overflow:visible!important;}
+@media(max-width:768px){.wyb-stats{grid-template-columns:repeat(2,1fr)!important;}}
+@media(max-width:420px){.wyb-stats{grid-template-columns:1fr!important;}}
+.wyb-stats::before{content:''!important;position:absolute!important;inset:0!important;background:radial-gradient(ellipse at 50% 100%,rgba(201,168,76,0.07) 0%,transparent 70%)!important;pointer-events:none!important;}
+.wyb-stat{text-align:center!important;padding:52px 20px!important;border-right:1px solid rgba(255,255,255,0.06)!important;position:relative!important;z-index:1!important;}
+.wyb-stat:last-child{border-right:none!important;}
+@media(max-width:768px){.wyb-stat:nth-child(2){border-right:none!important;}.wyb-stat{border-bottom:1px solid rgba(255,255,255,0.06)!important;}}
+.wyb-stat__num{font-family:'Cormorant Garamond',serif!important;font-size:clamp(52px,7vw,80px)!important;font-weight:700!important;color:#c9a84c!important;line-height:1!important;display:block!important;margin-bottom:10px!important;}
+.wyb-stat__lbl{font-family:'Montserrat',sans-serif!important;font-size:11px!important;letter-spacing:2px!important;text-transform:uppercase!important;color:rgba(255,255,255,0.4)!important;line-height:1.55!important;}
+
+/* ══ CAROUSEL ══ */
+.wyb-carousel-section{width:100%!important;background:#faf8f4!important;padding:80px 0!important;overflow:hidden!important;}
+.wyb-carousel-header{padding:0 40px!important;margin-bottom:44px!important;}
+@media(max-width:768px){.wyb-carousel-header{padding:0 18px!important;}}
+.wyb-carousel__label{font-family:'Montserrat',sans-serif!important;font-size:10px!important;letter-spacing:5px!important;text-transform:uppercase!important;color:#c9a84c!important;margin-bottom:12px!important;display:block!important;}
+.wyb-carousel__title{font-family:'Cormorant Garamond',serif!important;font-size:clamp(28px,4vw,46px)!important;font-weight:600!important;color:#1a1f3a!important;line-height:1.15!important;}
+.wyb-carousel-wrap{overflow:hidden!important;width:100%!important;}
+.wyb-carousel-track{display:flex!important;gap:24px!important;animation:wybCarousel 38s linear infinite!important;width:max-content!important;padding:4px 40px 16px!important;}
+.wyb-carousel-track:hover{animation-play-state:paused!important;}
+@keyframes wybCarousel{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.wyb-card{width:300px!important;flex-shrink:0!important;background:#ffffff!important;border:1px solid #e8e4da!important;overflow:hidden!important;transition:transform 0.35s,box-shadow 0.35s!important;cursor:default!important;}
+.wyb-card:hover{transform:translateY(-7px)!important;box-shadow:0 20px 56px rgba(26,31,58,0.14)!important;}
+.wyb-card__img{height:190px!important;overflow:hidden!important;position:relative!important;}
+.wyb-card__img img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important;transition:transform 0.6s ease!important;}
+.wyb-card:hover .wyb-card__img img{transform:scale(1.08)!important;}
+.wyb-card__tag{position:absolute!important;top:14px!important;left:14px!important;background:#c9a84c!important;color:#0e1225!important;font-family:'Montserrat',sans-serif!important;font-size:9px!important;font-weight:700!important;letter-spacing:3px!important;text-transform:uppercase!important;padding:5px 12px!important;}
+.wyb-card__body{padding:24px 22px 20px!important;}
+.wyb-card__dist{font-family:'Montserrat',sans-serif!important;font-size:10px!important;letter-spacing:3px!important;color:#c9a84c!important;font-weight:600!important;text-transform:uppercase!important;margin-bottom:10px!important;display:block!important;}
+.wyb-card__name{font-family:'Cormorant Garamond',serif!important;font-size:24px!important;font-weight:600!important;color:#1a1f3a!important;margin-bottom:12px!important;display:block!important;}
+.wyb-card__text{font-size:14px!important;line-height:1.72!important;color:#666!important;}
+.wyb-card__footer{padding:0 22px 22px!important;display:flex!important;gap:8px!important;flex-wrap:wrap!important;}
+.wyb-card__pill{display:inline-block!important;font-family:'Montserrat',sans-serif!important;font-size:9px!important;font-weight:600!important;letter-spacing:2px!important;text-transform:uppercase!important;padding:5px 12px!important;border:1px solid #e0dbd1!important;color:#999!important;transition:border-color 0.3s,color 0.3s!important;}
+.wyb-card:hover .wyb-card__pill{border-color:#c9a84c!important;color:#c9a84c!important;}
+
+/* ══ PULLQUOTE ══ */
+.wyb-quote-section{width:100%!important;background:#1a1f3a!important;padding:72px 0!important;}
+.wyb-quote-section .wyb-inner{display:flex!important;align-items:flex-start!important;gap:32px!important;}
+.wyb-quote__bar{width:3px!important;background:#c9a84c!important;flex-shrink:0!important;align-self:stretch!important;min-height:80px!important;}
+.wyb-quote__body{flex:1!important;}
+.wyb-quote__text{font-family:'Cormorant Garamond',serif!important;font-size:clamp(22px,3.2vw,32px)!important;font-style:italic!important;line-height:1.55!important;color:#ffffff!important;margin-bottom:22px!important;}
+.wyb-quote__attr{font-family:'Montserrat',sans-serif!important;font-size:10px!important;letter-spacing:3px!important;text-transform:uppercase!important;color:#c9a84c!important;font-weight:600!important;}
+
+/* ══ WHY ══ */
+.wyb-why-section{width:100%!important;background:#faf8f4!important;padding:80px 0!important;}
+.wyb-why-section .wyb-inner{display:grid!important;grid-template-columns:360px 1fr!important;gap:72px!important;align-items:start!important;}
+@media(max-width:900px){.wyb-why-section .wyb-inner{grid-template-columns:1fr!important;gap:40px!important;}}
+.wyb-why__sticky{position:sticky!important;top:40px!important;}
+.wyb-why__big{font-family:'Cormorant Garamond',serif!important;font-size:160px!important;font-weight:700!important;color:rgba(26,31,58,0.07)!important;line-height:0.85!important;display:block!important;margin-bottom:-16px!important;}
+.wyb-why__heading{font-family:'Cormorant Garamond',serif!important;font-size:clamp(28px,3.5vw,42px)!important;font-weight:600!important;color:#1a1f3a!important;line-height:1.15!important;margin-bottom:18px!important;}
+.wyb-why__sub{font-size:15px!important;color:#888!important;line-height:1.75!important;}
+.wyb-why__item{padding:32px 0!important;border-bottom:1px solid #e8e4da!important;display:grid!important;grid-template-columns:48px 1fr!important;gap:22px!important;align-items:start!important;transition:padding-left 0.3s!important;cursor:default!important;}
+.wyb-why__item:first-child{border-top:1px solid #e8e4da!important;}
+.wyb-why__item:hover{padding-left:10px!important;}
+.wyb-why__num{font-family:'Cormorant Garamond',serif!important;font-size:36px!important;font-weight:700!important;color:#c9a84c!important;line-height:1!important;padding-top:2px!important;}
+.wyb-why__title{font-family:'Cormorant Garamond',serif!important;font-size:22px!important;font-weight:600!important;color:#1a1f3a!important;display:block!important;margin-bottom:8px!important;transition:color 0.3s!important;}
+.wyb-why__item:hover .wyb-why__title{color:#c9a84c!important;}
+.wyb-why__text{font-size:15px!important;line-height:1.8!important;color:#555!important;}
+
+/* ══ FLEET CARDS ══ */
+.wyb-fleet-section{width:100%!important;background:#0e1225!important;padding:80px 0!important;}
+.wyb-fleet__label{font-family:'Montserrat',sans-serif!important;font-size:10px!important;letter-spacing:5px!important;text-transform:uppercase!important;color:#c9a84c!important;margin-bottom:12px!important;display:block!important;}
+.wyb-fleet__title{font-family:'Cormorant Garamond',serif!important;font-size:clamp(28px,3.5vw,44px)!important;font-weight:600!important;color:#ffffff!important;margin-bottom:14px!important;line-height:1.15!important;}
+.wyb-fleet__sub{font-size:16px!important;color:rgba(255,255,255,0.5)!important;margin-bottom:52px!important;max-width:640px!important;}
+.wyb-fleet-grid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:3px!important;}
+@media(max-width:900px){.wyb-fleet-grid{grid-template-columns:repeat(2,1fr)!important;}}
+@media(max-width:540px){.wyb-fleet-grid{grid-template-columns:1fr!important;}}
+.wyb-fcard{
+  background:#1a1f3a!important;padding:32px 28px!important;
+  position:relative!important;overflow:hidden!important;
+  border:1px solid rgba(255,255,255,0.06)!important;
+  transition:background 0.3s,border-color 0.3s,transform 0.3s!important;cursor:default!important;
+  text-decoration:none!important;display:block!important;
+}
+.wyb-fcard:hover{background:#212850!important;border-color:rgba(201,168,76,0.3)!important;transform:translateY(-4px)!important;}
+.wyb-fcard::before{content:''!important;position:absolute!important;bottom:0!important;left:0!important;height:2px!important;width:0!important;background:#c9a84c!important;transition:width 0.4s ease!important;}
+.wyb-fcard:hover::before{width:100%!important;}
+.wyb-fcard__category{font-family:'Montserrat',sans-serif!important;font-size:9px!important;letter-spacing:3px!important;text-transform:uppercase!important;color:#c9a84c!important;display:block!important;margin-bottom:12px!important;}
+.wyb-fcard__name{font-family:'Cormorant Garamond',serif!important;font-size:22px!important;font-weight:600!important;color:#ffffff!important;display:block!important;margin-bottom:10px!important;transition:color 0.3s!important;}
+.wyb-fcard:hover .wyb-fcard__name{color:#c9a84c!important;}
+.wyb-fcard__price{font-family:'Montserrat',sans-serif!important;font-size:13px!important;color:rgba(255,255,255,0.45)!important;display:block!important;margin-bottom:16px!important;}
+.wyb-fcard__price strong{color:#c9a84c!important;font-size:18px!important;}
+.wyb-fcard__pill{display:inline-block!important;font-family:'Montserrat',sans-serif!important;font-size:9px!important;letter-spacing:2px!important;text-transform:uppercase!important;padding:5px 12px!important;border:1px solid rgba(201,168,76,0.25)!important;color:rgba(255,255,255,0.4)!important;transition:border-color 0.3s,color 0.3s!important;}
+.wyb-fcard:hover .wyb-fcard__pill{border-color:#c9a84c!important;color:#c9a84c!important;}
+
+/* ══ TABS itinerario ══ */
+.wyb-itinerary-section{width:100%!important;background:#1a1f3a!important;padding:80px 0!important;}
+.wyb-itinerary__label{font-family:'Montserrat',sans-serif!important;font-size:10px!important;letter-spacing:5px!important;text-transform:uppercase!important;color:#c9a84c!important;margin-bottom:12px!important;display:block!important;}
+.wyb-itinerary__title{font-family:'Cormorant Garamond',serif!important;font-size:clamp(28px,3.5vw,44px)!important;font-weight:600!important;color:#ffffff!important;margin-bottom:40px!important;line-height:1.15!important;}
+.wyb-tabs{display:flex!important;gap:0!important;border-bottom:2px solid rgba(255,255,255,0.1)!important;margin-bottom:40px!important;overflow-x:auto!important;scrollbar-width:none!important;-ms-overflow-style:none!important;}
+.wyb-tabs::-webkit-scrollbar{display:none!important;width:0!important;height:0!important;}
+.wyb-tab{font-family:'Montserrat',sans-serif!important;font-size:11px!important;font-weight:700!important;letter-spacing:2.5px!important;text-transform:uppercase!important;color:rgba(255,255,255,0.35)!important;padding:16px 28px!important;cursor:pointer!important;border:none!important;border-bottom:2px solid transparent!important;margin-bottom:-2px!important;background:transparent!important;transition:color 0.3s,border-color 0.3s!important;white-space:nowrap!important;}
+.wyb-tab.active{color:#ffffff!important;border-bottom-color:#c9a84c!important;}
+.wyb-tab:hover{color:rgba(255,255,255,0.7)!important;}
+.wyb-panel{display:none!important;}
+.wyb-panel.active{display:block!important;}
+.wyb-tl-item{display:grid!important;grid-template-columns:88px 1fr!important;gap:0!important;cursor:default!important;}
+.wyb-tl-item:hover .wyb-tl-title{color:#c9a84c!important;}
+.wyb-tl-time{padding:24px 18px 24px 0!important;border-right:2px solid rgba(255,255,255,0.1)!important;text-align:right!important;position:relative!important;transition:border-color 0.3s!important;}
+.wyb-tl-item:hover .wyb-tl-time{border-right-color:rgba(201,168,76,0.4)!important;}
+.wyb-tl-time::after{content:''!important;position:absolute!important;top:50%!important;right:-7px!important;transform:translateY(-50%)!important;width:12px!important;height:12px!important;border-radius:50%!important;background:#1a1f3a!important;border:2px solid #c9a84c!important;}
+.wyb-tl-hour{font-family:'Montserrat',sans-serif!important;font-size:11px!important;font-weight:700!important;color:#c9a84c!important;display:block!important;letter-spacing:1px!important;}
+.wyb-tl-loc{font-family:'Montserrat',sans-serif!important;font-size:10px!important;color:rgba(255,255,255,0.3)!important;letter-spacing:0.5px!important;}
+.wyb-tl-body{padding:24px 0 24px 30px!important;border-bottom:1px solid rgba(255,255,255,0.07)!important;}
+.wyb-tl-item:last-child .wyb-tl-body{border-bottom:none!important;}
+.wyb-tl-title{font-family:'Cormorant Garamond',serif!important;font-size:20px!important;font-weight:600!important;color:#ffffff!important;display:block!important;margin-bottom:7px!important;transition:color 0.3s!important;}
+.wyb-tl-text{font-size:14px!important;line-height:1.75!important;color:rgba(255,255,255,0.55)!important;}
+
+/* ══ PRO TIP ══ */
+.wyb-tip-section{width:100%!important;background:#0e1225!important;padding:0!important;}
+.wyb-tip-section .wyb-inner{padding-top:56px!important;padding-bottom:56px!important;display:flex!important;gap:28px!important;align-items:flex-start!important;}
+@media(max-width:600px){.wyb-tip-section .wyb-inner{flex-direction:column!important;gap:16px!important;}}
+.wyb-tip__icon{font-size:30px!important;flex-shrink:0!important;margin-top:2px!important;}
+.wyb-tip__label{font-family:'Montserrat',sans-serif!important;font-size:10px!important;letter-spacing:4px!important;text-transform:uppercase!important;color:#c9a84c!important;font-weight:700!important;margin-bottom:10px!important;display:block!important;}
+.wyb-tip__text{font-size:16px!important;line-height:1.8!important;color:rgba(255,255,255,0.78)!important;}
+
+/* ══ INCLUDES ══ */
+.wyb-includes-section{width:100%!important;background:#faf8f4!important;padding:80px 0!important;}
+.wyb-includes__label{font-family:'Montserrat',sans-serif!important;font-size:10px!important;letter-spacing:5px!important;text-transform:uppercase!important;color:#c9a84c!important;margin-bottom:12px!important;display:block!important;}
+.wyb-includes__title{font-family:'Cormorant Garamond',serif!important;font-size:clamp(28px,3.5vw,44px)!important;font-weight:600!important;color:#1a1f3a!important;margin-bottom:48px!important;line-height:1.15!important;}
+.wyb-inc-grid{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:3px!important;}
+@media(max-width:768px){.wyb-inc-grid{grid-template-columns:repeat(2,1fr)!important;}}
+@media(max-width:480px){.wyb-inc-grid{grid-template-columns:1fr!important;}}
+.wyb-inc{background:#ffffff!important;padding:32px 28px!important;border:1px solid #ede9e0!important;position:relative!important;overflow:hidden!important;transition:background 0.3s,border-color 0.3s!important;cursor:default!important;}
+.wyb-inc:nth-child(2),.wyb-inc:nth-child(5){background:#1a1f3a!important;border-color:#1a1f3a!important;}
+.wyb-inc:nth-child(2) .wyb-inc__title,.wyb-inc:nth-child(5) .wyb-inc__title{color:#ffffff!important;}
+.wyb-inc:nth-child(2) .wyb-inc__text,.wyb-inc:nth-child(5) .wyb-inc__text{color:rgba(255,255,255,0.55)!important;}
+.wyb-inc::before{content:''!important;position:absolute!important;bottom:0!important;left:0!important;height:2px!important;width:0!important;background:#c9a84c!important;transition:width 0.4s ease!important;}
+.wyb-inc:hover::before{width:100%!important;}
+.wyb-inc:hover{border-color:rgba(201,168,76,0.3)!important;}
+.wyb-inc:nth-child(2):hover,.wyb-inc:nth-child(5):hover{background:#212850!important;}
+.wyb-inc__icon{font-size:26px!important;margin-bottom:16px!important;display:block!important;}
+.wyb-inc__title{font-family:'Cormorant Garamond',serif!important;font-size:20px!important;font-weight:600!important;color:#1a1f3a!important;margin-bottom:8px!important;display:block!important;}
+.wyb-inc__text{font-size:14px!important;line-height:1.7!important;color:#777!important;}
+
+/* ══ CTA ══ */
+.wyb-cta-section{width:100%!important;background:#0e1225!important;padding:96px 0!important;text-align:center!important;position:relative!important;overflow:clip!important;}
+.wyb-cta-section::before{content:'WELLNESS'!important;position:absolute!important;bottom:-30px!important;left:50%!important;transform:translateX(-50%)!important;font-family:'Cormorant Garamond',serif!important;font-size:clamp(80px,16vw,160px)!important;font-weight:700!important;letter-spacing:-4px!important;color:rgba(201,168,76,0.04)!important;white-space:nowrap!important;pointer-events:none!important;line-height:1!important;}
+.wyb-cta__eyebrow{font-family:'Montserrat',sans-serif!important;font-size:10px!important;letter-spacing:5px!important;text-transform:uppercase!important;color:#c9a84c!important;margin-bottom:22px!important;display:block!important;}
+.wyb-cta__title{font-family:'Cormorant Garamond',serif!important;font-size:clamp(36px,5.5vw,64px)!important;font-weight:700!important;color:#ffffff!important;line-height:1.05!important;margin-bottom:22px!important;position:relative!important;}
+.wyb-cta__title em{color:#c9a84c!important;font-style:italic!important;}
+.wyb-cta__sub{display:block!important;font-size:17px!important;line-height:1.8!important;color:rgba(255,255,255,0.5)!important;max-width:580px!important;margin:0 auto 14px!important;position:relative!important;}
+.wyb-cta__hi{display:block!important;font-family:'Cormorant Garamond',serif!important;font-size:21px!important;font-style:italic!important;color:#c9a84c!important;margin-bottom:48px!important;position:relative!important;}
+.wyb-btns{display:flex!important;gap:16px!important;justify-content:center!important;flex-wrap:wrap!important;position:relative!important;}
+
+/* ══ BOTONES fill slide ══ */
+.wyb-btn{display:inline-flex!important;align-items:center!important;gap:10px!important;text-decoration:none!important;font-family:'Montserrat',sans-serif!important;font-size:11px!important;font-weight:700!important;letter-spacing:3px!important;text-transform:uppercase!important;padding:17px 40px!important;position:relative!important;overflow:hidden!important;cursor:pointer!important;transition:color 0.42s ease!important;z-index:0!important;}
+.wyb-btn::before{content:''!important;position:absolute!important;top:0!important;left:-102%!important;width:100%!important;height:100%!important;transition:left 0.42s cubic-bezier(0.4,0,0.2,1)!important;z-index:-1!important;}
+.wyb-btn:hover::before{left:0!important;}
+.wyb-btn--gold{color:#0e1225!important;background:#c9a84c!important;border:1.5px solid #c9a84c!important;}
+.wyb-btn--gold::before{background:#0e1225!important;}
+.wyb-btn--gold:hover{color:#c9a84c!important;border-color:#0e1225!important;}
+.wyb-btn--outline{color:#c9a84c!important;background:transparent!important;border:1.5px solid rgba(201,168,76,0.5)!important;}
+.wyb-btn--outline::before{background:#c9a84c!important;}
+.wyb-btn--outline:hover{color:#0e1225!important;border-color:#c9a84c!important;}
+
+/* ══ SCROLL REVEAL ══ */
+.wyb-fade{opacity:0!important;transform:translateY(30px)!important;transition:opacity 0.75s ease,transform 0.75s ease!important;}
+.wyb-fade.in{opacity:1!important;transform:translateY(0)!important;}
+.wyb-stagger>*{opacity:0!important;transform:translateY(20px)!important;transition:opacity 0.55s ease,transform 0.55s ease!important;}
+.wyb-stagger.in>*:nth-child(1){opacity:1!important;transform:none!important;transition-delay:.0s!important;}
+.wyb-stagger.in>*:nth-child(2){opacity:1!important;transform:none!important;transition-delay:.1s!important;}
+.wyb-stagger.in>*:nth-child(3){opacity:1!important;transform:none!important;transition-delay:.2s!important;}
+.wyb-stagger.in>*:nth-child(4){opacity:1!important;transform:none!important;transition-delay:.3s!important;}
+.wyb-stagger.in>*:nth-child(5){opacity:1!important;transform:none!important;transition-delay:.4s!important;}
+.wyb-stagger.in>*:nth-child(6){opacity:1!important;transform:none!important;transition-delay:.5s!important;}
+</style>
+
+
+<div class="wyb-wrap">
+
+<!-- ════════ HERO ════════ -->
+<div class="wyb-hero">
+  <div class="wyb-hero__left">
+    <span class="wyb-hero__eyebrow">Wonder Yachting · Miami Beach · 2026</span>
+    <h1 class="wyb-hero__title">
+      Wellness<br>on the
+      <em>Open Water</em>
+    </h1>
+    <p class="wyb-hero__desc">
+      Biscayne Bay is Miami's finest wellness environment. A private Wonder Yachting charter transforms one day on the water into the most complete mind-body reset the city offers — with a private chef, yoga instructor, and massage therapist all on board.
+    </p>
+    <a href="https://wonderyachting.com/miami-yacht-rentals-luxury-yacht-events-wonder-yachting/"
+       class="wyb-hero__btn">Explore the Fleet &nbsp;&#8594;</a>
+  </div>
+  <div class="wyb-hero__right">
+    <img
+      src="https://wonderyachting.com/wp-content/uploads/2026/07/313df6d4-02ca-4f75-80ff-73a47efbb401.jpg"
+      alt="Wellness private yacht charter Miami — Wonder Yachting 2026"
+      loading="eager"/>
+    <div class="wyb-hero__badge">
+      <span>Your private retreat</span>
+      <strong>300 Alton Rd<br>Miami Beach, FL</strong>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ MARQUEE ════════ -->
+<div class="wyb-strip">
+  <div class="wyb-strip__track" aria-hidden="true">
+    <span>Private Wellness Charter</span><em>◆</em>
+    <span>Sunrise Yoga on Deck</span><em>◆</em>
+    <span>Plant-Based Menus</span><em>◆</em>
+    <span>Wonder Yachting Miami</span><em>◆</em>
+    <span>Biscayne Bay</span><em>◆</em>
+    <span>On-Board Massage</span><em>◆</em>
+    <span>Detox. Reset. Reconnect.</span><em>◆</em>
+    <span>Private Wellness Charter</span><em>◆</em>
+    <span>Sunrise Yoga on Deck</span><em>◆</em>
+    <span>Plant-Based Menus</span><em>◆</em>
+    <span>Wonder Yachting Miami</span><em>◆</em>
+    <span>Biscayne Bay</span><em>◆</em>
+    <span>On-Board Massage</span><em>◆</em>
+    <span>Detox. Reset. Reconnect.</span><em>◆</em>
+  </div>
+</div>
+
+
+<!-- ════════ INTRO navy ════════ -->
+<div class="wyb-intro-section wyb-fade">
+  <div class="wyb-inner">
+    <div>
+      <span class="wyb-intro__label">The Concept</span>
+      <h2 class="wyb-intro__title">Wellness Isn't a Spa Day.<br><em>It's a Day at Sea.</em></h2>
+    </div>
+    <div class="wyb-intro__text">
+      <p>
+        Miami's luxury wellness scene has exploded. Private yoga sessions, plant-based tasting menus, and breathwork coaches are selling out across Brickell and South Beach. But the one environment no wellness brand has fully conquered? The open water.
+      </p>
+      <p>
+        Wonder Yachting operates from Miami Beach Marina at 300 Alton Rd — the gateway to Biscayne Bay. Our fleet of 39+ luxury yachts, from 40' to 116', becomes your private floating retreat. Away from the noise, the screens, and everything your nervous system has been asking you to escape.
+      </p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ SVG VISUAL DISTINTIVO ════════ -->
+<div class="wyb-viz-section wyb-fade">
+  <div class="wyb-inner">
+    <span class="wyb-viz__label">Your Floating Retreat</span>
+    <h2 class="wyb-viz__title">A Full Day on Biscayne Bay — Designed for You</h2>
+  </div>
+  <div class="wyb-viz__svg-wrap">
+    <svg viewBox="0 0 1200 360" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+      <defs>
+        <linearGradient id="wbg" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#060c1e"/><stop offset="50%" style="stop-color:#0a1530"/><stop offset="100%" style="stop-color:#060c1e"/>
+        </linearGradient>
+        <radialGradient id="wglow" cx="50%" cy="40%" r="50%">
+          <stop offset="0%" style="stop-color:rgba(201,168,76,0.14)"/><stop offset="100%" style="stop-color:rgba(201,168,76,0)"/>
+        </radialGradient>
+        <filter id="wblur"><feGaussianBlur stdDeviation="3"/></filter>
+        <filter id="wglow2"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <pattern id="waves" x="0" y="0" width="90" height="24" patternUnits="userSpaceOnUse">
+          <path d="M0 12 Q22 2 45 12 Q68 22 90 12" stroke="rgba(255,255,255,0.03)" stroke-width="1" fill="none"/>
+        </pattern>
+      </defs>
+      <rect width="1200" height="360" fill="url(#wbg)"/>
+      <rect width="1200" height="360" fill="url(#waves)"/>
+      <rect width="1200" height="360" fill="url(#wglow)"/>
+      <!-- Silueta skyline Miami -->
+      <rect x="14"  y="125" width="16" height="75" fill="rgba(26,31,58,0.75)" rx="1"/>
+      <rect x="36"  y="108" width="20" height="92" fill="rgba(26,31,58,0.75)" rx="1"/>
+      <rect x="62"  y="118" width="14" height="82" fill="rgba(26,31,58,0.7)" rx="1"/>
+      <rect x="82"  y="100" width="24" height="100" fill="rgba(26,31,58,0.8)" rx="1"/>
+      <rect x="112" y="130" width="12" height="70" fill="rgba(26,31,58,0.65)" rx="1"/>
+      <rect x="130" y="115" width="18" height="85" fill="rgba(26,31,58,0.7)" rx="1"/>
+      <text x="82" y="225" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="9" fill="rgba(255,255,255,0.2)" letter-spacing="3">MIAMI BEACH</text>
+      <!-- Línea horizonte -->
+      <line x1="0" y1="200" x2="1200" y2="200" stroke="rgba(201,168,76,0.1)" stroke-width="1"/>
+      <!-- Yate animado centro -->
+      <g>
+        <animateTransform attributeName="transform" type="translate" values="535,158; 535,152; 535,158" dur="3.2s" repeatCount="indefinite"/>
+        <path d="M-65 22 Q-42 34 0 34 Q42 34 65 22 L54 10 L-54 10 Z" fill="#c9a84c" opacity="0.88"/>
+        <rect x="-52" y="0" width="104" height="12" fill="#e8c96a" rx="2"/>
+        <rect x="-24" y="-22" width="48" height="24" fill="rgba(255,255,255,0.1)" rx="2" stroke="rgba(201,168,76,0.35)" stroke-width="1"/>
+        <line x1="0" y1="-22" x2="0" y2="-60" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+        <text x="-10" y="-32" font-size="17" fill="#c9a84c" opacity="0.9">🧘</text>
+        <ellipse cx="0" cy="42" rx="58" ry="9" fill="rgba(201,168,76,0.06)" filter="url(#wblur)"/>
+      </g>
+      <!-- Pulse ring -->
+      <circle cx="600" cy="178" r="70" fill="none" stroke="rgba(201,168,76,0.08)" stroke-width="1">
+        <animate attributeName="r" from="62" to="115" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" from="0.45" to="0" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <!-- Nodo YOGA -->
+      <circle cx="288" cy="148" r="34" fill="rgba(26,31,58,0.88)" stroke="rgba(201,168,76,0.38)" stroke-width="1.5"/>
+      <text x="288" y="143" text-anchor="middle" font-size="17" fill="#c9a84c">🧘</text>
+      <text x="288" y="161" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" fill="rgba(255,255,255,0.6)" letter-spacing="1.5">YOGA</text>
+      <line x1="322" y1="152" x2="482" y2="168" stroke="rgba(201,168,76,0.18)" stroke-width="1" stroke-dasharray="4 4"/>
+      <!-- Nodo MASSAGE -->
+      <circle cx="196" cy="254" r="34" fill="rgba(26,31,58,0.88)" stroke="rgba(201,168,76,0.38)" stroke-width="1.5"/>
+      <text x="196" y="249" text-anchor="middle" font-size="17" fill="#c9a84c">💆</text>
+      <text x="196" y="268" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" fill="rgba(255,255,255,0.6)" letter-spacing="1">MASSAGE</text>
+      <line x1="230" y1="254" x2="482" y2="194" stroke="rgba(201,168,76,0.18)" stroke-width="1" stroke-dasharray="4 4"/>
+      <!-- Nodo CHEF -->
+      <circle cx="912" cy="148" r="34" fill="rgba(26,31,58,0.88)" stroke="rgba(201,168,76,0.38)" stroke-width="1.5"/>
+      <text x="912" y="143" text-anchor="middle" font-size="17" fill="#c9a84c">🥗</text>
+      <text x="912" y="161" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" fill="rgba(255,255,255,0.6)" letter-spacing="1">DETOX CHEF</text>
+      <line x1="878" y1="152" x2="718" y2="168" stroke="rgba(201,168,76,0.18)" stroke-width="1" stroke-dasharray="4 4"/>
+      <!-- Nodo BREATHWORK -->
+      <circle cx="1004" cy="254" r="34" fill="rgba(26,31,58,0.88)" stroke="rgba(201,168,76,0.38)" stroke-width="1.5"/>
+      <text x="1004" y="249" text-anchor="middle" font-size="17" fill="#c9a84c">🌬️</text>
+      <text x="1004" y="268" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" fill="rgba(255,255,255,0.6)" letter-spacing="1">BREATHWORK</text>
+      <line x1="970" y1="254" x2="718" y2="194" stroke="rgba(201,168,76,0.18)" stroke-width="1" stroke-dasharray="4 4"/>
+      <!-- Nodo SWIM -->
+      <circle cx="600" cy="296" r="34" fill="rgba(26,31,58,0.88)" stroke="rgba(201,168,76,0.38)" stroke-width="1.5"/>
+      <text x="600" y="291" text-anchor="middle" font-size="17" fill="#c9a84c">🌊</text>
+      <text x="600" y="310" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="8" fill="rgba(255,255,255,0.6)" letter-spacing="1">SWIM &amp; PLUNGE</text>
+      <line x1="600" y1="262" x2="600" y2="218" stroke="rgba(201,168,76,0.18)" stroke-width="1" stroke-dasharray="4 4"/>
+      <!-- Labels -->
+      <text x="600" y="348" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="10" fill="rgba(255,255,255,0.15)" letter-spacing="4">BISCAYNE BAY · MIAMI BEACH, FL 33139</text>
+      <text x="18" y="348" font-family="Montserrat,sans-serif" font-size="9" fill="rgba(201,168,76,0.18)" letter-spacing="2">25°46'N · 80°11'W</text>
+    </svg>
+  </div>
+</div>
+
+
+<!-- ════════ STATS ════════ -->
+<div class="wyb-stats wyb-stagger">
+  <div class="wyb-stat">
+    <span class="wyb-stat__num">39+</span>
+    <span class="wyb-stat__lbl">Luxury yachts<br>available in Miami</span>
+  </div>
+  <div class="wyb-stat">
+    <span class="wyb-stat__num">100%</span>
+    <span class="wyb-stat__lbl">Fully private<br>no shared guests</span>
+  </div>
+  <div class="wyb-stat">
+    <span class="wyb-stat__num">40'–116'</span>
+    <span class="wyb-stat__lbl">Fleet range<br>for any group size</span>
+  </div>
+  <div class="wyb-stat">
+    <span class="wyb-stat__num">0</span>
+    <span class="wyb-stat__lbl">Notifications.<br>Zero noise.</span>
+  </div>
+</div>
+
+
+<!-- ════════ CAROUSEL — servicios wellness ════════ -->
+<div class="wyb-carousel-section wyb-fade">
+  <div class="wyb-carousel-header">
+    <span class="wyb-carousel__label">The On-Board Services</span>
+    <h2 class="wyb-carousel__title">Every Wellness Experience.<br>Fully Personalized. Fully Private.</h2>
+  </div>
+  <div class="wyb-carousel-wrap">
+    <div class="wyb-carousel-track">
+      <div class="wyb-card">
+        <div class="wyb-card__img">
+          <img src="https://wonderyachting.com/wp-content/uploads/2025/02/pov-point-of-view-of-man-legs-laying-and-relaxing-2023-11-27-05-17-15-utc-scaled-1.jpg" alt="Sunrise yoga on deck Miami yacht" loading="lazy"/>
+          <span class="wyb-card__tag">Most Requested</span>
+        </div>
+        <div class="wyb-card__body">
+          <span class="wyb-card__dist">On Deck · Sunrise or Sunset</span>
+          <span class="wyb-card__name">Private Yoga Session</span>
+          <p class="wyb-card__text">A certified instructor boards with you at Miami Beach Marina. Flow sequence on the sundeck at sunrise while Biscayne Bay comes alive. No studio in Miami has this view.</p>
+        </div>
+        <div class="wyb-card__footer"><span class="wyb-card__pill">60 min</span><span class="wyb-card__pill">90 min</span></div>
+      </div>
+      <div class="wyb-card">
+        <div class="wyb-card__img">
+          <img src="https://wonderyachting.com/wp-content/uploads/2026/06/4-elementor-io-optimized.webp.webp" alt="On-board massage Miami luxury yacht" loading="lazy"/>
+          <span class="wyb-card__tag">Premium Add-On</span>
+        </div>
+        <div class="wyb-card__body">
+          <span class="wyb-card__dist">Aft Lounge · Open Air Deck</span>
+          <span class="wyb-card__name">On-Board Massage</span>
+          <p class="wyb-card__text">A licensed therapist travels on board. Swedish, deep tissue, or hot stone — delivered while the ocean rocks you gently at anchor in the bay.</p>
+        </div>
+        <div class="wyb-card__footer"><span class="wyb-card__pill">60 min</span><span class="wyb-card__pill">Couples</span></div>
+      </div>
+      <div class="wyb-card">
+        <div class="wyb-card__img">
+          <img src="https://wonderyachting.com/wp-content/uploads/2026/06/5-elementor-io-optimized.webp.webp" alt="Plant-based private chef yacht Miami" loading="lazy"/>
+          <span class="wyb-card__tag">Signature Service</span>
+        </div>
+        <div class="wyb-card__body">
+          <span class="wyb-card__dist">Full Day · Custom Menu</span>
+          <span class="wyb-card__name">Private Detox Chef</span>
+          <p class="wyb-card__text">Your personal chef curates the entire day: cold-press juices at sunrise, plant-based tasting plates at anchor, and a clean anti-inflammatory dinner under the stars.</p>
+        </div>
+        <div class="wyb-card__footer"><span class="wyb-card__pill">Vegan</span><span class="wyb-card__pill">Gluten-Free</span></div>
+      </div>
+      <div class="wyb-card">
+        <div class="wyb-card__img">
+          <img src="https://wonderyachting.com/wp-content/uploads/2026/06/3.-occasion-celebration.webp.webp" alt="Breathwork and meditation on yacht Miami" loading="lazy"/>
+          <span class="wyb-card__tag">Mindfulness</span>
+        </div>
+        <div class="wyb-card__body">
+          <span class="wyb-card__dist">Bow Deck · Open Ocean</span>
+          <span class="wyb-card__name">Breathwork & Meditation</span>
+          <p class="wyb-card__text">A certified breathwork coach guides a session anchored in Biscayne Bay. Salt air, total silence, and the rhythm of the water create conditions no studio can replicate.</p>
+        </div>
+        <div class="wyb-card__footer"><span class="wyb-card__pill">45 min</span><span class="wyb-card__pill">Group</span></div>
+      </div>
+      <div class="wyb-card">
+        <div class="wyb-card__img">
+          <img src="https://wonderyachting.com/wp-content/uploads/2026/07/313df6d4-02ca-4f75-80ff-73a47efbb401.jpg" alt="Ocean swim and cold plunge from yacht Miami" loading="lazy"/>
+          <span class="wyb-card__tag">Recovery</span>
+        </div>
+        <div class="wyb-card__body">
+          <span class="wyb-card__dist">Swim Platform · Biscayne Bay</span>
+          <span class="wyb-card__name">Ocean Swim & Cold Plunge</span>
+          <p class="wyb-card__text">The swim platform opens directly into 80°F Biscayne Bay. Paddleboards, snorkeling gear, and full water access. The original cold plunge — the Atlantic Ocean.</p>
+        </div>
+        <div class="wyb-card__footer"><span class="wyb-card__pill">Open Water</span><span class="wyb-card__pill">Recovery</span></div>
+      </div>
+      <!-- Duplicados para loop -->
+      <div class="wyb-card">
+        <div class="wyb-card__img"><img src="https://wonderyachting.com/wp-content/uploads/2025/02/pov-point-of-view-of-man-legs-laying-and-relaxing-2023-11-27-05-17-15-utc-scaled-1.jpg" alt="Yoga yacht Miami" loading="lazy"/><span class="wyb-card__tag">Most Requested</span></div>
+        <div class="wyb-card__body"><span class="wyb-card__dist">On Deck · Sunrise or Sunset</span><span class="wyb-card__name">Private Yoga Session</span><p class="wyb-card__text">A certified instructor boards with you at Miami Beach Marina. Flow sequence on the sundeck at sunrise while Biscayne Bay comes alive.</p></div>
+        <div class="wyb-card__footer"><span class="wyb-card__pill">60 min</span><span class="wyb-card__pill">90 min</span></div>
+      </div>
+      <div class="wyb-card">
+        <div class="wyb-card__img"><img src="https://wonderyachting.com/wp-content/uploads/2026/06/4-elementor-io-optimized.webp.webp" alt="Massage yacht Miami" loading="lazy"/><span class="wyb-card__tag">Premium Add-On</span></div>
+        <div class="wyb-card__body"><span class="wyb-card__dist">Aft Lounge · Open Air Deck</span><span class="wyb-card__name">On-Board Massage</span><p class="wyb-card__text">A licensed therapist travels on board. Swedish, deep tissue, or hot stone — delivered while the ocean rocks you gently at anchor in the bay.</p></div>
+        <div class="wyb-card__footer"><span class="wyb-card__pill">60 min</span><span class="wyb-card__pill">Couples</span></div>
+      </div>
+      <div class="wyb-card">
+        <div class="wyb-card__img"><img src="https://wonderyachting.com/wp-content/uploads/2026/06/5-elementor-io-optimized.webp.webp" alt="Chef yacht Miami" loading="lazy"/><span class="wyb-card__tag">Signature Service</span></div>
+        <div class="wyb-card__body"><span class="wyb-card__dist">Full Day · Custom Menu</span><span class="wyb-card__name">Private Detox Chef</span><p class="wyb-card__text">Your personal chef curates the entire day: cold-press juices at sunrise, plant-based tasting plates at anchor, and a clean anti-inflammatory dinner under the stars.</p></div>
+        <div class="wyb-card__footer"><span class="wyb-card__pill">Vegan</span><span class="wyb-card__pill">Gluten-Free</span></div>
+      </div>
+      <div class="wyb-card">
+        <div class="wyb-card__img"><img src="https://wonderyachting.com/wp-content/uploads/2026/06/3.-occasion-celebration.webp.webp" alt="Breathwork yacht Miami" loading="lazy"/><span class="wyb-card__tag">Mindfulness</span></div>
+        <div class="wyb-card__body"><span class="wyb-card__dist">Bow Deck · Open Ocean</span><span class="wyb-card__name">Breathwork & Meditation</span><p class="wyb-card__text">A certified breathwork coach guides a session anchored in Biscayne Bay. Salt air, total silence, and the rhythm of the water create conditions no studio can replicate.</p></div>
+        <div class="wyb-card__footer"><span class="wyb-card__pill">45 min</span><span class="wyb-card__pill">Group</span></div>
+      </div>
+      <div class="wyb-card">
+        <div class="wyb-card__img"><img src="https://wonderyachting.com/wp-content/uploads/2025/02/pov-point-of-view-of-man-legs-laying-and-relaxing-2023-11-27-05-17-15-utc-scaled-1.jpg" alt="Swim yacht Miami" loading="lazy"/><span class="wyb-card__tag">Recovery</span></div>
+        <div class="wyb-card__body"><span class="wyb-card__dist">Swim Platform · Biscayne Bay</span><span class="wyb-card__name">Ocean Swim & Cold Plunge</span><p class="wyb-card__text">The swim platform opens directly into 80°F Biscayne Bay. Paddleboards, snorkeling gear, and full water access. The original cold plunge — the Atlantic Ocean.</p></div>
+        <div class="wyb-card__footer"><span class="wyb-card__pill">Open Water</span><span class="wyb-card__pill">Recovery</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ PULLQUOTE ════════ -->
+<div class="wyb-quote-section wyb-fade">
+  <div class="wyb-inner">
+    <div class="wyb-quote__bar"></div>
+    <div class="wyb-quote__body">
+      <p class="wyb-quote__text">
+        "The most transformative wellness experience I've ever had wasn't at a resort in Bali. It was a Tuesday morning on Biscayne Bay — yoga at sunrise on a Wonder Yachting deck, a cold ocean plunge, and three hours of complete silence. I came back a different person."
+      </p>
+      <span class="wyb-quote__attr">— Wonder Yachting Client · Miami Beach, 2026</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ WHY ════════ -->
+<div class="wyb-why-section wyb-fade">
+  <div class="wyb-inner">
+    <div class="wyb-why__sticky">
+      <span class="wyb-why__big">Why</span>
+      <h2 class="wyb-why__heading">Why a Yacht is Miami's Best Wellness Decision</h2>
+      <p class="wyb-why__sub">South Beach spas and Brickell studios are excellent. But none of them give you what the open water does. Here's why our clients keep choosing Wonder Yachting for their private wellness retreats.</p>
+    </div>
+    <div>
+      <div class="wyb-why__item">
+        <span class="wyb-why__num">01</span>
+        <div>
+          <span class="wyb-why__title">Complete Sensory Reset</span>
+          <p class="wyb-why__text">The moment you leave Miami Beach Marina, the city's cortisol fades behind the wake. No notifications. No traffic. No other guests. Research consistently shows water environments significantly lower stress hormones — the science confirms what you'll feel immediately.</p>
+        </div>
+      </div>
+      <div class="wyb-why__item">
+        <span class="wyb-why__num">02</span>
+        <div>
+          <span class="wyb-why__title">The Best Yoga Studio in Miami Has No Walls</span>
+          <p class="wyb-why__text">A sunrise flow on the sundeck with 360° views of Biscayne Bay is not a marketing claim — it's a genuinely transformative experience. Fresh salt air, natural South Florida light, and the sound of the water. No Brickell studio can compete with this environment.</p>
+        </div>
+      </div>
+      <div class="wyb-why__item">
+        <span class="wyb-why__num">03</span>
+        <div>
+          <span class="wyb-why__title">Nutrition That Matches Your Intention</span>
+          <p class="wyb-why__text">Your private chef designs every meal for your wellness goals — detox cleanses, anti-inflammatory menus, plant-based tasting plates, or high-performance fueling. Everything fresh, organic, and prepared on board by a chef dedicated entirely to your group.</p>
+        </div>
+      </div>
+      <div class="wyb-why__item">
+        <span class="wyb-why__num">04</span>
+        <div>
+          <span class="wyb-why__title">It's 100% Yours</span>
+          <p class="wyb-why__text">Unlike any wellness resort or retreat, Wonder Yachting charters are completely private. No strangers in your class. No shared spaces. Just you and the people you choose, with a professional crew dedicated entirely to your wellbeing for the day.</p>
+        </div>
+      </div>
+      <div class="wyb-why__item">
+        <span class="wyb-why__num">05</span>
+        <div>
+          <span class="wyb-why__title">Perfect Conditions, Year-Round</span>
+          <p class="wyb-why__text">Miami's subtropical climate means warm, calm water on Biscayne Bay nearly every day of the year. The bay is naturally sheltered from Atlantic swells, making it ideal for yoga, meditation, and open-water swimming — even on weekday mornings.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ FLEET WELLNESS PICKS ════════ -->
+<div class="wyb-fleet-section wyb-fade">
+  <div class="wyb-inner">
+    <span class="wyb-fleet__label">The Wonder Yachting Fleet</span>
+    <h2 class="wyb-fleet__title">Choose Your Floating Retreat</h2>
+    <p class="wyb-fleet__sub">From intimate half-day wellness sessions to multi-day corporate retreats, our fleet has the perfect vessel. All departing from Miami Beach Marina, 300 Alton Rd.</p>
+    <div class="wyb-fleet-grid wyb-stagger">
+      <a href="https://wonderyachting.com/yachts/40-searay-pelican-vi/" class="wyb-fcard" style="text-decoration:none!important;">
+        <span class="wyb-fcard__category">Smart Luxury · Up to 10 guests</span>
+        <span class="wyb-fcard__name">40' Searay "Pelican VI"</span>
+        <span class="wyb-fcard__price">From <strong>$1,185</strong></span>
+        <span class="wyb-fcard__pill">Half Day</span>
+      </a>
+      <a href="https://wonderyachting.com/yachts/53%e2%80%b2-azimut-2012-el-faraon/" class="wyb-fcard" style="text-decoration:none!important;">
+        <span class="wyb-fcard__category">Signature Yachts · Up to 13 guests</span>
+        <span class="wyb-fcard__name">53' Azimut "El Faraon"</span>
+        <span class="wyb-fcard__price">From <strong>$1,800</strong></span>
+        <span class="wyb-fcard__pill">Wellness Day</span>
+      </a>
+      <a href="https://wonderyachting.com/yachts/62-azimut-life-is-great/" class="wyb-fcard" style="text-decoration:none!important;">
+        <span class="wyb-fcard__category">Signature Yachts · Up to 15 guests</span>
+        <span class="wyb-fcard__name">62' Azimut "Life is Great"</span>
+        <span class="wyb-fcard__price">From <strong>$3,000</strong></span>
+        <span class="wyb-fcard__pill">Full Day</span>
+      </a>
+      <a href="https://wonderyachting.com/yachts/2014-azimut-70-fly/" class="wyb-fcard" style="text-decoration:none!important;">
+        <span class="wyb-fcard__category">Premium Experience · Up to 18 guests</span>
+        <span class="wyb-fcard__name">70' Azimut Fly 2014</span>
+        <span class="wyb-fcard__price">From <strong>$4,000</strong></span>
+        <span class="wyb-fcard__pill">Corporate Retreat</span>
+      </a>
+      <a href="https://wonderyachting.com/yachts/80-sunseeker-smu/" class="wyb-fcard" style="text-decoration:none!important;">
+        <span class="wyb-fcard__category">Premium Experience · Up to 20 guests</span>
+        <span class="wyb-fcard__name">80' Sunseeker "SMU"</span>
+        <span class="wyb-fcard__price">From <strong>$6,500</strong></span>
+        <span class="wyb-fcard__pill">Executive Retreat</span>
+      </a>
+      <a href="https://wonderyachting.com/yachts/116-azimut/" class="wyb-fcard" style="text-decoration:none!important;">
+        <span class="wyb-fcard__category">Elite Collection · Up to 40 guests</span>
+        <span class="wyb-fcard__name">116' Azimut "Rylax"</span>
+        <span class="wyb-fcard__price">From <strong>$12,750</strong></span>
+        <span class="wyb-fcard__pill">VIP Group</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ SCHEDULE — TABS ════════ -->
+<div class="wyb-itinerary-section wyb-fade">
+  <div class="wyb-inner">
+    <span class="wyb-itinerary__label">Your Day at Sea</span>
+    <h2 class="wyb-itinerary__title">Three Formats. One Intention.</h2>
+    <div class="wyb-tabs" role="tablist">
+      <button class="wyb-tab active" onclick="wybTab('sunrise',this)" role="tab">Sunrise Retreat</button>
+      <button class="wyb-tab" onclick="wybTab('fullday',this)" role="tab">Full Day Reset</button>
+      <button class="wyb-tab" onclick="wybTab('sunset',this)" role="tab">Sunset Unwind</button>
+    </div>
+    <!-- SUNRISE -->
+    <div id="wyb-sunrise" class="wyb-panel active">
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">6:30 AM</span><span class="wyb-tl-loc">300 Alton Rd</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Board at Miami Beach Marina</span><p class="wyb-tl-text">Your Wonder Yachting crew welcomes you with cold-pressed green juice. The city is still quiet. Biscayne Bay is glass-flat. This is the moment.</p></div></div>
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">7:00 AM</span><span class="wyb-tl-loc">Sundeck</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Sunrise Yoga Flow — 60 Minutes</span><p class="wyb-tl-text">Guided flow on the bow deck with your private instructor. The Miami skyline at sunrise behind you. Salt air. Total privacy. No studio in Miami has this backdrop.</p></div></div>
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">8:15 AM</span><span class="wyb-tl-loc">Biscayne Bay</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Cold Ocean Plunge & Breathwork</span><p class="wyb-tl-text">Swim platform drops into 80°F Biscayne Bay. A guided Wim Hof-style breathwork session follows your ocean plunge. Your nervous system resets completely.</p></div></div>
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">9:30 AM</span><span class="wyb-tl-loc">Aft Deck</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Plant-Based Breakfast</span><p class="wyb-tl-text">Acai bowls, tropical fruit, overnight oats, and cold brew — prepared by your on-board chef. Served al fresco as you drift south toward Key Biscayne.</p></div></div>
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">11:00 AM</span><span class="wyb-tl-loc">Marina</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Return — Renewed</span><p class="wyb-tl-text">Back at Miami Beach Marina before noon. More clarity from a 4.5-hour morning on the water than most people get from a full week in the city.</p></div></div>
+    </div>
+    <!-- FULL DAY -->
+    <div id="wyb-fullday" class="wyb-panel">
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">8:00 AM</span><span class="wyb-tl-loc">300 Alton Rd</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Board & Morning Intention Setting</span><p class="wyb-tl-text">A guided journaling and intention session as you depart Miami Beach Marina. Your wellness coach sets the tone for the full day ahead.</p></div></div>
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">9:00 AM</span><span class="wyb-tl-loc">Open Bay</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Yoga + Plunge + Breathwork</span><p class="wyb-tl-text">Full morning sequence: movement on deck, ocean immersion from the swim platform, and a guided nervous system reset. Three practices in one session at sea.</p></div></div>
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">12:00 PM</span><span class="wyb-tl-loc">Anchor</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Detox Lunch & Floating Rest</span><p class="wyb-tl-text">Plant-based lunch by your private chef, followed by unstructured rest — read, sleep in the sun, or paddleboard the bay off the swim platform.</p></div></div>
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">2:30 PM</span><span class="wyb-tl-loc">Aft Deck</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Full-Body Massage</span><p class="wyb-tl-text">Your therapist completes a 60-minute massage on the aft deck. Ocean breeze, total privacy, and the gentle rocking of the boat amplify every technique.</p></div></div>
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">4:30 PM</span><span class="wyb-tl-loc">Marina</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Return in Golden Hour</span><p class="wyb-tl-text">The Miami skyline appears in golden hour light as you cruise back to 300 Alton Rd. You didn't go far — and yet you feel like you've been gone for a week.</p></div></div>
+    </div>
+    <!-- SUNSET -->
+    <div id="wyb-sunset" class="wyb-panel">
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">4:00 PM</span><span class="wyb-tl-loc">300 Alton Rd</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Board — Leave the Day Behind</span><p class="wyb-tl-text">After the work day, after the meetings — board your Wonder Yachting vessel with a glass of sparkling water and feel the dock lines come off the marina.</p></div></div>
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">4:30 PM</span><span class="wyb-tl-loc">Bay</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Restorative Yin Flow</span><p class="wyb-tl-text">A slow 45-minute yin practice to decompress after a full working day. Held in the golden light of late afternoon with Biscayne Bay as your studio floor.</p></div></div>
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">5:30 PM</span><span class="wyb-tl-loc">Anchor</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Guided Sunset Meditation</span><p class="wyb-tl-text">Your breathwork coach leads a 30-minute sunset meditation at anchor. The light, the water, and the silence create conditions that no app or studio can replicate.</p></div></div>
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">6:00 PM</span><span class="wyb-tl-loc">Deck</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Clean Dinner Under the Stars</span><p class="wyb-tl-text">Anti-inflammatory dinner — wild salmon, roasted vegetables, quinoa, and adaptogenic herbal teas — served as the Miami lights come on around you.</p></div></div>
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">7:30 PM</span><span class="wyb-tl-loc">Marina</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Return — Restored</span><p class="wyb-tl-text">Three and a half hours. The best evening you've had in Miami in months. And tomorrow, you'll wake up lighter than you have in years.</p></div></div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ PRO TIP ════════ -->
+<div class="wyb-tip-section wyb-fade">
+  <div class="wyb-inner">
+    <span class="wyb-tip__icon">🧭</span>
+    <div>
+      <span class="wyb-tip__label">Wonder Yachting — Wellness Director's Note</span>
+      <p class="wyb-tip__text">The most impactful wellness results come from weekday early-morning departures (6:30–7 AM) from our Miami Beach Marina at 300 Alton Rd. The bay is flat-calm and completely empty. Wonder Yachting coordinates your entire vendor lineup — yoga instructor, massage therapist, breathwork coach, and private chef — in a single booking. Call us at <strong>+1 (786) 659-2737</strong> or visit <strong>wonderyachting.com/contact</strong> to start planning.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ INCLUDES ════════ -->
+<div class="wyb-includes-section wyb-fade">
+  <div class="wyb-inner">
+    <span class="wyb-includes__label">The Wellness Charter</span>
+    <h2 class="wyb-includes__title">Everything on Board.<br>Nothing Left Behind.</h2>
+    <div class="wyb-inc-grid wyb-stagger">
+      <div class="wyb-inc">
+        <span class="wyb-inc__icon">🧘</span>
+        <span class="wyb-inc__title">Certified Yoga Instructor</span>
+        <p class="wyb-inc__text">Private certified instructor boards from Miami Beach Marina. Flow, yin, or restorative — adapted to your level and your goals for the day.</p>
+      </div>
+      <div class="wyb-inc">
+        <span class="wyb-inc__icon">💆</span>
+        <span class="wyb-inc__title">Licensed Massage Therapist</span>
+        <p class="wyb-inc__text">Swedish, deep tissue, or hot stone. Performed on the aft deck or in the private lounge, enhanced by the natural motion of Biscayne Bay.</p>
+      </div>
+      <div class="wyb-inc">
+        <span class="wyb-inc__icon">🥗</span>
+        <span class="wyb-inc__title">Private Wellness Chef</span>
+        <p class="wyb-inc__text">Full-day plant-based or detox menus designed around your dietary needs. Cold-press juices, organic ingredients, and chef-prepared meals throughout.</p>
+      </div>
+      <div class="wyb-inc">
+        <span class="wyb-inc__icon">🌬️</span>
+        <span class="wyb-inc__title">Breathwork Coach</span>
+        <p class="wyb-inc__text">Guided breathwork and meditation sessions. Wim Hof method, box breathing, or guided sound meditation — your nervous system will thank you.</p>
+      </div>
+      <div class="wyb-inc">
+        <span class="wyb-inc__icon">⚓</span>
+        <span class="wyb-inc__title">USCG Captain & Full Crew</span>
+        <p class="wyb-inc__text">Professional certified captain and a dedicated Wonder Yachting crew departing from 300 Alton Rd, Miami Beach, FL 33139.</p>
+      </div>
+      <div class="wyb-inc">
+        <span class="wyb-inc__icon">🌊</span>
+        <span class="wyb-inc__title">Swim Platform & Water Toys</span>
+        <p class="wyb-inc__text">Paddleboards, snorkeling gear, and direct ocean access from the swim platform. Biscayne Bay at 80°F, 365 days a year.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════ CTA FINAL ════════ -->
+<div class="wyb-cta-section wyb-fade">
+  <div class="wyb-inner">
+    <span class="wyb-cta__eyebrow">Wonder Yachting · 300 Alton Rd · Miami Beach, FL</span>
+    <h2 class="wyb-cta__title">
+      Your Best Day in Miami<br><em>Starts on the Water.</em>
+    </h2>
+    <span class="wyb-cta__sub">
+      No spa, no studio, no retreat center in Miami offers what a private yacht on Biscayne Bay does. The open water is the ultimate wellness environment — and it's available today.
+    </span>
+    <span class="wyb-cta__hi">Your private retreat. Your rules. Your transformation.</span>
+    <div class="wyb-btns">
+      <a href="https://wonderyachting.com/miami-yacht-rentals-luxury-yacht-events-wonder-yachting/"
+         class="wyb-btn wyb-btn--gold">Explore the Fleet &nbsp;&#8594;</a>
+      <a href="https://wonderyachting.com/contact/"
+         class="wyb-btn wyb-btn--outline">Book Your Wellness Charter &nbsp;&#8594;</a>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wyb-wrap -->
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.wyb-fade,.wyb-stagger');
+  if(!els.length)return;
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:0.07});
+  els.forEach(function(el){io.observe(el);});
+  window.wybTab=function(id,btn){
+    document.querySelectorAll('.wyb-panel').forEach(function(p){p.classList.remove('active');});
+    document.querySelectorAll('.wyb-tab').forEach(function(t){t.classList.remove('active');});
+    var p=document.getElementById('wyb-'+id);
+    if(p)p.classList.add('active');
+    if(btn)btn.classList.add('active');
+  };
+})();
+</script>

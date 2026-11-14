@@ -1,0 +1,266 @@
+/* ============================================================
+   THEME.CSS — Sistema de variables de color (modo claro/oscuro)
+   Compartido por todas las páginas de Turismo Girardot
+   ============================================================ */
+
+:root {
+  --color-bg: #ffffff;
+  --color-bg-alt: #f7f7f5;
+  --color-bg-soft: #fafaf9;
+  --color-text: #17201b;
+  --color-text-soft: #55605a;
+  --color-primary: #00713d;
+  --color-primary-dark: #005a30;
+  --color-primary-soft: #e6f3ec;
+  --color-accent: #b60000;
+  --color-accent-dark: #8a0000;
+  --color-accent-text: #ffffff;
+  --color-card-bg: #ffffff;
+  --color-border: #e8e8e6;
+  --color-header-bg: rgba(255, 255, 255, 0.92);
+  --shadow-soft: 0 8px 24px rgba(17, 26, 20, 0.08);
+  --shadow-strong: 0 16px 40px rgba(17, 26, 20, 0.18);
+  --overlay-dark: rgba(10, 15, 12, 0.55);
+  --color-scrollbar: #cfd8d2;
+}
+
+[data-theme="dark"] {
+  --color-bg: #10140f;
+  --color-bg-alt: #171d18;
+  --color-bg-soft: #1a211b;
+  --color-text: #f1f4f1;
+  --color-text-soft: #a9b6ae;
+  --color-primary: #33b06e;
+  --color-primary-dark: #279457;
+  --color-primary-soft: rgba(51, 176, 110, 0.16);
+  --color-accent: #ffb020;
+  --color-accent-dark: #e69200;
+  --color-accent-text: #211500;
+  --color-card-bg: #1b221c;
+  --color-border: #2b332c;
+  --color-header-bg: rgba(16, 20, 15, 0.92);
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --shadow-strong: 0 18px 44px rgba(0, 0, 0, 0.6);
+  --overlay-dark: rgba(0, 0, 0, 0.68);
+  --color-scrollbar: #33403a;
+}
+
+/* Transición suave entre temas, limitada a lo visible (rendimiento) */
+body,
+header,
+footer,
+.card,
+.comentario,
+.admin-modal,
+.item,
+.reco-item,
+.carousel-item,
+.image-card img,
+input,
+textarea,
+select,
+button,
+a {
+  transition: background-color 0.35s ease, color 0.35s ease,
+    border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+/* Respeta a quienes prefieren menos movimiento (accesibilidad + rendimiento) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- BOTÓN DE CAMBIO DE TEMA ---------- */
+.theme-toggle {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 1000;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-card-bg);
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  font-size: 20px;
+  line-height: 1;
+  transition: transform 0.25s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: scale(1.08) rotate(12deg);
+  box-shadow: var(--shadow-strong);
+}
+
+.theme-toggle:active {
+  transform: scale(0.94);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Botón "Entra como admin" (solo página Comenta/Localízate) */
+.admin-access-btn {
+  position: fixed;
+  top: 18px;
+  right: 74px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 18px;
+  height: 46px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-card-bg);
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.25s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.admin-access-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-strong);
+}
+
+.admin-access-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .admin-access-btn span.admin-access-label {
+    display: none;
+  }
+  .admin-access-btn {
+    width: 46px;
+    padding: 0;
+    justify-content: center;
+  }
+  .theme-toggle {
+    top: 12px;
+    right: 12px;
+  }
+  .admin-access-btn {
+    top: 12px;
+    right: 64px;
+  }
+}
+
+/* ---------- MODAL GENÉRICO (usado por acceso admin) ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 1300;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-box {
+  background: var(--color-card-bg);
+  color: var(--color-text);
+  width: min(380px, 100%);
+  border-radius: 20px;
+  padding: 2em;
+  box-shadow: var(--shadow-strong);
+  transform: translateY(-16px) scale(0.98);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+}
+
+.modal-overlay.active .modal-box {
+  transform: translateY(0) scale(1);
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: var(--color-text-soft);
+}
+
+.modal-close:hover {
+  color: var(--color-accent);
+}
+
+/* ---------- REVELADO SUAVE AL HACER SCROLL ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  will-change: opacity, transform;
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: none;
+}
+
+/* Variantes de entrada lateral (usadas en tarjetas destacadas) */
+.reveal.reveal-left {
+  transform: translateX(-46px);
+}
+
+.reveal.reveal-right {
+  transform: translateX(46px);
+}
+
+.reveal.reveal-left.in-view,
+.reveal.reveal-right.in-view {
+  transform: none;
+}
+
+.reveal-stagger.in-view > * {
+  animation: none;
+}
+
+/* ---------- FRANJA INSTITUCIONAL ---------- */
+.institutional-bar {
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(
+    90deg,
+    var(--color-primary) 0%,
+    var(--color-primary) 45%,
+    var(--color-accent) 55%,
+    var(--color-accent) 100%
+  );
+}

@@ -1,0 +1,1566 @@
+<!-- ═══════════════════════════════════════════════════════════════
+     WONDER YACHTING · Blog: Miami to Bahamas by Yacht · 2026
+     Versión 2.0 — Full-width, sin márgenes duras, navy + gold + cream
+     !important en todo para blindar contra WordPress
+═══════════════════════════════════════════════════════════════ -->
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+/* ══════════════════════════
+   RESET BASE
+══════════════════════════ */
+.wyb-wrap, .wyb-wrap * {
+  box-sizing: border-box !important;
+}
+.wyb-wrap * {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* ══════════════════════════
+   ROOT — ancho total
+══════════════════════════ */
+.wyb-wrap {
+  font-family: 'Montserrat', Arial, sans-serif !important;
+  color: #1a1a1a !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  background: #faf8f4 !important;
+  overflow: visible !important;
+  line-height: 1.7 !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.wyb-wrap::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+/* Evita que secciones internas generen scroll propio */
+.wyb-wrap > * {
+  overflow-x: clip !important;
+}
+
+/* ══════════════════════════
+   CONTENEDOR INTERNO
+══════════════════════════ */
+.wyb-inner {
+  width: 100% !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+  padding: 0 40px !important;
+}
+@media (max-width: 768px) {
+  .wyb-inner { padding: 0 18px !important; }
+}
+
+/* ══════════════════════════════════════════
+   HERO — FULL WIDTH split
+══════════════════════════════════════════ */
+.wyb-hero {
+  width: 100% !important;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  min-height: 640px !important;
+  position: relative !important;
+}
+@media (max-width: 768px) {
+  .wyb-hero { grid-template-columns: 1fr !important; min-height: auto !important; }
+}
+
+.wyb-hero__left {
+  background: #0e1225 !important;
+  padding: 80px 56px 70px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+@media (max-width: 1024px) { .wyb-hero__left { padding: 60px 36px !important; } }
+@media (max-width: 768px)  { .wyb-hero__left { padding: 52px 24px 48px !important; } }
+
+.wyb-hero__left::before {
+  content: '25°N · 79°W' !important;
+  position: absolute !important;
+  bottom: 22px !important;
+  left: 56px !important;
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 10px !important;
+  letter-spacing: 4px !important;
+  color: rgba(201,168,76,0.25) !important;
+  font-weight: 600 !important;
+}
+@media (max-width: 768px) { .wyb-hero__left::before { left: 24px !important; } }
+
+.wyb-hero__left::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important; right: 0 !important;
+  width: 1px !important;
+  height: 100% !important;
+  background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.4), transparent) !important;
+}
+
+.wyb-hero__eyebrow {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 10px !important;
+  letter-spacing: 5px !important;
+  text-transform: uppercase !important;
+  color: #c9a84c !important;
+  margin-bottom: 22px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+}
+.wyb-hero__eyebrow::before {
+  content: '' !important;
+  width: 28px !important; height: 1px !important;
+  background: #c9a84c !important;
+  flex-shrink: 0 !important;
+}
+
+.wyb-hero__title {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: clamp(46px, 5.5vw, 76px) !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  line-height: 0.92 !important;
+  margin-bottom: 28px !important;
+  letter-spacing: -1px !important;
+}
+.wyb-hero__title em {
+  color: #c9a84c !important;
+  font-style: italic !important;
+  display: block !important;
+}
+
+.wyb-hero__desc {
+  font-size: 15px !important;
+  line-height: 1.85 !important;
+  color: rgba(255,255,255,0.6) !important;
+  margin-bottom: 40px !important;
+  max-width: 360px !important;
+}
+
+.wyb-hero__btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 3px !important;
+  text-transform: uppercase !important;
+  color: #0e1225 !important;
+  background: #c9a84c !important;
+  padding: 16px 32px !important;
+  text-decoration: none !important;
+  align-self: flex-start !important;
+  transition: background 0.3s !important;
+  border: none !important;
+}
+.wyb-hero__btn:hover { background: #e8c96a !important; }
+
+.wyb-hero__right {
+  position: relative !important;
+  overflow: hidden !important;
+  min-height: 420px !important;
+}
+.wyb-hero__right img {
+  width: 100% !important; height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+  filter: brightness(0.72) saturate(1.1) !important;
+  transition: transform 8s ease !important;
+}
+.wyb-hero__right:hover img { transform: scale(1.05) !important; }
+
+.wyb-hero__badge {
+  position: absolute !important;
+  bottom: 28px !important; left: 24px !important;
+  background: rgba(10,14,37,0.9) !important;
+  border: 1px solid rgba(201,168,76,0.4) !important;
+  padding: 14px 20px !important;
+  backdrop-filter: blur(6px) !important;
+}
+.wyb-hero__badge span {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 9px !important;
+  letter-spacing: 3px !important;
+  text-transform: uppercase !important;
+  color: #c9a84c !important;
+  display: block !important;
+  font-weight: 600 !important;
+  margin-bottom: 4px !important;
+}
+.wyb-hero__badge strong {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: 24px !important;
+  color: #ffffff !important;
+  font-weight: 400 !important;
+  display: block !important;
+  line-height: 1.1 !important;
+}
+
+/* ══════════════════════════
+   MARQUEE STRIP
+══════════════════════════ */
+.wyb-strip {
+  width: 100% !important;
+  background: #c9a84c !important;
+  overflow: hidden !important;
+  height: 42px !important;
+  display: flex !important;
+  align-items: center !important;
+}
+.wyb-strip__track {
+  display: flex !important;
+  white-space: nowrap !important;
+  animation: wybStrip 28s linear infinite !important;
+}
+.wyb-strip__track span {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 4px !important;
+  text-transform: uppercase !important;
+  color: #0e1225 !important;
+  padding: 0 36px !important;
+  flex-shrink: 0 !important;
+}
+.wyb-strip__track em {
+  color: rgba(14,18,37,0.35) !important;
+  font-style: normal !important;
+  padding: 0 4px !important;
+  flex-shrink: 0 !important;
+}
+@keyframes wybStrip {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ══════════════════════════
+   INTRO — full bleed navy
+══════════════════════════ */
+.wyb-intro-section {
+  width: 100% !important;
+  background: #1a1f3a !important;
+  padding: 80px 0 !important;
+}
+.wyb-intro-section .wyb-inner {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 64px !important;
+  align-items: center !important;
+}
+@media (max-width: 768px) {
+  .wyb-intro-section .wyb-inner { grid-template-columns: 1fr !important; gap: 32px !important; }
+}
+
+.wyb-intro__label {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 10px !important;
+  letter-spacing: 5px !important;
+  text-transform: uppercase !important;
+  color: #c9a84c !important;
+  margin-bottom: 18px !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+.wyb-intro__label::after {
+  content: '' !important;
+  flex: 1 !important; height: 1px !important;
+  background: linear-gradient(to right, rgba(201,168,76,0.5), transparent) !important;
+}
+
+.wyb-intro__title {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: clamp(30px, 4vw, 48px) !important;
+  font-weight: 600 !important;
+  line-height: 1.12 !important;
+  color: #ffffff !important;
+  margin-bottom: 0 !important;
+}
+.wyb-intro__title em { color: #c9a84c !important; font-style: italic !important; }
+
+.wyb-intro__text p {
+  font-size: 16px !important;
+  line-height: 1.9 !important;
+  color: rgba(255,255,255,0.72) !important;
+  margin-bottom: 20px !important;
+}
+.wyb-intro__text p:last-child { margin-bottom: 0 !important; }
+.wyb-intro__text p:first-child::first-letter {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: 78px !important;
+  font-weight: 700 !important;
+  color: #c9a84c !important;
+  float: left !important;
+  line-height: 0.75 !important;
+  margin-right: 12px !important;
+  margin-top: 10px !important;
+}
+
+/* ══════════════════════════
+   RUTA SVG — full bleed
+══════════════════════════ */
+.wyb-route-section {
+  width: 100% !important;
+  background: #0e1225 !important;
+  padding: 60px 0 0 !important;
+}
+.wyb-route-section .wyb-inner { padding-bottom: 0 !important; }
+
+.wyb-route__label {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 10px !important;
+  letter-spacing: 5px !important;
+  text-transform: uppercase !important;
+  color: #c9a84c !important;
+  margin-bottom: 12px !important;
+  display: block !important;
+}
+.wyb-route__title {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: clamp(26px, 3.5vw, 42px) !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  margin-bottom: 36px !important;
+}
+
+.wyb-route__svg-wrap {
+  width: 100% !important;
+  display: block !important;
+}
+.wyb-route__svg-wrap svg {
+  width: 100% !important;
+  display: block !important;
+}
+
+/* ══════════════════════════
+   STATS — 4 columnas navy
+══════════════════════════ */
+.wyb-stats {
+  width: 100% !important;
+  background: #1a1f3a !important;
+  display: grid !important;
+  grid-template-columns: repeat(4,1fr) !important;
+  position: relative !important;
+  overflow: visible !important;
+}
+@media (max-width: 768px) { .wyb-stats { grid-template-columns: repeat(2,1fr) !important; } }
+@media (max-width: 420px) { .wyb-stats { grid-template-columns: 1fr !important; } }
+
+.wyb-stats::before {
+  content: '' !important;
+  position: absolute !important; inset: 0 !important;
+  background: radial-gradient(ellipse at 50% 100%, rgba(201,168,76,0.07) 0%, transparent 70%) !important;
+  pointer-events: none !important;
+}
+
+.wyb-stat {
+  text-align: center !important;
+  padding: 52px 20px !important;
+  border-right: 1px solid rgba(255,255,255,0.06) !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+.wyb-stat:last-child { border-right: none !important; }
+@media (max-width: 768px) {
+  .wyb-stat:nth-child(2) { border-right: none !important; }
+  .wyb-stat { border-bottom: 1px solid rgba(255,255,255,0.06) !important; }
+}
+
+.wyb-stat__num {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: clamp(52px, 7vw, 80px) !important;
+  font-weight: 700 !important;
+  color: #c9a84c !important;
+  line-height: 1 !important;
+  display: block !important;
+  margin-bottom: 10px !important;
+}
+.wyb-stat__lbl {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 11px !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase !important;
+  color: rgba(255,255,255,0.4) !important;
+  line-height: 1.55 !important;
+}
+
+/* ══════════════════════════
+   CARRUSEL — full bleed
+══════════════════════════ */
+.wyb-carousel-section {
+  width: 100% !important;
+  background: #faf8f4 !important;
+  padding: 80px 0 !important;
+  overflow: hidden !important;
+}
+
+.wyb-carousel-header {
+  padding: 0 40px !important;
+  margin-bottom: 44px !important;
+}
+@media (max-width: 768px) { .wyb-carousel-header { padding: 0 18px !important; } }
+
+.wyb-carousel__label {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 10px !important;
+  letter-spacing: 5px !important;
+  text-transform: uppercase !important;
+  color: #c9a84c !important;
+  margin-bottom: 12px !important;
+  display: block !important;
+}
+.wyb-carousel__title {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: clamp(28px, 4vw, 46px) !important;
+  font-weight: 600 !important;
+  color: #1a1f3a !important;
+  line-height: 1.15 !important;
+}
+
+.wyb-carousel-wrap {
+  overflow: hidden !important;
+  width: 100% !important;
+}
+.wyb-carousel-track {
+  display: flex !important;
+  gap: 24px !important;
+  animation: wybCarousel 34s linear infinite !important;
+  width: max-content !important;
+  padding: 4px 40px 16px !important;
+}
+.wyb-carousel-track:hover { animation-play-state: paused !important; }
+@keyframes wybCarousel {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.wyb-card {
+  width: 300px !important;
+  flex-shrink: 0 !important;
+  background: #ffffff !important;
+  border: 1px solid #e8e4da !important;
+  overflow: hidden !important;
+  transition: transform 0.35s, box-shadow 0.35s !important;
+  cursor: default !important;
+}
+.wyb-card:hover {
+  transform: translateY(-7px) !important;
+  box-shadow: 0 20px 56px rgba(26,31,58,0.14) !important;
+}
+
+.wyb-card__img {
+  height: 190px !important;
+  overflow: hidden !important;
+  position: relative !important;
+}
+.wyb-card__img img {
+  width: 100% !important; height: 100% !important;
+  object-fit: cover !important; display: block !important;
+  transition: transform 0.6s ease !important;
+}
+.wyb-card:hover .wyb-card__img img { transform: scale(1.08) !important; }
+
+.wyb-card__tag {
+  position: absolute !important;
+  top: 14px !important; left: 14px !important;
+  background: #c9a84c !important;
+  color: #0e1225 !important;
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  letter-spacing: 3px !important;
+  text-transform: uppercase !important;
+  padding: 5px 12px !important;
+}
+
+.wyb-card__body { padding: 24px 22px 20px !important; }
+.wyb-card__dist {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 10px !important;
+  letter-spacing: 3px !important;
+  color: #c9a84c !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  margin-bottom: 10px !important;
+  display: block !important;
+}
+.wyb-card__name {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: 24px !important;
+  font-weight: 600 !important;
+  color: #1a1f3a !important;
+  margin-bottom: 12px !important;
+  display: block !important;
+}
+.wyb-card__text {
+  font-size: 13px !important;
+  line-height: 1.72 !important;
+  color: #666 !important;
+}
+.wyb-card__footer {
+  padding: 0 22px 22px !important;
+  display: flex !important;
+  gap: 8px !important;
+  flex-wrap: wrap !important;
+}
+.wyb-card__pill {
+  display: inline-block !important;
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 9px !important;
+  font-weight: 600 !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase !important;
+  padding: 5px 12px !important;
+  border: 1px solid #e0dbd1 !important;
+  color: #999 !important;
+  transition: border-color 0.3s, color 0.3s !important;
+}
+.wyb-card:hover .wyb-card__pill {
+  border-color: #c9a84c !important;
+  color: #c9a84c !important;
+}
+
+/* ══════════════════════════
+   PULLQUOTE — azul navy
+══════════════════════════ */
+.wyb-quote-section {
+  width: 100% !important;
+  background: #1a1f3a !important;
+  padding: 72px 0 !important;
+}
+.wyb-quote-section .wyb-inner {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 32px !important;
+}
+.wyb-quote__bar {
+  width: 3px !important;
+  background: #c9a84c !important;
+  flex-shrink: 0 !important;
+  align-self: stretch !important;
+  min-height: 80px !important;
+}
+.wyb-quote__body { flex: 1 !important; }
+
+.wyb-quote__text {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: clamp(22px, 3.2vw, 32px) !important;
+  font-style: italic !important;
+  line-height: 1.55 !important;
+  color: #ffffff !important;
+  margin-bottom: 22px !important;
+}
+.wyb-quote__attr {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 10px !important;
+  letter-spacing: 3px !important;
+  text-transform: uppercase !important;
+  color: #c9a84c !important;
+  font-weight: 600 !important;
+}
+
+/* ══════════════════════════
+   WHY — asimétrico cream + navy
+══════════════════════════ */
+.wyb-why-section {
+  width: 100% !important;
+  background: #faf8f4 !important;
+  padding: 80px 0 !important;
+}
+.wyb-why-section .wyb-inner {
+  display: grid !important;
+  grid-template-columns: 360px 1fr !important;
+  gap: 72px !important;
+  align-items: start !important;
+}
+@media (max-width: 900px) {
+  .wyb-why-section .wyb-inner { grid-template-columns: 1fr !important; gap: 40px !important; }
+}
+
+.wyb-why__sticky { position: sticky !important; top: 40px !important; }
+.wyb-why__big {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: 160px !important;
+  font-weight: 700 !important;
+  color: rgba(26,31,58,0.07) !important;
+  line-height: 0.85 !important;
+  display: block !important;
+  margin-bottom: -16px !important;
+}
+.wyb-why__heading {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: clamp(28px, 3.5vw, 42px) !important;
+  font-weight: 600 !important;
+  color: #1a1f3a !important;
+  line-height: 1.15 !important;
+  margin-bottom: 18px !important;
+}
+.wyb-why__sub {
+  font-size: 14px !important;
+  color: #888 !important;
+  line-height: 1.75 !important;
+}
+
+.wyb-why__item {
+  padding: 32px 0 !important;
+  border-bottom: 1px solid #e8e4da !important;
+  display: grid !important;
+  grid-template-columns: 48px 1fr !important;
+  gap: 22px !important;
+  align-items: start !important;
+  transition: padding-left 0.3s !important;
+  cursor: default !important;
+}
+.wyb-why__item:first-child { border-top: 1px solid #e8e4da !important; }
+.wyb-why__item:hover { padding-left: 10px !important; }
+
+.wyb-why__num {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: 36px !important;
+  font-weight: 700 !important;
+  color: #c9a84c !important;
+  line-height: 1 !important;
+  padding-top: 2px !important;
+}
+.wyb-why__title {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: 21px !important;
+  font-weight: 600 !important;
+  color: #1a1f3a !important;
+  display: block !important;
+  margin-bottom: 8px !important;
+  transition: color 0.3s !important;
+}
+.wyb-why__item:hover .wyb-why__title { color: #c9a84c !important; }
+.wyb-why__text {
+  font-size: 14px !important;
+  line-height: 1.8 !important;
+  color: #555 !important;
+}
+
+/* ══════════════════════════
+   ITINERARIO — tabs azul navy
+══════════════════════════ */
+.wyb-itinerary-section {
+  width: 100% !important;
+  background: #1a1f3a !important;
+  padding: 80px 0 !important;
+}
+
+.wyb-itinerary__label {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 10px !important;
+  letter-spacing: 5px !important;
+  text-transform: uppercase !important;
+  color: #c9a84c !important;
+  margin-bottom: 12px !important;
+  display: block !important;
+}
+.wyb-itinerary__title {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: clamp(28px, 3.5vw, 44px) !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  margin-bottom: 40px !important;
+  line-height: 1.15 !important;
+}
+
+.wyb-tabs {
+  display: flex !important;
+  gap: 0 !important;
+  border-bottom: 2px solid rgba(255,255,255,0.1) !important;
+  margin-bottom: 40px !important;
+  overflow-x: auto !important;
+  scrollbar-width: none !important;
+  -ms-overflow-style: none !important;
+}
+.wyb-tabs::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+.wyb-tab {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 2.5px !important;
+  text-transform: uppercase !important;
+  color: rgba(255,255,255,0.35) !important;
+  padding: 16px 28px !important;
+  cursor: pointer !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  margin-bottom: -2px !important;
+  background: transparent !important;
+  transition: color 0.3s, border-color 0.3s !important;
+  white-space: nowrap !important;
+}
+.wyb-tab.active { color: #ffffff !important; border-bottom-color: #c9a84c !important; }
+.wyb-tab:hover  { color: rgba(255,255,255,0.7) !important; }
+
+.wyb-panel { display: none !important; }
+.wyb-panel.active { display: block !important; }
+
+.wyb-tl-item {
+  display: grid !important;
+  grid-template-columns: 88px 1fr !important;
+  gap: 0 !important;
+  cursor: default !important;
+}
+.wyb-tl-item:hover .wyb-tl-title { color: #c9a84c !important; }
+
+.wyb-tl-time {
+  padding: 24px 18px 24px 0 !important;
+  border-right: 2px solid rgba(255,255,255,0.1) !important;
+  text-align: right !important;
+  position: relative !important;
+  transition: border-color 0.3s !important;
+}
+.wyb-tl-item:hover .wyb-tl-time { border-right-color: rgba(201,168,76,0.4) !important; }
+.wyb-tl-time::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 50% !important; right: -7px !important;
+  transform: translateY(-50%) !important;
+  width: 12px !important; height: 12px !important;
+  border-radius: 50% !important;
+  background: #1a1f3a !important;
+  border: 2px solid #c9a84c !important;
+}
+.wyb-tl-hour {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: #c9a84c !important;
+  display: block !important;
+  letter-spacing: 1px !important;
+}
+.wyb-tl-loc {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 10px !important;
+  color: rgba(255,255,255,0.3) !important;
+  letter-spacing: 0.5px !important;
+}
+
+.wyb-tl-body {
+  padding: 24px 0 24px 30px !important;
+  border-bottom: 1px solid rgba(255,255,255,0.07) !important;
+}
+.wyb-tl-item:last-child .wyb-tl-body { border-bottom: none !important; }
+
+.wyb-tl-title {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: 20px !important;
+  font-weight: 600 !important;
+  color: #ffffff !important;
+  display: block !important;
+  margin-bottom: 7px !important;
+  transition: color 0.3s !important;
+}
+.wyb-tl-text {
+  font-size: 13px !important;
+  line-height: 1.75 !important;
+  color: rgba(255,255,255,0.55) !important;
+}
+
+/* ══════════════════════════
+   PRO TIP — Accent navy
+══════════════════════════ */
+.wyb-tip-section {
+  width: 100% !important;
+  background: #0e1225 !important;
+  padding: 0 !important;
+}
+.wyb-tip-section .wyb-inner {
+  padding-top: 56px !important;
+  padding-bottom: 56px !important;
+  display: flex !important;
+  gap: 28px !important;
+  align-items: flex-start !important;
+}
+@media (max-width: 600px) {
+  .wyb-tip-section .wyb-inner { flex-direction: column !important; gap: 16px !important; }
+}
+.wyb-tip__icon { font-size: 30px !important; flex-shrink: 0 !important; margin-top: 2px !important; }
+.wyb-tip__label {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 10px !important;
+  letter-spacing: 4px !important;
+  text-transform: uppercase !important;
+  color: #c9a84c !important;
+  font-weight: 700 !important;
+  margin-bottom: 10px !important;
+  display: block !important;
+}
+.wyb-tip__text {
+  font-size: 15px !important;
+  line-height: 1.8 !important;
+  color: rgba(255,255,255,0.78) !important;
+}
+
+/* ══════════════════════════
+   INCLUDES — alternado
+══════════════════════════ */
+.wyb-includes-section {
+  width: 100% !important;
+  background: #faf8f4 !important;
+  padding: 80px 0 !important;
+}
+.wyb-includes__label {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 10px !important;
+  letter-spacing: 5px !important;
+  text-transform: uppercase !important;
+  color: #c9a84c !important;
+  margin-bottom: 12px !important;
+  display: block !important;
+}
+.wyb-includes__title {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: clamp(28px, 3.5vw, 44px) !important;
+  font-weight: 600 !important;
+  color: #1a1f3a !important;
+  margin-bottom: 48px !important;
+  line-height: 1.15 !important;
+}
+
+.wyb-inc-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, 1fr) !important;
+  gap: 3px !important;
+}
+@media (max-width: 768px) { .wyb-inc-grid { grid-template-columns: repeat(2,1fr) !important; } }
+@media (max-width: 480px) { .wyb-inc-grid { grid-template-columns: 1fr !important; } }
+
+.wyb-inc {
+  background: #ffffff !important;
+  padding: 32px 28px !important;
+  border: 1px solid #ede9e0 !important;
+  position: relative !important;
+  overflow: hidden !important;
+  transition: background 0.3s, border-color 0.3s !important;
+  cursor: default !important;
+}
+/* alterna azul navy */
+.wyb-inc:nth-child(2),
+.wyb-inc:nth-child(5) {
+  background: #1a1f3a !important;
+  border-color: #1a1f3a !important;
+}
+.wyb-inc:nth-child(2) .wyb-inc__title,
+.wyb-inc:nth-child(5) .wyb-inc__title { color: #ffffff !important; }
+.wyb-inc:nth-child(2) .wyb-inc__text,
+.wyb-inc:nth-child(5) .wyb-inc__text  { color: rgba(255,255,255,0.55) !important; }
+
+.wyb-inc::before {
+  content: '' !important;
+  position: absolute !important;
+  bottom: 0 !important; left: 0 !important;
+  height: 2px !important; width: 0 !important;
+  background: #c9a84c !important;
+  transition: width 0.4s ease !important;
+}
+.wyb-inc:hover::before { width: 100% !important; }
+.wyb-inc:hover { border-color: rgba(201,168,76,0.3) !important; }
+.wyb-inc:nth-child(2):hover,
+.wyb-inc:nth-child(5):hover { background: #212850 !important; }
+
+.wyb-inc__icon { font-size: 26px !important; margin-bottom: 16px !important; display: block !important; }
+.wyb-inc__title {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: 19px !important;
+  font-weight: 600 !important;
+  color: #1a1f3a !important;
+  margin-bottom: 8px !important;
+  display: block !important;
+}
+.wyb-inc__text {
+  font-size: 13px !important;
+  line-height: 1.7 !important;
+  color: #777 !important;
+}
+
+/* ══════════════════════════
+   CTA FINAL — full bleed
+══════════════════════════ */
+.wyb-cta-section {
+  width: 100% !important;
+  background: #0e1225 !important;
+  padding: 96px 0 !important;
+  text-align: center !important;
+  position: relative !important;
+  overflow: clip !important;
+}
+.wyb-cta-section::before {
+  content: 'BAHAMAS' !important;
+  position: absolute !important;
+  bottom: -30px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: clamp(80px, 16vw, 160px) !important;
+  font-weight: 700 !important;
+  letter-spacing: -4px !important;
+  color: rgba(201,168,76,0.04) !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+  line-height: 1 !important;
+}
+
+.wyb-cta__eyebrow {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 10px !important;
+  letter-spacing: 5px !important;
+  text-transform: uppercase !important;
+  color: #c9a84c !important;
+  margin-bottom: 22px !important;
+  display: block !important;
+}
+.wyb-cta__title {
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: clamp(36px, 5.5vw, 64px) !important;
+  font-weight: 700 !important;
+  color: #ffffff !important;
+  line-height: 1.05 !important;
+  margin-bottom: 22px !important;
+  position: relative !important;
+}
+.wyb-cta__title em { color: #c9a84c !important; font-style: italic !important; }
+
+.wyb-cta__sub {
+  display: block !important;
+  font-size: 16px !important;
+  line-height: 1.8 !important;
+  color: rgba(255,255,255,0.5) !important;
+  max-width: 560px !important;
+  margin: 0 auto 14px !important;
+  position: relative !important;
+}
+.wyb-cta__hi {
+  display: block !important;
+  font-family: 'Cormorant Garamond', serif !important;
+  font-size: 21px !important;
+  font-style: italic !important;
+  color: #c9a84c !important;
+  margin-bottom: 48px !important;
+  position: relative !important;
+}
+
+.wyb-btns {
+  display: flex !important;
+  gap: 16px !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  position: relative !important;
+}
+/* ── Botones con animación fill slide ── */
+.wyb-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  text-decoration: none !important;
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 3px !important;
+  text-transform: uppercase !important;
+  padding: 17px 40px !important;
+  position: relative !important;
+  overflow: hidden !important;
+  cursor: pointer !important;
+  transition: color 0.42s ease !important;
+  z-index: 0 !important;
+}
+
+/* Capa de relleno animado — desliza de izquierda a derecha */
+.wyb-btn::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: -102% !important;
+  width: 100% !important;
+  height: 100% !important;
+  transition: left 0.42s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  z-index: -1 !important;
+}
+.wyb-btn:hover::before { left: 0 !important; }
+
+/* Botón dorado — rellena con navy oscuro al hacer hover */
+.wyb-btn--gold {
+  color: #0e1225 !important;
+  background: #c9a84c !important;
+  border: 1.5px solid #c9a84c !important;
+}
+.wyb-btn--gold::before {
+  background: #0e1225 !important;
+}
+.wyb-btn--gold:hover {
+  color: #c9a84c !important;
+  border-color: #0e1225 !important;
+}
+
+/* Botón outline — rellena con dorado al hacer hover */
+.wyb-btn--outline {
+  color: #c9a84c !important;
+  background: transparent !important;
+  border: 1.5px solid rgba(201,168,76,0.5) !important;
+}
+.wyb-btn--outline::before {
+  background: #c9a84c !important;
+}
+.wyb-btn--outline:hover {
+  color: #0e1225 !important;
+  border-color: #c9a84c !important;
+}
+
+/* También aplica al hero CTA */
+.wyb-hero__btn {
+  position: relative !important;
+  overflow: hidden !important;
+  transition: color 0.42s ease !important;
+  z-index: 0 !important;
+}
+.wyb-hero__btn::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: -102% !important;
+  width: 100% !important;
+  height: 100% !important;
+  background: #0e1225 !important;
+  transition: left 0.42s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  z-index: -1 !important;
+}
+.wyb-hero__btn:hover::before { left: 0 !important; }
+.wyb-hero__btn:hover { color: #c9a84c !important; }
+
+/* ══════════════════════════
+   SCROLL REVEAL
+══════════════════════════ */
+.wyb-fade {
+  opacity: 0 !important;
+  transform: translateY(30px) !important;
+  transition: opacity 0.75s ease, transform 0.75s ease !important;
+}
+.wyb-fade.in {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+.wyb-stagger > * {
+  opacity: 0 !important;
+  transform: translateY(20px) !important;
+  transition: opacity 0.55s ease, transform 0.55s ease !important;
+}
+.wyb-stagger.in > *:nth-child(1) { opacity:1!important;transform:none!important;transition-delay:.0s!important; }
+.wyb-stagger.in > *:nth-child(2) { opacity:1!important;transform:none!important;transition-delay:.1s!important; }
+.wyb-stagger.in > *:nth-child(3) { opacity:1!important;transform:none!important;transition-delay:.2s!important; }
+.wyb-stagger.in > *:nth-child(4) { opacity:1!important;transform:none!important;transition-delay:.3s!important; }
+.wyb-stagger.in > *:nth-child(5) { opacity:1!important;transform:none!important;transition-delay:.4s!important; }
+.wyb-stagger.in > *:nth-child(6) { opacity:1!important;transform:none!important;transition-delay:.5s!important; }
+</style>
+
+
+<div class="wyb-wrap">
+
+<!-- ════════════ HERO ════════════ -->
+<div class="wyb-hero">
+  <div class="wyb-hero__left">
+    <span class="wyb-hero__eyebrow">Wonder Yachting · Miami · 2026</span>
+    <h1 class="wyb-hero__title">
+      Miami<br>to
+      <em>Bahamas</em>
+      by Yacht
+    </h1>
+    <p class="wyb-hero__desc">
+      Crystal waters, private islands, open ocean — paradise is not a flight away. From Miami, the Bahamas is 50 nautical miles and one extraordinary private yacht away.
+    </p>
+    <a href="https://wonderyachting.com/miami-yacht-rentals-luxury-yacht-events-wonder-yachting/"
+       class="wyb-hero__btn">Explore the Fleet &nbsp;&#8594;</a>
+  </div>
+  <div class="wyb-hero__right">
+    <img
+      src="https://wonderyachting.com/wp-content/uploads/2025/02/pov-point-of-view-of-man-legs-laying-and-relaxing-2023-11-27-05-17-15-utc-scaled-1.jpg"
+      alt="Miami to Bahamas by private yacht — Wonder Yachting 2026"/>
+    <div class="wyb-hero__badge">
+      <span>Distance to paradise</span>
+      <strong>50 nmi<br>from Miami</strong>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ MARQUEE ════════════ -->
+<div class="wyb-strip">
+  <div class="wyb-strip__track" aria-hidden="true">
+    <span>Miami to Bahamas</span><em>◆</em>
+    <span>Private Charter</span><em>◆</em>
+    <span>Bimini · Nassau · Exumas</span><em>◆</em>
+    <span>Wonder Yachting</span><em>◆</em>
+    <span>50 Nautical Miles</span><em>◆</em>
+    <span>Gulf Stream Crossing</span><em>◆</em>
+    <span>Your Ocean. Your Rules.</span><em>◆</em>
+    <span>Miami to Bahamas</span><em>◆</em>
+    <span>Private Charter</span><em>◆</em>
+    <span>Bimini · Nassau · Exumas</span><em>◆</em>
+    <span>Wonder Yachting</span><em>◆</em>
+    <span>50 Nautical Miles</span><em>◆</em>
+    <span>Gulf Stream Crossing</span><em>◆</em>
+    <span>Your Ocean. Your Rules.</span><em>◆</em>
+  </div>
+</div>
+
+<!-- ════════════ INTRO navy ════════════ -->
+<div class="wyb-intro-section wyb-fade">
+  <div class="wyb-inner">
+    <div>
+      <span class="wyb-intro__label">The Crossing</span>
+      <h2 class="wyb-intro__title">The Bahamas Isn't a Dream.<br><em>It's 50 Miles Away.</em></h2>
+    </div>
+    <div class="wyb-intro__text">
+      <p>
+        Most people spend their lives dreaming about the Bahamas — the turquoise water in photos, the sandbars that appear out of nowhere, the silence that only comes when you're anchored somewhere no road can reach. What they don't realize is that from Miami, it's not a flight away. It's a yacht ride.
+      </p>
+      <p>
+        The crossing from Miami to Bimini is roughly 50 nautical miles. On the right vessel with the right crew, you're there in under four hours. Wonder Yachting has been making this crossing with private charter clients for over a decade. This is your complete 2026 guide.
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ RUTA SVG ════════════ -->
+<div class="wyb-route-section wyb-fade">
+  <div class="wyb-inner">
+    <span class="wyb-route__label">The Route</span>
+    <h2 class="wyb-route__title">Your Crossing at a Glance</h2>
+  </div>
+  <div class="wyb-route__svg-wrap">
+    <svg viewBox="0 0 1200 340" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;">
+      <defs>
+        <linearGradient id="og2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#060c1e"/>
+          <stop offset="50%" style="stop-color:#0d1a38"/>
+          <stop offset="100%" style="stop-color:#083040"/>
+        </linearGradient>
+        <linearGradient id="rg2" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#c9a84c"/>
+          <stop offset="100%" style="stop-color:#e8c96a"/>
+        </linearGradient>
+        <filter id="gw2"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <pattern id="wp2" x="0" y="0" width="80" height="22" patternUnits="userSpaceOnUse">
+          <path d="M0 11 Q20 0 40 11 Q60 22 80 11" stroke="rgba(255,255,255,0.035)" stroke-width="1" fill="none"/>
+        </pattern>
+      </defs>
+
+      <rect width="1200" height="340" fill="url(#og2)"/>
+      <rect width="1200" height="340" fill="url(#wp2)"/>
+
+      <!-- Gulf Stream zone -->
+      <rect x="350" y="0" width="170" height="340" fill="rgba(13,122,138,0.10)"/>
+      <line x1="350" y1="0" x2="350" y2="340" stroke="rgba(13,122,138,0.18)" stroke-width="1" stroke-dasharray="5 5"/>
+      <line x1="520" y1="0" x2="520" y2="340" stroke="rgba(13,122,138,0.18)" stroke-width="1" stroke-dasharray="5 5"/>
+      <text x="435" y="26" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="9" fill="rgba(255,255,255,0.18)" letter-spacing="3">GULF STREAM</text>
+
+      <!-- Florida -->
+      <path d="M90 0 L90 210 Q105 255 140 272 Q165 284 190 288 L190 340 L0 340 L0 0 Z"
+            fill="rgba(26,31,58,0.85)" stroke="rgba(201,168,76,0.28)" stroke-width="1"/>
+      <text x="48" y="160" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="10" fill="rgba(255,255,255,0.25)" letter-spacing="3">FLORIDA</text>
+
+      <!-- Bahamas -->
+      <path d="M940 0 L940 70 Q955 95 968 125 Q960 155 950 185 Q965 215 975 240 L985 310 L985 340 L1200 340 L1200 0 Z"
+            fill="rgba(26,31,58,0.75)" stroke="rgba(201,168,76,0.28)" stroke-width="1"/>
+      <text x="1085" y="160" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="10" fill="rgba(255,255,255,0.25)" letter-spacing="3">BAHAMAS</text>
+
+      <!-- Bimini island -->
+      <ellipse cx="710" cy="172" rx="18" ry="26" fill="rgba(26,31,58,0.92)" stroke="rgba(201,168,76,0.45)" stroke-width="1.5"/>
+      <text x="710" y="218" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="9" fill="rgba(255,255,255,0.5)" letter-spacing="2">BIMINI</text>
+
+      <!-- Nassau -->
+      <circle cx="985" cy="248" r="7" fill="rgba(201,168,76,0.25)" stroke="rgba(201,168,76,0.55)" stroke-width="1.5"/>
+      <text x="1010" y="252" font-family="Montserrat,sans-serif" font-size="9" fill="rgba(255,255,255,0.45)" letter-spacing="2">NASSAU</text>
+
+      <!-- Ruta principal animada -->
+      <path d="M210 172 Q430 130 710 172"
+            stroke="url(#rg2)" stroke-width="2.5" fill="none"
+            stroke-dasharray="10 6" filter="url(#gw2)">
+        <animate attributeName="stroke-dashoffset" from="0" to="-160" dur="3s" repeatCount="indefinite"/>
+      </path>
+
+      <!-- Ruta secundaria -->
+      <path d="M710 172 Q845 200 985 248"
+            stroke="rgba(201,168,76,0.3)" stroke-width="1.5" fill="none" stroke-dasharray="6 5">
+        <animate attributeName="stroke-dashoffset" from="0" to="-110" dur="4s" repeatCount="indefinite"/>
+      </path>
+
+      <!-- Yate animado -->
+      <g>
+        <animateMotion dur="6s" repeatCount="indefinite" rotate="auto"
+          path="M210 172 Q430 130 710 172"/>
+        <text font-size="18" text-anchor="middle" fill="#c9a84c" filter="url(#gw2)">⛵</text>
+      </g>
+
+      <!-- Miami punto -->
+      <circle cx="210" cy="172" r="9" fill="#c9a84c" opacity="0.95" filter="url(#gw2)"/>
+      <circle cx="210" cy="172" r="9" fill="none" stroke="rgba(201,168,76,0.35)" stroke-width="2">
+        <animate attributeName="r" from="11" to="28" dur="2.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" from="0.7" to="0" dur="2.5s" repeatCount="indefinite"/>
+      </circle>
+      <text x="210" y="150" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="15" fill="#c9a84c" font-weight="700">MIAMI</text>
+      <text x="210" y="200" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="9" fill="rgba(255,255,255,0.35)" letter-spacing="2">ORIGIN</text>
+
+      <!-- Distancia label -->
+      <rect x="390" y="108" width="150" height="36" rx="2" fill="rgba(8,12,30,0.88)" stroke="rgba(201,168,76,0.25)" stroke-width="1"/>
+      <text x="465" y="121" text-anchor="middle" font-family="Montserrat,sans-serif" font-size="9" fill="rgba(255,255,255,0.4)" letter-spacing="2">CROSSING</text>
+      <text x="465" y="136" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="15" fill="#c9a84c" font-weight="700">~50 nautical miles</text>
+
+      <!-- Grid náutico -->
+      <line x1="0" y1="85" x2="1200" y2="85" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+      <line x1="0" y1="170" x2="1200" y2="170" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+      <line x1="0" y1="255" x2="1200" y2="255" stroke="rgba(255,255,255,0.025)" stroke-width="1"/>
+
+      <text x="18" y="334" font-family="Montserrat,sans-serif" font-size="9" fill="rgba(201,168,76,0.18)" letter-spacing="2">25°N · 79°W</text>
+      <text x="1100" y="334" font-family="Montserrat,sans-serif" font-size="9" fill="rgba(201,168,76,0.18)" letter-spacing="2">77°W</text>
+    </svg>
+  </div>
+</div>
+
+<!-- ════════════ STATS ════════════ -->
+<div class="wyb-stats wyb-stagger">
+  <div class="wyb-stat">
+    <span class="wyb-stat__num">50</span>
+    <span class="wyb-stat__lbl">Nautical miles<br>Miami → Bimini</span>
+  </div>
+  <div class="wyb-stat">
+    <span class="wyb-stat__num">3h</span>
+    <span class="wyb-stat__lbl">Average crossing<br>time each way</span>
+  </div>
+  <div class="wyb-stat">
+    <span class="wyb-stat__num">700+</span>
+    <span class="wyb-stat__lbl">Islands only<br>reachable by sea</span>
+  </div>
+  <div class="wyb-stat">
+    <span class="wyb-stat__num">10+</span>
+    <span class="wyb-stat__lbl">Years of Bahamas<br>crossings by WY</span>
+  </div>
+</div>
+
+<!-- ════════════ CARRUSEL ════════════ -->
+<div class="wyb-carousel-section wyb-fade">
+  <div class="wyb-carousel-header">
+    <span class="wyb-carousel__label">The Destinations</span>
+    <h2 class="wyb-carousel__title">Three Islands.<br>Three Entirely Different Worlds.</h2>
+  </div>
+  <div class="wyb-carousel-wrap">
+    <div class="wyb-carousel-track">
+      <!-- Bimini -->
+      <div class="wyb-card">
+        <div class="wyb-card__img">
+          <img src="https://wonderyachting.com/wp-content/uploads/2025/02/pov-point-of-view-of-man-legs-laying-and-relaxing-2023-11-27-05-17-15-utc-scaled-1.jpg" alt="Bimini Bahamas"/>
+          <span class="wyb-card__tag">Day Trip</span>
+        </div>
+        <div class="wyb-card__body">
+          <span class="wyb-card__dist">50 nmi · 3h crossing</span>
+          <span class="wyb-card__name">Bimini</span>
+          <p class="wyb-card__text">The Bahamas gateway. Legendary sport fishing, crystalline shallows, and a pace that feels deliberately removed from the mainland.</p>
+        </div>
+        <div class="wyb-card__footer">
+          <span class="wyb-card__pill">Day Trip</span>
+          <span class="wyb-card__pill">Overnight</span>
+        </div>
+      </div>
+      <!-- Nassau -->
+      <div class="wyb-card">
+        <div class="wyb-card__img">
+          <img src="https://wonderyachting.com/wp-content/uploads/2026/06/4-elementor-io-optimized.webp.webp" alt="Nassau Bahamas"/>
+          <span class="wyb-card__tag">Weekend</span>
+        </div>
+        <div class="wyb-card__body">
+          <span class="wyb-card__dist">180 nmi · Overnight</span>
+          <span class="wyb-card__name">Nassau</span>
+          <p class="wyb-card__text">Colonial architecture, world-class marina life, and vibrant dining. Arriving by private yacht puts you in a category entirely your own.</p>
+        </div>
+        <div class="wyb-card__footer">
+          <span class="wyb-card__pill">Weekend</span>
+          <span class="wyb-card__pill">Multi-day</span>
+        </div>
+      </div>
+      <!-- Exumas -->
+      <div class="wyb-card">
+        <div class="wyb-card__img">
+          <img src="https://wonderyachting.com/wp-content/uploads/2026/06/5-elementor-io-optimized.webp.webp" alt="Exumas Bahamas"/>
+          <span class="wyb-card__tag">Expedition</span>
+        </div>
+        <div class="wyb-card__body">
+          <span class="wyb-card__dist">270 nmi · 5–7 days</span>
+          <span class="wyb-card__name">Exumas</span>
+          <p class="wyb-card__text">Swimming pigs, nurse sharks, sandbars that vanish with the tide. What the rest of the Caribbean wishes it looked like.</p>
+        </div>
+        <div class="wyb-card__footer">
+          <span class="wyb-card__pill">Expedition</span>
+          <span class="wyb-card__pill">Luxury</span>
+        </div>
+      </div>
+      <!-- Cat Island -->
+      <div class="wyb-card">
+        <div class="wyb-card__img">
+          <img src="https://wonderyachting.com/wp-content/uploads/2026/06/3.-occasion-celebration.webp.webp" alt="Cat Island"/>
+          <span class="wyb-card__tag">Secluded</span>
+        </div>
+        <div class="wyb-card__body">
+          <span class="wyb-card__dist">290 nmi · 5+ days</span>
+          <span class="wyb-card__name">Cat Island</span>
+          <p class="wyb-card__text">One of the least visited islands in the Bahamas. Pink sand, dramatic cliffs, and the quiet the famous islands lost long ago.</p>
+        </div>
+        <div class="wyb-card__footer">
+          <span class="wyb-card__pill">Remote</span>
+          <span class="wyb-card__pill">Exclusive</span>
+        </div>
+      </div>
+      <!-- Eleuthera -->
+      <div class="wyb-card">
+        <div class="wyb-card__img">
+          <img src="https://wonderyachting.com/wp-content/uploads/2025/02/pov-point-of-view-of-man-legs-laying-and-relaxing-2023-11-27-05-17-15-utc-scaled-1.jpg" alt="Eleuthera"/>
+          <span class="wyb-card__tag">Scenic</span>
+        </div>
+        <div class="wyb-card__body">
+          <span class="wyb-card__dist">230 nmi · 4+ days</span>
+          <span class="wyb-card__name">Eleuthera</span>
+          <p class="wyb-card__text">Pink sand beaches, world-class waves, and Harbour Island — arguably the most beautiful settlement in the entire archipelago.</p>
+        </div>
+        <div class="wyb-card__footer">
+          <span class="wyb-card__pill">4 Days</span>
+          <span class="wyb-card__pill">Scenic</span>
+        </div>
+      </div>
+      <!-- DUPLICADOS para loop infinito -->
+      <div class="wyb-card">
+        <div class="wyb-card__img"><img src="https://wonderyachting.com/wp-content/uploads/2026/06/14a1d395-a0cf-4a55-ae86-313204f48c12.jpg" alt="Bimini"/><span class="wyb-card__tag">Day Trip</span></div>
+        <div class="wyb-card__body"><span class="wyb-card__dist">50 nmi · 3h crossing</span><span class="wyb-card__name">Bimini</span><p class="wyb-card__text">The Bahamas gateway. Legendary sport fishing, crystalline shallows, and a pace removed from the mainland.</p></div>
+        <div class="wyb-card__footer"><span class="wyb-card__pill">Day Trip</span><span class="wyb-card__pill">Overnight</span></div>
+      </div>
+      <div class="wyb-card">
+        <div class="wyb-card__img"><img src="https://wonderyachting.com/wp-content/uploads/2026/06/4-elementor-io-optimized.webp.webp" alt="Nassau"/><span class="wyb-card__tag">Weekend</span></div>
+        <div class="wyb-card__body"><span class="wyb-card__dist">180 nmi · Overnight</span><span class="wyb-card__name">Nassau</span><p class="wyb-card__text">Colonial architecture, world-class marina life. Arriving by private yacht puts you in a category entirely your own.</p></div>
+        <div class="wyb-card__footer"><span class="wyb-card__pill">Weekend</span><span class="wyb-card__pill">Multi-day</span></div>
+      </div>
+      <div class="wyb-card">
+        <div class="wyb-card__img"><img src="https://wonderyachting.com/wp-content/uploads/2026/06/5-elementor-io-optimized.webp.webp" alt="Exumas"/><span class="wyb-card__tag">Expedition</span></div>
+        <div class="wyb-card__body"><span class="wyb-card__dist">270 nmi · 5–7 days</span><span class="wyb-card__name">Exumas</span><p class="wyb-card__text">Swimming pigs, nurse sharks, sandbars that vanish with the tide. What the Caribbean wishes it looked like.</p></div>
+        <div class="wyb-card__footer"><span class="wyb-card__pill">Expedition</span><span class="wyb-card__pill">Luxury</span></div>
+      </div>
+      <div class="wyb-card">
+        <div class="wyb-card__img"><img src="https://wonderyachting.com/wp-content/uploads/2026/06/3.-occasion-celebration.webp.webp" alt="Cat Island"/><span class="wyb-card__tag">Secluded</span></div>
+        <div class="wyb-card__body"><span class="wyb-card__dist">290 nmi · 5+ days</span><span class="wyb-card__name">Cat Island</span><p class="wyb-card__text">One of the least visited islands in the Bahamas. Pink sand, dramatic cliffs, and quiet the famous islands lost.</p></div>
+        <div class="wyb-card__footer"><span class="wyb-card__pill">Remote</span><span class="wyb-card__pill">Exclusive</span></div>
+      </div>
+      <div class="wyb-card">
+        <div class="wyb-card__img"><img src="https://wonderyachting.com/wp-content/uploads/2025/02/pov-point-of-view-of-man-legs-laying-and-relaxing-2023-11-27-05-17-15-utc-scaled-1.jpg" alt="Eleuthera"/><span class="wyb-card__tag">Scenic</span></div>
+        <div class="wyb-card__body"><span class="wyb-card__dist">230 nmi · 4+ days</span><span class="wyb-card__name">Eleuthera</span><p class="wyb-card__text">Pink sand beaches and Harbour Island — arguably the most beautiful settlement in the entire archipelago.</p></div>
+        <div class="wyb-card__footer"><span class="wyb-card__pill">4 Days</span><span class="wyb-card__pill">Scenic</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ PULLQUOTE navy ════════════ -->
+<div class="wyb-quote-section wyb-fade">
+  <div class="wyb-inner">
+    <div class="wyb-quote__bar"></div>
+    <div class="wyb-quote__body">
+      <p class="wyb-quote__text">
+        When the water shifts from Atlantic navy to Bahamian turquoise and you can see thirty feet straight to the bottom — that's the moment the crossing stops being travel and becomes something else entirely.
+      </p>
+      <span class="wyb-quote__attr">Wonder Yachting · Miami to Bahamas Charter</span>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ WHY — asimétrico ════════════ -->
+<div class="wyb-why-section">
+  <div class="wyb-inner">
+    <div class="wyb-why__sticky wyb-fade">
+      <span class="wyb-why__big">5</span>
+      <h2 class="wyb-why__heading">Why a Private Yacht Is the Only Way</h2>
+      <p class="wyb-why__sub">No ferry. No resort. No compromises. Just you, your crew, and 50 miles of open ocean.</p>
+    </div>
+    <div class="wyb-stagger">
+      <div class="wyb-why__item">
+        <span class="wyb-why__num">1</span>
+        <div>
+          <span class="wyb-why__title">You Control the Itinerary Completely</span>
+          <p class="wyb-why__text">No ferry schedule. No group tour. You decide when to leave, where to anchor, how long to stay, and when to return. The Bahamas on a private charter is defined entirely by your preferences.</p>
+        </div>
+      </div>
+      <div class="wyb-why__item">
+        <span class="wyb-why__num">2</span>
+        <div>
+          <span class="wyb-why__title">Access to Places No Resort Can Reach</span>
+          <p class="wyb-why__text">Private sandbars, hidden coves, uninhabited cays — the most spectacular parts of the Bahamas only exist by sea. A private yacht gives you the version no brochure shows.</p>
+        </div>
+      </div>
+      <div class="wyb-why__item">
+        <span class="wyb-why__num">3</span>
+        <div>
+          <span class="wyb-why__title">The Crossing Itself Is the Experience</span>
+          <p class="wyb-why__text">Open ocean, flying fish alongside the hull, the horizon shifting from blue to turquoise — the Gulf Stream crossing is one of the most visually dramatic passages in the western hemisphere.</p>
+        </div>
+      </div>
+      <div class="wyb-why__item">
+        <span class="wyb-why__num">4</span>
+        <div>
+          <span class="wyb-why__title">Complete Privacy for Your Group</span>
+          <p class="wyb-why__text">Two people on a romantic escape or twelve friends celebrating a milestone — your charter is entirely private. Your crew, music, menu, and pace. No strangers. No compromise.</p>
+        </div>
+      </div>
+      <div class="wyb-why__item">
+        <span class="wyb-why__num">5</span>
+        <div>
+          <span class="wyb-why__title">A Professional Crew Handles Everything</span>
+          <p class="wyb-why__text">Wonder Yachting's captains have made this passage hundreds of times. You're not navigating — you're experiencing. Leave the seamanship to the professionals.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ ITINERARIO navy tabs ════════════ -->
+<div class="wyb-itinerary-section wyb-fade">
+  <div class="wyb-inner">
+    <span class="wyb-itinerary__label">Sample Itineraries</span>
+    <h2 class="wyb-itinerary__title">A Day in the Life —<br>Choose Your Crossing</h2>
+
+    <div class="wyb-tabs">
+      <button class="wyb-tab active" onclick="wybTab('bimini',this)">Bimini Day Trip</button>
+      <button class="wyb-tab" onclick="wybTab('nassau',this)">Nassau Weekend</button>
+      <button class="wyb-tab" onclick="wybTab('exumas',this)">Exumas Expedition</button>
+    </div>
+
+    <!-- BIMINI -->
+    <div id="wyb-bimini" class="wyb-panel active">
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">7 AM</span><span class="wyb-tl-loc">Miami</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Departure from Miami Beach Marina</span><p class="wyb-tl-text">Board your yacht. Crew has provisioned breakfast, beverages, and gear. The skyline fades behind you as you head southeast.</p></div></div>
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">9 AM</span><span class="wyb-tl-loc">Gulf Stream</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Gulf Stream Crossing</span><p class="wyb-tl-text">Deep Atlantic blue surrounds you. Dolphins often join here. Turquoise appears on the horizon — the Bahamas is close.</p></div></div>
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">11 AM</span><span class="wyb-tl-loc">Bimini</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Anchor in Bahamian Waters</span><p class="wyb-tl-text">Crystal water. 20-foot visibility to the bottom. Swim platform open. The moment that makes everything else feel ordinary.</p></div></div>
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">12 PM</span><span class="wyb-tl-loc">On Deck</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Swim, Snorkel & Lunch on Deck</span><p class="wyb-tl-text">Fresh seafood, tropical flavors, cold champagne. Paddleboard over a sandbar or recline in the Bahamian sun.</p></div></div>
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">3 PM</span><span class="wyb-tl-loc">Return</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Sunset Return to Miami</span><p class="wyb-tl-text">Back at the marina by early evening — sun-warmed, rested, and already planning the next one.</p></div></div>
+    </div>
+
+    <!-- NASSAU -->
+    <div id="wyb-nassau" class="wyb-panel">
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">Day 1</span><span class="wyb-tl-loc">Departure</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Miami → Bimini Overnight Stop</span><p class="wyb-tl-text">Depart at noon. Cross the Gulf Stream and anchor in Bimini for sunset. Dinner on deck under Bahamian stars.</p></div></div>
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">Day 2</span><span class="wyb-tl-loc">Nassau</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Bimini → Nassau · Marina Arrival</span><p class="wyb-tl-text">Morning cruise south. Arrive Nassau by midday. Clear customs. Explore Paradise Island, Cable Beach, and Old Town on foot.</p></div></div>
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">Day 3</span><span class="wyb-tl-loc">Nassau</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Nassau Day at Anchor · Sunset Dinner</span><p class="wyb-tl-text">Swimming from the yacht, boutique shopping, and an evening at one of Nassau's finest waterfront restaurants.</p></div></div>
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">Day 4</span><span class="wyb-tl-loc">Return</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Nassau → Miami Return Crossing</span><p class="wyb-tl-text">Depart early morning. The return crossing is often the calmest of the trip. Back in Miami by afternoon.</p></div></div>
+    </div>
+
+    <!-- EXUMAS -->
+    <div id="wyb-exumas" class="wyb-panel">
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">Day 1</span><span class="wyb-tl-loc">Miami</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Departure & Gulf Stream Crossing</span><p class="wyb-tl-text">Early departure, Bimini overnight stop. Full provisioning for 7 days at sea — your crew handles every detail.</p></div></div>
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">Days 2–3</span><span class="wyb-tl-loc">Nassau</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Nassau & Rose Island</span><p class="wyb-tl-text">Two nights anchored near Nassau. Rose Island's deserted beaches by day, Nassau's marina scene by night.</p></div></div>
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">Days 4–5</span><span class="wyb-tl-loc">Exumas</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Pig Beach & Compass Cay</span><p class="wyb-tl-text">Swimming pigs at Big Major Cay. Nurse shark feeding at Compass Cay. Snorkeling the Thunderball Grotto from the James Bond films.</p></div></div>
+      <div class="wyb-tl-item"><div class="wyb-tl-time"><span class="wyb-tl-hour">Days 6–7</span><span class="wyb-tl-loc">Return</span></div><div class="wyb-tl-body"><span class="wyb-tl-title">Staniel Cay & Return to Miami</span><p class="wyb-tl-text">Final night at Staniel Cay Yacht Club — the most legendary stop in the Exumas. Return to Miami with memories that last a lifetime.</p></div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════ PRO TIP ════════════ -->
+<div class="wyb-tip-section wyb-fade">
+  <div class="wyb-inner">
+    <span class="wyb-tip__icon">🧭</span>
+    <div>
+      <span class="wyb-tip__label">Captain's Advice</span>
+      <p class="wyb-tip__text">The best conditions for the Gulf Stream crossing are May through October with calm seas and early departures between 7–8 AM. Wonder Yachting monitors real-time weather and sea state to coordinate your optimal window — no guesswork, no risk.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ INCLUDES — alternado azul ════════════ -->
+<div class="wyb-includes-section wyb-fade">
+  <div class="wyb-inner">
+    <span class="wyb-includes__label">The Charter</span>
+    <h2 class="wyb-includes__title">Everything on Board.</h2>
+    <div class="wyb-inc-grid wyb-stagger">
+      <div class="wyb-inc">
+        <span class="wyb-inc__icon">⚓</span>
+        <span class="wyb-inc__title">Expert Captain & Crew</span>
+        <p class="wyb-inc__text">Certified for Bahamas crossings with hundreds of Gulf Stream passages logged and every detail managed.</p>
+      </div>
+      <div class="wyb-inc">
+        <span class="wyb-inc__icon">🥂</span>
+        <span class="wyb-inc__title">Premium Bar Service</span>
+        <p class="wyb-inc__text">Champagne, curated cocktails, and non-alcoholic options throughout your crossing.</p>
+      </div>
+      <div class="wyb-inc">
+        <span class="wyb-inc__icon">🍽️</span>
+        <span class="wyb-inc__title">Custom Catering</span>
+        <p class="wyb-inc__text">Fresh seafood, tropical menus, and custom provisioning tailored entirely to your group.</p>
+      </div>
+      <div class="wyb-inc">
+        <span class="wyb-inc__icon">🤿</span>
+        <span class="wyb-inc__title">Water Toys & Gear</span>
+        <p class="wyb-inc__text">Snorkeling gear, paddleboards, and a swim platform ready the moment you anchor in Bahamian waters.</p>
+      </div>
+      <div class="wyb-inc">
+        <span class="wyb-inc__icon">🎵</span>
+        <span class="wyb-inc__title">Premium Sound System</span>
+        <p class="wyb-inc__text">Your playlist everywhere on the vessel — cockpit, sundeck, and interior lounge.</p>
+      </div>
+      <div class="wyb-inc">
+        <span class="wyb-inc__icon">🏠</span>
+        <span class="wyb-inc__title">Luxury Interior</span>
+        <p class="wyb-inc__text">Climate-controlled cabins, lounge spaces, and privacy when the open sea sun demands a retreat.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════ CTA FINAL ════════════ -->
+<div class="wyb-cta-section wyb-fade">
+  <div class="wyb-inner">
+    <span class="wyb-cta__eyebrow">Wonder Yachting · Miami</span>
+    <h2 class="wyb-cta__title">
+      The Bahamas Is Waiting.<br><em>Miami Is Where You Board.</em>
+    </h2>
+    <span class="wyb-cta__sub">
+      Paradise is 50 miles from your doorstep. All it takes is the right yacht, the right crew, and the decision to stop dreaming about the Bahamas and start sailing toward it.
+    </span>
+    <span class="wyb-cta__hi">Your private charter. Your crossing. Your Bahamas.</span>
+    <div class="wyb-btns">
+      <a href="https://wonderyachting.com/miami-yacht-rentals-luxury-yacht-events-wonder-yachting/"
+         class="wyb-btn wyb-btn--gold">Explore the Fleet &nbsp;&#8594;</a>
+      <a href="https://wonderyachting.com/corporate-events-3/"
+         class="wyb-btn wyb-btn--outline">Book a Charter &nbsp;&#8594;</a>
+    </div>
+  </div>
+</div>
+
+</div><!-- /wyb-wrap -->
+
+<script>
+(function(){
+  /* Scroll reveal */
+  var els = document.querySelectorAll('.wyb-fade, .wyb-stagger');
+  if(!els.length) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  },{threshold:0.07});
+  els.forEach(function(el){ io.observe(el); });
+
+  /* Tabs itinerario */
+  window.wybTab = function(id, btn){
+    document.querySelectorAll('.wyb-panel').forEach(function(p){ p.classList.remove('active'); });
+    document.querySelectorAll('.wyb-tab').forEach(function(t){ t.classList.remove('active'); });
+    var p = document.getElementById('wyb-'+id);
+    if(p) p.classList.add('active');
+    if(btn) btn.classList.add('active');
+  };
+})();
+</script>

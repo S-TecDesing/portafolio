@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Activos Girardot - Proyecto Final</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Animación de Fondo */
+        @keyframes gradient {
+            0% { background-position: 100% 50%; }
+            50% { background-position: 100% 100%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        body {
+            /* Fondo limpio con gradiente suave (Colores Girardot: Blanco, Verde claro, Rojo claro) */
+            background-image: url("https://barbarogirardot.com/wp-content/uploads/2022/04/2440-scaled.jpg");
+  
+            
+            /* 'fixed' hace que el fondo se quede quieto mientras el contenido se mueve al hacer scroll, 
+               creando un efecto de profundidad agradable */
+            background-attachment: fixed; 
+            
+            /* Animación de cambio de colores lenta y sutil */
+            animation: gradient 15s ease infinite;
+            
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+        }
+
+        @keyframes moveBackground {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 400px 400px; }
+        }
+
+        .glass-panel {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            width: 100%;
+        }
+
+        .hover-scale {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-scale:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- HEADER -->
+    <header class="bg-white shadow-lg border-b-4 relative z-20" style="border-color: #02542D;">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center flex-wrap gap-4">
+                <div class="flex-1">
+                    <h1 class="text-2xl font-bold flex items-center gap-2" style="color: #C00F0C;">
+                        <i data-lucide="database" class="w-8 h-8" style="color: #02542D;"></i>
+                        Panel de Activos Girardot
+                    </h1>
+                    <p class="text-gray-600 text-sm mt-1 font-medium">Proyecto Final: ETL y Visualización</p>
+                </div>
+                
+                <div class="flex items-center gap-6">
+                    <div class="px-4 py-2 rounded-lg text-sm text-center border bg-gray-50 shadow-sm">
+                        <span id="total-count-header" class="block font-bold text-xl" style="color: #C00F0C;">0</span>
+                        <span class="text-gray-500 text-xs">Registros</span>
+                    </div>
+                    <!-- Logo Alcaldía (Usa una imagen local o URL válida) -->
+                    <img src="./logo alcaldia.png" 
+                         onerror="this.style.display='none'"
+                         alt="Alcaldía de Girardot" 
+                         class="h-16 w-auto object-contain hover:scale-105 transition-transform duration-300">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ALERTAS -->
+    <div id="offline-alert" class="hidden bg-amber-100 border-b border-amber-200 text-amber-800 px-4 py-2 text-sm text-center flex justify-center items-center gap-2 relative z-20 animate-pulse">
+        <i data-lucide="wifi-off" class="w-4 h-4"></i>
+        <strong>Modo Offline:</strong> Mostrando datos locales debido a error de conexión con Datos.gov.co
+    </div>
+
+    <!-- NAVEGACIÓN -->
+    <nav class="bg-white/90 backdrop-blur-sm shadow sticky top-0 z-10 border-b border-gray-200">
+        <div class="container mx-auto px-4">
+            <div class="flex gap-6 overflow-x-auto">
+                <button onclick="switchTab('dashboard')" id="btn-dashboard" class="py-4 px-2 border-b-2 font-medium flex items-center gap-2 transition whitespace-nowrap text-[#C00F0C] border-[#C00F0C]">
+                    <i data-lucide="activity" class="w-4 h-4"></i> Dashboard
+                </button>
+                <button onclick="switchTab('etl')" id="btn-etl" class="py-4 px-2 border-b-2 font-medium flex items-center gap-2 transition whitespace-nowrap text-gray-500 border-transparent hover:text-gray-700">
+                    <i data-lucide="layers" class="w-4 h-4"></i> Reporte ETL
+                </button>
+                <button onclick="switchTab('table')" id="btn-table" class="py-4 px-2 border-b-2 font-medium flex items-center gap-2 transition whitespace-nowrap text-gray-500 border-transparent hover:text-gray-700">
+                    <i data-lucide="table" class="w-4 h-4"></i> Tabla de Datos
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container mx-auto px-4 py-8 flex-grow relative z-0">
+        
+        <!-- LOADER (Centrado) -->
+        <div id="loader" class="fixed inset-0 bg-white/80 z-50 flex flex-col items-center justify-center">
+            <i data-lucide="loader-2" class="w-16 h-16 text-red-600 animate-spin mb-4"></i>
+            <h2 class="text-xl font-bold text-gray-800">Conectando con Datos Abiertos...</h2>
+            <p class="text-sm text-gray-500 mt-2">Por favor espere</p>
+        </div>
+
+        <!-- VISTA DASHBOARD -->
+        <div id="view-dashboard" class="grid grid-cols-1 lg:grid-cols-2 gap-8 animate-fade-in">
+            
+            <!-- Gráfica 1: Formatos -->
+            <div class="glass-panel p-6 rounded-xl shadow-md border-t-4 hover-scale group" style="border-color: #C00F0C;">
+                <h3 class="text-lg font-bold mb-4 flex items-center gap-2 group-hover:underline decoration-red-500 underline-offset-4" style="color: #C00F0C;">
+                    <i data-lucide="file-text" class="w-5 h-5"></i> Formatos Predominantes
+                </h3>
+                <p class="text-xs text-gray-500 mb-2 italic text-right">Haz clic en una barra para ver detalles</p>
+                <div class="chart-container">
+                    <canvas id="chartFormatos"></canvas>
+                </div>
+            </div>
+
+            <!-- Gráfica 2: Idiomas -->
+            <div class="glass-panel p-6 rounded-xl shadow-md border-t-4 hover-scale group" style="border-color: #C00F0C;">
+                <h3 class="text-lg font-bold mb-4 flex items-center gap-2 group-hover:underline decoration-red-500 underline-offset-4" style="color: #C00F0C;">
+                    <i data-lucide="globe" class="w-5 h-5"></i> Distribución por Idioma
+                </h3>
+                <p class="text-xs text-gray-500 mb-2 italic text-right">Haz clic en un color para ver detalles</p>
+                <div class="chart-container">
+                    <canvas id="chartIdiomas"></canvas>
+                </div>
+            </div>
+
+            <!-- Gráfica 3: Responsables -->
+            <div class="glass-panel p-6 rounded-xl shadow-md border-t-4 col-span-1 lg:col-span-2 hover-scale group" style="border-color: #02542D;">
+                <h3 class="text-lg font-bold mb-4 flex items-center gap-2 group-hover:underline decoration-green-500 underline-offset-4" style="color: #02542D;">
+                    <i data-lucide="users" class="w-5 h-5"></i> Distribución por Responsable / Dependencia
+                </h3>
+                <p class="text-xs text-gray-500 mb-2 italic text-right">Haz clic en un punto para filtrar</p>
+                <div class="chart-container">
+                    <canvas id="chartResponsables"></canvas>
+                </div>
+            </div>
+
+            <!-- KPIs -->
+            <div class="col-span-1 lg:col-span-2 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="text-white p-6 rounded-xl shadow-md border-2 hover-scale" style="background-color: #C00F0C; border-color: #A00C0A;">
+                    <h4 class="text-red-100 text-sm font-medium uppercase border-b border-red-400 pb-2 mb-2">Total Registros</h4>
+                    <div class="flex justify-between items-end">
+                        <span id="kpi-total" class="text-4xl font-bold">0</span>
+                        <i data-lucide="database" class="opacity-50 w-8 h-8"></i>
+                    </div>
+                </div>
+                <div class="text-gray-800 p-6 rounded-xl shadow-md border-2 glass-panel hover-scale" style="border-color: #ccc;">
+                    <h4 class="text-gray-500 text-sm font-medium uppercase border-b border-gray-200 pb-2 mb-2">Formatos Únicos</h4>
+                    <div class="flex justify-between items-end">
+                        <span id="kpi-formatos" class="text-4xl font-bold" style="color: #C00F0C;">0</span>
+                        <i data-lucide="file-text" class="text-gray-400 w-8 h-8"></i>
+                    </div>
+                </div>
+                <div class="text-white p-6 rounded-xl shadow-md border-2 hover-scale" style="background-color: #02542D; border-color: #014022;">
+                    <h4 class="text-green-100 text-sm font-medium uppercase border-b border-green-400 pb-2 mb-2">Áreas Resp.</h4>
+                    <div class="flex justify-between items-end">
+                        <span id="kpi-areas" class="text-4xl font-bold">0</span>
+                        <i data-lucide="briefcase" class="opacity-50 w-8 h-8"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VISTA ETL -->
+        <div id="view-etl" class="hidden space-y-6">
+            <div class="bg-white/90 backdrop-blur-md p-6 rounded-xl shadow-sm border border-slate-200">
+                <h2 class="text-xl font-bold mb-4" style="color: #C00F0C;">Proceso de Limpieza (ETL)</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-gray-50/80 p-4 rounded border border-gray-200">
+                        <h4 class="font-bold text-red-500 mb-2 flex items-center gap-2"><i data-lucide="alert-circle" class="w-4 h-4"></i> Raw Data (Original)</h4>
+                        <pre class="text-xs overflow-auto max-h-40 text-gray-600 bg-gray-100/50 p-2 rounded">
+{
+  "nombre_o_t_tulo_de_la": "  inventario anual ",
+  "nombre_del_responsable_de": "gerencia admin",
+  "formato": "XLSX"
+}</pre>
+                    </div>
+                    <div class="bg-green-50/80 p-4 rounded border border-green-200">
+                        <h4 class="font-bold mb-2 flex items-center gap-2" style="color: #02542D;"><i data-lucide="check-circle" class="w-4 h-4"></i> Clean Data (Transformada)</h4>
+                        <pre class="text-xs overflow-auto max-h-40 bg-green-100/50 p-2 rounded" style="color: #02542D;">
+{
+  "titulo": "Inventario anual",
+  "responsable": "Gerencia admin",
+  "formato": "EXCEL"
+}</pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VISTA TABLA -->
+        <div id="view-table" class="hidden">
+            <div class="bg-white/90 backdrop-blur rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div id="filter-bar" class="hidden bg-yellow-50 p-4 border-b border-yellow-200 flex justify-between items-center">
+                    <div class="flex items-center gap-2 text-yellow-800">
+                        <i data-lucide="filter" class="w-4 h-4"></i>
+                        <span class="font-semibold">Filtrado por:</span>
+                        <span id="filter-display" class="bg-white px-2 py-0.5 rounded border border-yellow-300 font-bold"></span>
+                    </div>
+                    <button onclick="clearFilter()" class="flex items-center gap-1 text-sm bg-white border border-gray-300 px-3 py-1 rounded hover:bg-gray-100 transition">
+                        <i data-lucide="x" class="w-3 h-3"></i> Quitar Filtro
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class="text-xs text-white uppercase border-b" style="background-color: #C00F0C; border-color: #A00C0A;">
+                            <tr>
+                                <th class="px-4 py-3 w-10">#</th>
+                                <th class="px-6 py-3">Título</th>
+                                <th class="px-6 py-3">Formato</th>
+                                <th class="px-6 py-3">Fecha</th>
+                                <th class="px-6 py-3">Responsable</th>
+                                <th class="px-6 py-3">Cargo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body"></tbody>
+                    </table>
+                </div>
+                <div class="p-4 bg-gray-50/80 text-xs text-gray-500 text-center border-t">
+                    Total: <span id="table-count">0</span>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // --- CONFIGURACIÓN ---
+        const API_URL = "https://www.datos.gov.co/resource/3k8m-4dch.json?$limit=1000";
+        const TIMEOUT_MS = 3000; // 3 segundos máximo de espera antes de usar MOCK DATA
+        
+        // Colores
+        const COL_ROJO = '#C00F0C';
+        const COL_VERDE = '#02542D';
+        const GIRARDOT_PALETTE = [COL_ROJO, COL_VERDE, '#9CA3AF', '#A00C0A', '#014022', '#D1D5DB'];
+
+        // --- DATOS DE RESPALDO (A Prueba de Fallos) ---
+        const MOCK_DATA = [
+          { "nombre_o_t_tulo_de_la": "Base de Datos de Activos", "idioma": "Español", "formato": "CSV", "fecha_de_generaci_n_de_la": "2023-05-10", "frecuencia_de_actualizaci": "Mensual", "nombre_del_responsable_de": "Gestión Humana", "nombre_del_responsable_de_1": "Analista" },
+          { "nombre_o_t_tulo_de_la": "Inventario 2022", "idioma": "ESPAÑOL", "formato": "XLSX", "fecha_de_generaci_n_de_la": "2022-01-15", "frecuencia_de_actualizaci": "Anual", "nombre_del_responsable_de": "Gerencia Administrativa", "nombre_del_responsable_de_1": "Coordinadora" },
+          { "nombre_o_t_tulo_de_la": "Reporte Financiero Q1", "idioma": "Inglés", "formato": "PDF", "fecha_de_generaci_n_de_la": "2023-03-20", "frecuencia_de_actualizaci": "Trimestral", "nombre_del_responsable_de": "Contabilidad", "nombre_del_responsable_de_1": "Contador" },
+          { "nombre_o_t_tulo_de_la": "ACTIVOS FIJOS", "idioma": "español", "formato": "Excel", "fecha_de_generaci_n_de_la": "2023-06-01", "frecuencia_de_actualizaci": "Semestral", "nombre_del_responsable_de": "Gerencia Administrativa", "nombre_del_responsable_de_1": "Gerente" },
+          { "nombre_o_t_tulo_de_la": "Plan de Acción", "idioma": "Español", "formato": "DOCX", "fecha_de_generaci_n_de_la": "2023-01-10", "frecuencia_de_actualizaci": "Anual", "nombre_del_responsable_de": "Planeación", "nombre_del_responsable_de_1": "Director" },
+          { "nombre_o_t_tulo_de_la": "Encuesta Satisfacción", "idioma": "Español", "formato": "CSV", "fecha_de_generaci_n_de_la": "2023-09-01", "frecuencia_de_actualizaci": "Mensual", "nombre_del_responsable_de": "Servicio al Cliente", "nombre_del_responsable_de_1": "Líder" }
+        ];
+
+        let allData = [];
+        let filteredData = [];
+        let charts = {};
+
+        // --- INICIALIZACIÓN ROBUSTA ---
+        async function initApp() {
+            const loader = document.getElementById('loader');
+            
+            try {
+                // Fetch con Timeout (Para no esperar eternamente)
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), TIMEOUT_MS);
+
+                const response = await fetch(API_URL, { signal: controller.signal });
+                clearTimeout(timeoutId);
+
+                if (!response.ok) throw new Error("Error HTTP " + response.status);
+                
+                const json = await response.json();
+                if (!Array.isArray(json) || json.length === 0) throw new Error("Datos vacíos o inválidos");
+
+                allData = processData(json);
+                console.log("Carga Exitosa: API");
+
+            } catch (err) {
+                console.warn("Fallo de API (" + err.message + "). Usando MOCK DATA.");
+                document.getElementById('offline-alert').classList.remove('hidden');
+                allData = processData(MOCK_DATA);
+            } finally {
+                // RENDERIZADO GARANTIZADO
+                loader.classList.add('hidden'); // Ocultar loader pase lo que pase
+                filteredData = [...allData];
+                
+                updateKPIs();
+                
+                // Esperar un frame para renderizar gráficos
+                requestAnimationFrame(() => {
+                    renderCharts();
+                    lucide.createIcons();
+                });
+            }
+        }
+
+        // --- PROCESAMIENTO ETL ---
+        function processData(data) {
+            return data.map((item, index) => {
+                const cleanTitle = (item.nombre_o_t_tulo_de_la || 'Sin Título').trim();
+                
+                let cleanLang = (item.idioma || 'DESCONOCIDO').toUpperCase();
+                if (cleanLang.includes('ES') || cleanLang.includes('SPA')) cleanLang = 'ESPAÑOL';
+                else if (cleanLang.includes('EN') || cleanLang.includes('ING')) cleanLang = 'INGLÉS';
+
+                let cleanFormat = (item.formato || 'OTRO').toUpperCase();
+                if (cleanFormat.includes('XLS') || cleanFormat.includes('EXCEL')) cleanFormat = 'EXCEL';
+                else if (cleanFormat.includes('DOC')) cleanFormat = 'WORD';
+                else if (cleanFormat.includes('PDF')) cleanFormat = 'PDF';
+                else if (cleanFormat.includes('CSV')) cleanFormat = 'CSV';
+
+                let responsable = (item.nombre_del_responsable_de || 'No Identificado').toLowerCase();
+                // Capitalizar primera letra
+                responsable = responsable.charAt(0).toUpperCase() + responsable.slice(1);
+
+                return {
+                    id: index + 1,
+                    titulo: cleanTitle,
+                    idioma: cleanLang,
+                    formato: cleanFormat,
+                    fecha: item.fecha_de_generaci_n_de_la ? item.fecha_de_generaci_n_de_la.split('T')[0] : 'N/A',
+                    responsable: responsable,
+                    cargo: item.nombre_del_responsable_de_1 || 'N/A'
+                };
+            });
+        }
+
+        // --- UI & TABS ---
+        function switchTab(tab) {
+            ['dashboard', 'etl', 'table'].forEach(t => {
+                document.getElementById(`view-${t}`).classList.add('hidden');
+                document.getElementById(`btn-${t}`).classList.replace('text-[#C00F0C]', 'text-gray-500');
+                document.getElementById(`btn-${t}`).classList.replace('border-[#C00F0C]', 'border-transparent');
+            });
+            document.getElementById(`view-${tab}`).classList.remove('hidden');
+            document.getElementById(`btn-${tab}`).classList.replace('text-gray-500', 'text-[#C00F0C]');
+            document.getElementById(`btn-${tab}`).classList.replace('border-transparent', 'border-[#C00F0C]');
+            
+            if (tab === 'table') renderTable();
+        }
+
+        function updateKPIs() {
+            document.getElementById('total-count-header').innerText = allData.length;
+            document.getElementById('kpi-total').innerText = allData.length;
+            document.getElementById('kpi-formatos').innerText = new Set(allData.map(d => d.formato)).size;
+            document.getElementById('kpi-areas').innerText = new Set(allData.map(d => d.responsable)).size;
+        }
+
+        // --- GRÁFICOS ---
+        function getStats(key) {
+            const counts = {};
+            allData.forEach(d => counts[d[key]] = (counts[d[key]] || 0) + 1);
+            return Object.entries(counts).sort((a,b) => b[1] - a[1]);
+        }
+
+        function renderCharts() {
+            if (typeof Chart === 'undefined') return;
+
+            // Limpiar anteriores
+            if (charts.fmt) charts.fmt.destroy();
+            if (charts.lang) charts.lang.destroy();
+            if (charts.resp) charts.resp.destroy();
+
+            // 1. Formatos
+            const fmtData = getStats('formato').slice(0, 6);
+            charts.fmt = new Chart(document.getElementById('chartFormatos'), {
+                type: 'bar',
+                data: {
+                    labels: fmtData.map(d => d[0]),
+                    datasets: [{ data: fmtData.map(d => d[1]), backgroundColor: COL_ROJO, borderRadius: 4 }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    plugins: { legend: { display: false } },
+                    maintainAspectRatio: false,
+                    onClick: (e, el) => { if(el.length) applyFilter('formato', fmtData[el[0].index][0]); }
+                }
+            });
+
+            // 2. Idiomas
+            const langData = getStats('idioma');
+            charts.lang = new Chart(document.getElementById('chartIdiomas'), {
+                type: 'pie',
+                data: {
+                    labels: langData.map(d => d[0]),
+                    datasets: [{ data: langData.map(d => d[1]), backgroundColor: GIRARDOT_PALETTE }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    onClick: (e, el) => { if(el.length) applyFilter('idioma', langData[el[0].index][0]); }
+                }
+            });
+
+            // 3. Responsables
+            const respData = getStats('responsable').slice(0, 10);
+            charts.resp = new Chart(document.getElementById('chartResponsables'), {
+                type: 'line',
+                data: {
+                    labels: respData.map(d => d[0]),
+                    datasets: [{
+                        label: 'Activos',
+                        data: respData.map(d => d[1]),
+                        borderColor: COL_VERDE,
+                        backgroundColor: COL_VERDE,
+                        tension: 0.3
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { x: { ticks: { maxRotation: 45, minRotation: 45 } } },
+                    onClick: (e, el) => { if(el.length) applyFilter('responsable', respData[el[0].index][0]); }
+                }
+            });
+        }
+
+        // --- FILTROS Y TABLA ---
+        function applyFilter(key, val) {
+            filteredData = allData.filter(d => d[key] === val);
+            document.getElementById('filter-bar').classList.remove('hidden');
+            document.getElementById('filter-display').innerText = `${key}: ${val}`;
+            switchTab('table');
+        }
+
+        function clearFilter() {
+            filteredData = [...allData];
+            document.getElementById('filter-bar').classList.add('hidden');
+            renderTable();
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('table-body');
+            tbody.innerHTML = '';
+            document.getElementById('table-count').innerText = filteredData.length;
+
+            filteredData.slice(0, 50).forEach(d => {
+                const tr = document.createElement('tr');
+                tr.className = "bg-white/60 border-b hover:bg-white/90 transition";
+                tr.innerHTML = `
+                    <td class="px-4 py-3 font-bold text-center text-gray-500">${d.id}</td>
+                    <td class="px-6 py-3 font-medium">${d.titulo}</td>
+                    <td class="px-6 py-3"><span class="px-2 py-1 text-xs rounded border text-[#C00F0C] border-[#C00F0C] bg-red-50">${d.formato}</span></td>
+                    <td class="px-6 py-3 text-sm text-gray-600">${d.fecha}</td>
+                    <td class="px-6 py-3 text-sm">${d.responsable}</td>
+                    <td class="px-6 py-3 text-sm text-gray-500">${d.cargo}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Arrancar
+        window.addEventListener('load', initApp);
+
+    </script>
+</body>
+</html>

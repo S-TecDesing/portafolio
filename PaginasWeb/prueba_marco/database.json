@@ -1,0 +1,117 @@
+{
+    "attendance": [],
+    "classrooms": {
+        "AUDITORIOA": {
+            "id": "AUDITORIOA",
+            "name": "Auditorio Principal"
+        },
+        "SALON501": {
+            "id": "SALON501",
+            "name": "Salón 501 - Bloque C"
+        }
+    },
+    "events": {
+        "EVT01": {
+            "creatorId": "202",
+            "date": "2025-10-20",
+            "description": "Presentación de proyectos.",
+            "id": "EVT01",
+            "link": "https://www.google.com",
+            "name": "Feria de Innovación 2025",
+            "objective": "Fomentar la creatividad.",
+            "place": "Auditorio Principal",
+            "time": "09:00"
+        },
+        "EVT02": {
+            "creatorId": "101",
+            "date": "2025-11-05",
+            "description": "Charla sobre el futuro de la IA.",
+            "id": "EVT02",
+            "link": "https://www.google.com",
+            "name": "Conferencia de IA",
+            "objective": "Explorar nuevas tecnologías.",
+            "place": "Salón 404",
+            "time": "14:30"
+        },
+        "EVT5955": {
+            "creatorId": "101",
+            "date": "2025-11-25",
+            "description": "metese",
+            "id": "EVT5955",
+            "link": "www.youtube.com",
+            "name": "yutu",
+            "objective": "suscirbitet",
+            "place": "Internet",
+            "time": "19:21"
+        },
+        "EVT1913": {
+            "name": "aulas",
+            "date": "2025-11-26",
+            "time": "18:28",
+            "place": "204",
+            "link": "https://presencial.aulasuniminuto.edu.co/login/index.php",
+            "description": "imwaodima",
+            "objective": "oiamdawid",
+            "creatorId": "101",
+            "id": "EVT1913"
+        }
+    },
+    "users": {
+        "101": {
+            "email": "carlos.roa@uniminuto.edu",
+            "id": "101",
+            "name": "Carlos Roa",
+            "password": "123",
+            "position": "Rector",
+            "program": "N/A",
+            "role": "admin",
+            "status": "active"
+        },
+        "202": {
+            "email": "diana.c@uniminuto.edu",
+            "id": "202",
+            "name": "Diana Cardenas",
+            "password": "123",
+            "position": "Coordinadora Académica",
+            "program": "N/A",
+            "role": "coordinator",
+            "status": "active"
+        },
+        "303": {
+            "email": "sofia.p@uniminuto.edu.co",
+            "id": "303",
+            "name": "Sofia Perez",
+            "password": "123",
+            "program": "Ingeniería de Software",
+            "role": "student",
+            "status": "active"
+        },
+        "404": {
+            "email": "andres.m@uniminuto.edu.co",
+            "id": "404",
+            "name": "Andrés Mora",
+            "password": "123",
+            "program": "Comunicación Social",
+            "role": "student",
+            "status": "active"
+        },
+        "3098": {
+            "email": "dayanna.@uniminuto.edu.co",
+            "id": "3098",
+            "name": "dayanna",
+            "password": "123",
+            "program": "SIstemas",
+            "role": "student",
+            "status": "active"
+        },
+        "4908": {
+            "email": "jhohan@uniminuto.edu.co",
+            "id": "4908",
+            "name": "Jhohan",
+            "password": "123",
+            "program": "SIstemas",
+            "role": "student",
+            "status": "active"
+        }
+    }
+}

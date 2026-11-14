@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Casos COVID-19 Colombia</title>
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+<style>
+  body {
+    font-family: "Segoe UI", sans-serif;
+    background: #f9fafc;
+    color: #333;
+    margin: 0;
+    padding: 0;
+  }
+  header {
+    text-align: center;
+    padding: 20px;
+    background: #eef2f7;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  }
+  header h1 {
+    margin: 0;
+    color: #2c3e50;
+  }
+  .dashboard {
+    max-width: 1300px;
+    margin: 20px auto;
+    padding: 0 15px;
+  }
+  .summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+  .card {
+    padding: 15px;
+    border-radius: 12px;
+    color: #fff;
+    text-align: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+  .blue { background: #3498db; }
+  .green { background: #2ecc71; }
+  .red { background: #e74c3c; }
+  .gray { background: #95a5a6; }
+  .map-container {
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  #map {
+    width: 100%;
+    height: 450px;
+  }
+  .charts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+  }
+  .chart-box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+  }
+  select, input {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+  }
+  th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+  }
+  th {
+    background: #f4f6f9;
+    color: #333;
+  }
+  tr:hover {
+    background: #f0f8ff;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>Casos COVID-19 en Colombia</h1>
+    <p>Datos en tiempo real desde Datos Abiertos del Gobierno</p>
+  </header>
+  <div class="dashboard">
+    <div class="summary">
+      <div class="card blue">Total casos<br><span id="totalCasos">0</span></div>
+      <div class="card green">Recuperados<br><span id="recuperados">0</span></div>
+      <div class="card red">Fallecidos<br><span id="fallecidos">0</span></div>
+      <div class="card gray">Activos<br><span id="activos">0</span></div>
+    </div>
+
+    <div class="map-container">
+      <div id="map"></div>
+    </div>
+
+    <div class="charts">
+      <div class="chart-box"><div id="piechart"></div></div>
+      <div class="chart-box"><div id="barchart"></div></div>
+    </div>
+
+    <div class="filters">
+      <select id="departamentoSelect"><option value="">Todos los departamentos</option></select>
+      <select id="municipioSelect"><option value="">Todos los municipios</option></select>
+      <input type="text" id="buscarInput" placeholder="Buscar ciudad o palabra clave...">
+    </div>
+
+    <table id="tablaCasos">
+      <thead>
+        <tr><th>Fecha</th><th>Departamento</th><th>Ciudad</th><th>Edad</th><th>Sexo</th><th>Estado</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+
+<script>
+const apiUrl = "https://www.datos.gov.co/resource/gt2j-8ykr.json?$limit=5000";
+
+let casos = [];
+let map, markers = [];
+let departamentos = new Set();
+let municipios = new Set();
+
+// Cargar Google Charts
+google.charts.load("current", { packages: ["corechart"] });
+google.charts.setOnLoadCallback(inicializar);
+
+async function inicializar() {
+  const res = await fetch(apiUrl);
+  casos = await res.json();
+  casos = casos.filter(c => c.departamento_nom && c.ciudad_municipio_nom);
+  
+  actualizarFiltros();
+  cargarMapa();
+  actualizarTabla();
+  actualizarResumen();
+  dibujarGraficos();
+}
+
+function actualizarFiltros() {
+  const depSel = document.getElementById("departamentoSelect");
+  const munSel = document.getElementById("municipioSelect");
+  
+  casos.forEach(c => {
+    departamentos.add(c.departamento_nom);
+    municipios.add(c.ciudad_municipio_nom);
+  });
+  
+  departamentos = Array.from(departamentos).sort();
+  municipios = Array.from(municipios).sort();
+  
+  departamentos.forEach(dep => {
+    const opt = document.createElement("option");
+    opt.value = dep; opt.textContent = dep;
+    depSel.appendChild(opt);
+  });
+  
+  municipios.forEach(mun => {
+    const opt = document.createElement("option");
+    opt.value = mun; opt.textContent = mun;
+    munSel.appendChild(opt);
+  });
+
+  depSel.addEventListener("change", actualizarTabla);
+  munSel.addEventListener("change", actualizarTabla);
+  document.getElementById("buscarInput").addEventListener("input", actualizarTabla);
+}
+
+function cargarMapa() {
+  map = L.map("map").setView([4.6, -74.1], 6);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 10,
+    minZoom: 5,
+  }).addTo(map);
+}
+
+function actualizarTabla() {
+  const dep = document.getElementById("departamentoSelect").value.toLowerCase();
+  const mun = document.getElementById("municipioSelect").value.toLowerCase();
+  const buscar = document.getElementById("buscarInput").value.toLowerCase();
+  
+  const tbody = document.querySelector("#tablaCasos tbody");
+  tbody.innerHTML = "";
+  markers.forEach(m => map.removeLayer(m));
+  markers = [];
+  
+  const filtrados = casos.filter(c =>
+    (!dep || c.departamento_nom.toLowerCase() === dep) &&
+    (!mun || c.ciudad_municipio_nom.toLowerCase() === mun) &&
+    (!buscar || c.ciudad_municipio_nom.toLowerCase().includes(buscar) || c.departamento_nom.toLowerCase().includes(buscar))
+  );
+
+  filtrados.slice(0, 200).forEach(c => {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td>${c.fecha_reporte_web || ""}</td>
+                    <td>${c.departamento_nom}</td>
+                    <td>${c.ciudad_municipio_nom}</td>
+                    <td>${c.edad || ""}</td>
+                    <td>${c.sexo || ""}</td>
+                    <td>${c.estado || ""}</td>`;
+    tr.addEventListener("click", () => centrarMapa(c));
+    tbody.appendChild(tr);
+  });
+
+  actualizarResumen(filtrados);
+  dibujarGraficos(filtrados);
+}
+
+function centrarMapa(caso) {
+  if (!caso.ciudad_municipio_nom) return;
+  fetch(`https://nominatim.openstreetmap.org/search?city=${caso.ciudad_municipio_nom}&country=Colombia&format=json`)
+    .then(r => r.json())
+    .then(data => {
+      if (data && data[0]) {
+        const lat = data[0].lat, lon = data[0].lon;
+        const marker = L.circleMarker([lat, lon], { color: "red", radius: 8 }).addTo(map);
+        markers.push(marker);
+        map.setView([lat, lon], 8);
+      }
+    });
+}
+
+function actualizarResumen(filtrados = casos) {
+  document.getElementById("totalCasos").textContent = filtrados.length;
+  document.getElementById("recuperados").textContent = filtrados.filter(c => c.recuperado === "Recuperado").length;
+  document.getElementById("fallecidos").textContent = filtrados.filter(c => c.estado === "Fallecido").length;
+  document.getElementById("activos").textContent = filtrados.filter(c => c.recuperado === "Activo").length;
+}
+
+function dibujarGraficos(filtrados = casos) {
+  const estadoCounts = {};
+  filtrados.forEach(c => {
+    const est = c.estado || "Desconocido";
+    estadoCounts[est] = (estadoCounts[est] || 0) + 1;
+  });
+  const dataPie = [["Estado", "Casos"]];
+  for (const [k,v] of Object.entries(estadoCounts)) dataPie.push([k, v]);
+  const pie = google.visualization.arrayToDataTable(dataPie);
+  new google.visualization.PieChart(document.getElementById("piechart")).draw(pie, { title: "Casos por estado", pieHole: 0.3, colors:["#3498db","#2ecc71","#e74c3c","#f1c40f","#9b59b6"] });
+
+  const depCounts = {};
+  filtrados.forEach(c => {
+    const dep = c.departamento_nom || "Desconocido";
+    depCounts[dep] = (depCounts[dep] || 0) + 1;
+  });
+  const topDeps = Object.entries(depCounts).sort((a,b)=>b[1]-a[1]).slice(0,12);
+  const dataBar = [["Departamento", "Casos"], ...topDeps];
+  const bar = google.visualization.arrayToDataTable(dataBar);
+  new google.visualization.ColumnChart(document.getElementById("barchart")).draw(bar, { title: "Top 12 Departamentos", colors:["#3498db"], legend:{position:"none"} });
+}
+</script>
+</body>
+</html>

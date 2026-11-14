@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Turismo Girardot — Ciudad de las Acacias</title>
+  <meta name="description" content="Descubre Girardot: historia, río Magdalena, gastronomía y los lugares imprescindibles para visitar." />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("tgt-theme");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./Css/Theme.css" />
+  <link rel="stylesheet" href="./Css/TurismoGT.css" />
+  <link rel="stylesheet" href="./Css/TeOfrecemos.Css" />
+  <link rel="stylesheet" href="./Css/Recomendaciones.css" />
+  <link rel="stylesheet" href="./Css/Contactanos.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="./Css/PieDePagina.css" />
+</head>
+<body>
+  <div class="institutional-bar" aria-hidden="true"></div>
+  <button class="theme-toggle" type="button" aria-label="Cambiar tema">🌙</button>
+
+  <header>
+    <div class="logo">
+      <img src="./Imagenes/Logo.png" alt="Logo Turismo Girardot" />
+    </div>
+    <nav>
+      <ul>
+        <li><a href="./index.html" class="active">Inicio</a></li>
+        <li><a href="./Paginas/HistoriaGirardot.html">Historia</a></li>
+        <li><a href="./Paginas/VisitaGirardot.html">Turismo</a></li>
+        <li><a href="./Paginas/Localizate.html">Comenta</a></li>
+        <li><a href="./Paginas/Localizate.html">Localízate</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <div class="text">
+          <p class="hero-kicker">Ciudad de las Acacias · Cundinamarca</p>
+          <h1><span class="hero-line hero-line-1">Turismo</span><span class="hero-line hero-line-2">Girardot</span></h1>
+          <p class="hero-desc">
+            Sol todo el año, el río Magdalena a tus pies y una historia ferroviaria que
+            marcó al país. Ven a descubrir por qué Girardot enamora.
+          </p>
+          <div class="hero-chips">
+            <span class="chip">☀️ Clima cálido</span>
+            <span class="chip">🌊 Río Magdalena</span>
+            <span class="chip">🚂 Historia viva</span>
+          </div>
+          <div class="hero-actions">
+            <a href="./Paginas/VisitaGirardot.html" class="btn-verde">Explorar Turismo →</a>
+            <a href="./Paginas/HistoriaGirardot.html" class="btn-outline">Historia de Girardot</a>
+          </div>
+        </div>
+
+        <div class="image-card">
+          <img src="./Imagenes/Iglesia.jpg" alt="Iglesia de Girardot" loading="eager" />
+          <div class="image-card-glow" aria-hidden="true"></div>
+          <div class="caption">
+            <a href="./Paginas/HistoriaGirardot.html" class="btn-chip-verde">Historia de Girardot →</a>
+          </div>
+        </div>
+      </div>
+      <a href="#visita" class="scroll-cue" aria-label="Desplázate para ver más">
+        <span></span>
+      </a>
+    </section>
+  </main>
+
+  <!-- VISITA GIRARDOT -->
+  <section class="visit-section reveal" id="visita">
+    <div class="gallery">
+      <img src="./Imagenes/Barca Rozo.jpg" alt="Barca en el río Magdalena, Girardot" loading="lazy" />
+      <img src="./Imagenes/Catedral.jpg" alt="Catedral de Girardot" loading="lazy" />
+      <img src="./Imagenes/Isla Sol.jpg" alt="Isla del Sol, Girardot" loading="lazy" class="big" />
+    </div>
+    <div class="visit-text">
+      <h2>Visita Girardot</h2>
+      <p>
+        Girardot, "Ciudad de las Acacias", ofrece un clima cálido, paisajes a orillas del río Magdalena y una rica historia arquitectónica. Es el destino perfecto para relajarse en balnearios, disfrutar de su gastronomía típica como el viudo de capaz, y explorar lugares emblemáticos como la Isla del Sol y la Catedral de Girardot. ¡Un escape ideal para desconectarse y disfrutar!
+      </p>
+      <a href="./Paginas/VisitaGirardot.html" class="btn-rojo">Conoce más →</a>
+    </div>
+  </section>
+
+  <!-- SECCIÓN: TE OFRECEMOS -->
+  <section class="ofrecemos">
+    <h2 class="reveal">Te Ofrecemos</h2>
+    <div class="ofrecemos-content">
+      <div class="item reveal">
+        <h3>1</h3>
+        <div>
+          <h4>Clima ideal todo el año</h4>
+          <p>Un clima cálido perfecto para relajarse, además de su estratégica ubicación junto al río Magdalena, ideal para actividades recreativas y paisajes únicos.</p>
+        </div>
+      </div>
+      <div class="item reveal">
+        <h3>2</h3>
+        <div>
+          <h4>Gastronomía típica</h4>
+          <p>Disfruta de platos típicos como el viudo de capaz y el sancocho, herencia de la cocina ribereña del Magdalena.</p>
+        </div>
+      </div>
+      <div class="item reveal">
+        <h3>3</h3>
+        <div>
+          <h4>Historia y patrimonio</h4>
+          <p>Lugares emblemáticos como el Puente Férreo y el Parque de la Locomotora, ideales para explorar la historia y cultura de la ciudad.</p>
+        </div>
+      </div>
+      <div class="item reveal">
+        <h3>4</h3>
+        <div>
+          <h4>Balnearios y río</h4>
+          <p>Piscinas naturales, balnearios y paseos en lancha por el Magdalena para refrescarte en cualquier época del año.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN: RECOMENDACIÓN -->
+  <section class="recomendacion reveal">
+    <h2>Recomendación</h2>
+    <p class="recomendacion-sub">Estructuras y rincones que hacen único a Girardot</p>
+    <div class="reco-marquee-wrap">
+      <div class="reco-marquee-track">
+        <div class="reco-item reco-principal">
+          <img src="./Imagenes/Pescador.jpg" alt="Pescador en el río Magdalena" loading="lazy" />
+          <div class="reco-overlay">
+            <h3>Estructuras Girardoteñas</h3>
+            <a href="./Paginas/VisitaGirardot.html">Conoce más de estas →</a>
+          </div>
+        </div>
+        <div class="reco-item"><img src="./Imagenes/Leon.jpg" alt="Monumento el León, Girardot" loading="lazy" /></div>
+        <div class="reco-item"><img src="./Imagenes/Atanasio Girardot.png" alt="Monumento Atanasio Girardot" loading="lazy" /></div>
+        <div class="reco-item"><img src="./Imagenes/EstrellTuteGi.png" alt="Estrella turística de Girardot" loading="lazy" /></div>
+        <div class="reco-item"><img src="./Imagenes/locomotora.jpg" alt="Locomotora histórica de Girardot" loading="lazy" /></div>
+        <!-- Repetición para el bucle continuo -->
+        <div class="reco-item reco-principal" aria-hidden="true">
+          <img src="./Imagenes/Pescador.jpg" alt="" loading="lazy" />
+          <div class="reco-overlay">
+            <h3>Estructuras Girardoteñas</h3>
+            <a href="./Paginas/VisitaGirardot.html">Conoce más de estas →</a>
+          </div>
+        </div>
+        <div class="reco-item" aria-hidden="true"><img src="./Imagenes/Leon.jpg" alt="" loading="lazy" /></div>
+        <div class="reco-item" aria-hidden="true"><img src="./Imagenes/Atanasio Girardot.png" alt="" loading="lazy" /></div>
+        <div class="reco-item" aria-hidden="true"><img src="./Imagenes/EstrellTuteGi.png" alt="" loading="lazy" /></div>
+        <div class="reco-item" aria-hidden="true"><img src="./Imagenes/locomotora.jpg" alt="" loading="lazy" /></div>
+      </div>
+    </div>
+    <div class="reco-boton">
+      <a href="./Paginas/VisitaGirardot.html" class="btn-rojo">Conoce más →</a>
+    </div>
+  </section>
+
+  <!-- SECCIÓN: CONTACTOS -->
+  <section class="contactanos-section reveal">
+    <div class="container">
+      <div class="form-section">
+        <h2>Contáctanos</h2>
+        <p class="contact-sub">¿Tienes dudas o sugerencias? Escríbenos y te responderemos pronto.</p>
+        <form id="contactForm">
+          <input type="text" placeholder="Tu nombre*" name="nombre" required />
+          <input type="tel" placeholder="Tu número*" name="telefono" required />
+          <input type="email" placeholder="Tu correo*" name="email" required />
+          <input type="text" placeholder="Interés en la página*" name="interes" required />
+          <textarea placeholder="Mensaje*" name="mensaje" required></textarea>
+          <button type="submit">Enviar →</button>
+        </form>
+      </div>
+      <div class="image-section">
+        <img src="./Imagenes/Girardot.jpg" alt="Letras de Girardot" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN: PIE DE PÁGINA -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <img src="./Imagenes/Logo.png" alt="Logo GT" loading="lazy" />
+      </div>
+      <div class="footer-column">
+        <h3>Información</h3>
+        <ul>
+          <li><a href="./index.html">Inicio</a></li>
+          <li><a href="./Paginas/HistoriaGirardot.html">Historia</a></li>
+          <li><a href="./Paginas/VisitaGirardot.html">Visita Girardot</a></li>
+          <li><a href="#recomendacion">Recomendación</a></li>
+          <li><a href="#contacto">Contactos</a></li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Contáctanos</h3>
+        <ul>
+          <li><span class="icon">📍</span> Girardot, Cundinamarca</li>
+          <li><span class="icon">📞</span> Número de contacto</li>
+          <li><span class="icon">✉️</span> correopagina@mail.com</li>
+        </ul>
+      </div>
+      <div class="footer-column">
+        <h3>Redes Sociales</h3>
+        <div class="social-icons">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      © 2025 Derechos de Autor Reservados
+    </div>
+  </footer>
+
+  <script src="./Script/Contactos.js" defer></script>
+  <script src="./Script/site.js" defer></script>
+</body>
+</html>

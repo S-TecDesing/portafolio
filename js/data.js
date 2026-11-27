@@ -23,7 +23,7 @@ window.PF = {
         y pégalo aquí abajo. Con el ID vacío, el botón muestra un aviso. */
   drive: {
     disenos: "1oWWa6iJegWhR8MCCJKnE6uDEmBa4JlTJ", // ← ID de la carpeta de Drive con tus diseños
-    videos: "", // ← ID de la carpeta de Drive con tus videos
+    videos: "17c0YlXiaJZJDUC_NsP8pE2R7egnNWJ9Y", // ← ID de la carpeta de Drive con tus videos
   },
 
   /* ---- PROYECTOS DE DESARROLLO (se abren en ventana flotante) ---- */
@@ -251,9 +251,39 @@ window.PF = {
   /* ---- VIDEOS (opcional) ----
      Pega el ID de un archivo de Drive en "drive" para mostrarlo en la galería.
      { t:"Reel barbería", drive:"ID_DEL_ARCHIVO", cats:["Barbería"] } */
-  videos: [],
-
-  nichosVideo: ["Barbería", "Deportivo", "Motos", "Publicidad", "Eventos", "Redes sociales"],
+  videos: [
+    {
+      t: "Reel Salud",
+      drive: "1iSVjmod3qc2X3yNnUvkQs5_AZ1CYKpmB",
+      cats: ["Salud"],
+    },
+    {
+      t: "Reel Barbería",
+      drive: "1ZqXndqpDm4hjMvnXV0N80blJ0tLgJv8o",
+      cats: ["Barbería"],
+    },
+    {
+      t: "Reel Barbería 2",
+      drive: "14cyUY-qKNOSH8gFj-kUtrBMEY3EeMiFd",
+      cats: ["Barbería"],
+    },
+    {
+      t: "Reel Ventas",
+        drive: "1lN0lcT6k5Db68nUCIkC1tYy_xbVT6CXR",
+      cats: ["Ventas"],
+    },
+    {
+      t: "Reel Lotes",
+        drive: "1vPLnJjnAsdoRxm9N663Flv6jcTmCZeSW", 
+      cats: ["Lotes"],
+    },
+    {
+      t: "Reel Entrevista",
+        drive: "1tkqPr9IsIcOrFpJrmaoOfkzEzEmSHDdG",
+      cats: ["Entrevista"],
+    },
+  ],
+  nichosVideo: ["Barbería", "Lotes", "Salud", "Entrevista", "Ventas",],
 
   experiencia: [
     {
